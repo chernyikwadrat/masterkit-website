@@ -1,0 +1,122 @@
+/* Shared structural rails. Design values come from masterkit-tokens.css. */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body { min-width: 320px; overflow-x: hidden; }
+
+.mk-topbar,
+.site-header-top,
+.header,
+.page-grid,
+.home-catalog,
+.home-about,
+.home-news,
+.home-cta,
+.home-footer,
+.dealer-intro,
+.dealer-tabs,
+.dealer-list,
+.marketplaces,
+.news-heading,
+.news-featured,
+.news-grid,
+.news-cta,
+.article-title,
+.article-body,
+.related,
+.promo-body,
+.split-section,
+.partner-section,
+.contact-section,
+.hero,
+.section-label,
+.section-content,
+.catalog-table,
+.tabs,
+.sticky-search-bar {
+  padding-left: var(--mk-page-gutter);
+  padding-right: var(--mk-page-gutter);
+}
+
+.page-grid,
+.article-body,
+.promo-body,
+.split-section,
+.partner-section,
+.contact-section,
+.dealer-intro,
+.marketplaces {
+  grid-template-columns: var(--mk-grid-columns);
+  gap: var(--mk-grid-gap);
+}
+
+.dealer-row {
+  grid-template-columns: var(--mk-grid-columns);
+  column-gap: var(--mk-grid-gap);
+}
+
+.dealer-row .city { grid-column: span 2; }
+.dealer-row .dealer-name { grid-column: span 2; }
+.dealer-row a { grid-column: 5 / span 2; }
+
+.section-label,
+.mosaic {
+  grid-template-columns: var(--mk-grid-columns);
+  column-gap: var(--mk-grid-gap);
+}
+
+.mosaic { row-gap: var(--mk-grid-gap); }
+.section-brand { left: var(--mk-page-gutter); }
+.version-switcher { top: var(--mk-page-gutter); right: var(--mk-page-gutter); }
+.news-heading { padding-top: var(--mk-section-space); }
+.article-title { padding-top: var(--mk-section-space-large); padding-bottom: var(--mk-section-space); }
+.related { padding-top: 0; }
+
+@media (max-width: 650px) {
+  .page-grid,
+  .article-body,
+  .promo-body,
+  .split-section,
+  .partner-section,
+  .contact-section,
+  .dealer-intro,
+  .marketplaces,
+  .news-heading,
+  .news-featured,
+  .news-grid,
+  .news-cta,
+  .article-title,
+  .related,
+  .dealer-tabs,
+  .dealer-list,
+  .section-label,
+  .section-content,
+  .catalog-table,
+  .tabs,
+  .sticky-search-bar {
+    padding-left: var(--mk-page-gutter);
+    padding-right: var(--mk-page-gutter);
+  }
+
+  .dealer-row {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--mk-space-2);
+  }
+
+  .dealer-row .city,
+  .dealer-row .dealer-name,
+  .dealer-row a {
+    grid-column: auto;
+    text-align: left;
+  }
+
+  .mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--mk-grid-gap);
+    row-gap: var(--mk-grid-gap);
+  }
+
+  .section-brand { left: var(--mk-page-gutter); }
+  .version-switcher { top: var(--mk-page-gutter); right: var(--mk-page-gutter); }
+}

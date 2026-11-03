@@ -1,0 +1,261 @@
+/* MasterKit responsive layer.
+   This file is loaded last so every page shares the same adaptive rules. */
+
+html { overflow-x: hidden; }
+body { width: 100%; max-width: 100%; }
+img,
+svg,
+video { max-width: 100%; }
+
+@media (max-width: 1023px) {
+  :root {
+    --mk-page-gutter: 20px;
+    --mk-grid-columns: repeat(4, minmax(0, 1fr));
+    --mk-type-heading-3-size: clamp(1.25rem, 3.2vw, 1.5rem);
+    --mk-type-input-size: clamp(1.5rem, 5vw, 2.25rem);
+    --mk-home-club-height: 100vh;
+    --mk-home-club-media-height: 100%;
+  }
+
+  body:not(.home-page) .mk-topbar,
+  body:not(.home-page) .site-header-top {
+    min-height: auto;
+    height: auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    padding: var(--mk-space-4) var(--mk-page);
+    gap: var(--mk-space-4);
+  }
+
+  body:not(.home-page) .mk-nav,
+  body:not(.home-page) .site-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-start;
+    min-width: 0;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+
+  body:not(.home-page) .mk-nav::-webkit-scrollbar,
+  body:not(.home-page) .site-nav::-webkit-scrollbar { display: none; }
+
+  body:not(.home-page) .mk-search,
+  body:not(.home-page) .site-search { grid-column: 2; grid-row: 1; }
+
+  body:not(.home-page) .page-grid,
+  body:not(.home-page) .article-body,
+  body:not(.home-page) .promo-body,
+  body:not(.home-page) .split-section,
+  body:not(.home-page) .partner-section,
+  body:not(.home-page) .contact-section,
+  body:not(.home-page) .dealer-intro,
+  body:not(.home-page) .marketplaces { grid-template-columns: var(--mk-grid-columns); }
+
+  body:not(.home-page) .warranty-intro,
+  body:not(.home-page) .warranty-card,
+  body:not(.home-page) .red-banner,
+  body:not(.home-page) .steps { grid-column: 1 / -1; }
+
+  body:not(.home-page) .article-content,
+  body:not(.home-page) .promo-content { grid-column: 2 / -1; }
+
+  body:not(.home-page) .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body:not(.home-page) .related { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body:not(.home-page) .news-hero .copy { width: 48%; }
+  body:not(.home-page) .dealer-intro h1 { grid-column: span 2; }
+  body:not(.home-page) .dealer-intro p { grid-column: 3 / -1; }
+  body:not(.home-page) .marketplaces .stat { grid-column: span 2; }
+
+  /* Homepage: keep the editorial composition on four columns before mobile. */
+  .home-page .home-hero-content,
+  .home-page .home-catalog,
+  .home-page .home-about,
+  .home-page .home-news,
+  .home-page .home-cta { grid-template-columns: var(--mk-grid-columns); }
+
+  .home-page .home-hero-copy { grid-column: 1 / span 3; }
+  .home-page .home-hero-actions { grid-column: 4; }
+  .home-page .home-catalog-tags { grid-column: 1 / span 2; }
+  .home-page .home-catalog-heading { grid-column: 3 / span 2; }
+
+  .home-page .home-about { grid-template-rows: auto auto auto auto; row-gap: var(--mk-space-12); }
+  .home-page .home-about-kicker,
+  .home-page .home-about-heading { height: auto; }
+  .home-page .home-about-kicker { grid-column: 1 / span 2; grid-row: 1; }
+  .home-page .home-about-heading { grid-column: 3 / span 2; grid-row: 1; }
+  .home-page .home-about-media { grid-column: 1 / span 2; grid-row: 2; width: min(100%, 280px); height: auto; }
+  .home-page .home-about-media img { width: 100%; height: auto; }
+  .home-page .home-about-copy { grid-column: 3 / span 2; grid-row: 2; width: auto; height: auto; }
+  .home-page .home-stats { grid-column: 1 / -1; grid-row: 3; height: auto; }
+  .home-page .home-stat { height: auto; }
+  .home-page .home-accordions { grid-column: 3 / -1; grid-row: 4; }
+  .home-page .home-news-kicker { grid-column: 1 / span 2; }
+  .home-page .home-news-heading { grid-column: 3 / span 2; }
+  .home-page .home-news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-page .home-cta h2 { grid-column: 1 / -1; font-size: var(--mk-type-heading-2-size); line-height: var(--mk-type-heading-2-line); }
+  .home-page .home-cta-search { grid-column: 1 / -1; }
+
+  /* Catalog pages: never let the desktop mosaic or table force page overflow. */
+  body:not(.home-page) .hero { width: 100%; min-height: 280px; height: auto; gap: var(--mk-space-12); padding: var(--mk-space-4) var(--mk-page); }
+  body:not(.home-page) .hero .header { flex-wrap: wrap; align-items: flex-start; gap: var(--mk-space-4); }
+  body:not(.home-page) .hero .nav { order: 3; width: 100%; justify-content: flex-start; overflow-x: auto; }
+  body:not(.home-page) .hero .search-link { width: auto; }
+  body:not(.home-page) .hero-search { min-height: var(--mk-control-height-mobile); height: auto; }
+  body:not(.home-page) .hero-search input { font-size: var(--mk-type-input-size); }
+  body:not(.home-page) main#catalog { gap: 0; padding-top: var(--mk-space-16); padding-bottom: var(--mk-space-24); }
+  body:not(.home-page) .catalog-section + .catalog-section { margin-top: var(--mk-space-24); }
+  body:not(.home-page) .section-label { display: block; padding: 0 var(--mk-page) var(--mk-space-6); }
+  body:not(.home-page) .section-label a { font-size: var(--mk-type-heading-2-size); }
+  body:not(.home-page) .section-description { max-width: 360px; margin-top: var(--mk-space-4); padding-right: 0; }
+  body:not(.home-page) .section-content { gap: var(--mk-space-12); padding-inline: var(--mk-page); }
+  body:not(.home-page) .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; margin-left: 0; }
+  body:not(.home-page) .mosaic .tile,
+  body:not(.home-page) .mosaic .tile[style*="--grid-column"] { grid-column: span 1; grid-row: auto; }
+  body:not(.home-page) .tile--m-square .tile-visual,
+  body:not(.home-page) .tile--m-horizontal .tile-visual,
+  body:not(.home-page) .tile--l .tile-visual { aspect-ratio: 1 / 1; }
+  body:not(.home-page) .catalog-table { margin-left: 0; padding-inline: var(--mk-page); overflow-x: visible; }
+  body:not(.home-page) .table-row { min-width: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+
+  body.accordion-page .accordion-open-layout { width: 100%; margin-left: 0; grid-template-columns: minmax(0, 1fr) minmax(220px, 30%); }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --mk-page-gutter: 16px;
+    --mk-type-heading-3-size: clamp(1.25rem, 5.5vw, 1.5rem);
+    --mk-type-input-size: clamp(1.25rem, 5.3vw, 1.75rem);
+    --mk-home-club-height: 100vh;
+    --mk-home-club-media-height: 100%;
+  }
+
+  body:not(.home-page) .mk-topbar,
+  body:not(.home-page) .site-header-top {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: var(--mk-space-4) var(--mk-page);
+  }
+
+  body:not(.home-page) .mk-logo,
+  body:not(.home-page) .brand-mark { flex-basis: 144px; width: 144px; }
+  body:not(.home-page) .mk-nav,
+  body:not(.home-page) .site-nav { gap: var(--mk-space-4); font-size: var(--mk-type-body-sm-size); }
+  body:not(.home-page) .mk-search,
+  body:not(.home-page) .site-search,
+  body:not(.home-page) .hero .search-link { font-size: 0; gap: 0; }
+  body:not(.home-page) .mk-search img,
+  body:not(.home-page) .site-search img,
+  body:not(.home-page) .hero .search-link img { width: var(--mk-icon-small); height: var(--mk-icon-small); }
+
+  body:not(.home-page) .hero-image { min-height: 280px; padding: var(--mk-page); }
+  body:not(.home-page) .hero-image .page-title { width: 100%; font-size: var(--mk-type-display-size); }
+  body:not(.home-page) .hero-title-wrap { display: block; }
+  body:not(.home-page) .section-tags { justify-content: flex-start; max-width: none; margin-top: var(--mk-space-6); flex-wrap: nowrap; overflow-x: auto; }
+
+  body:not(.home-page) .page-grid,
+  body:not(.home-page) .article-body,
+  body:not(.home-page) .promo-body,
+  body:not(.home-page) .split-section,
+  body:not(.home-page) .partner-section,
+  body:not(.home-page) .contact-section,
+  body:not(.home-page) .dealer-intro,
+  body:not(.home-page) .marketplaces { display: block; padding: var(--mk-space-10) var(--mk-page) var(--mk-space-16); }
+
+  body:not(.home-page) .article-content,
+  body:not(.home-page) .promo-content { width: 100%; }
+  body:not(.home-page) .article-title { padding: var(--mk-space-12) var(--mk-page) var(--mk-space-8); }
+  body:not(.home-page) .article-title h1 { font-size: var(--mk-type-display-size); }
+  body:not(.home-page) .news-heading { padding: var(--mk-space-10) var(--mk-page) var(--mk-space-6); }
+  body:not(.home-page) .news-heading h1 { font-size: var(--mk-type-display-size); }
+  body:not(.home-page) .news-featured,
+  body:not(.home-page) .news-grid { display: block; padding-inline: var(--mk-page); }
+  body:not(.home-page) .news-feature { grid-template-columns: 1fr; margin-bottom: var(--mk-grid-gap); }
+  body:not(.home-page) .news-feature img { height: 180px; }
+  body:not(.home-page) .news-hero { height: 420px; margin-bottom: var(--mk-space-10); }
+  body:not(.home-page) .news-hero .copy { left: var(--mk-page); right: var(--mk-page); bottom: var(--mk-page); width: auto; }
+  body:not(.home-page) .news-tile { margin-bottom: var(--mk-grid-gap); }
+  body:not(.home-page) .related { grid-template-columns: 1fr; padding-inline: var(--mk-page); }
+  body:not(.home-page) .news-cta { padding: var(--mk-space-10) var(--mk-page) var(--mk-space-16); }
+  body:not(.home-page) .news-cta h2 { font-size: var(--mk-type-heading-2-size); }
+  body:not(.home-page) .news-cta .cta-search { min-height: var(--mk-control-height-mobile); height: auto; flex-wrap: wrap; gap: var(--mk-space-3); }
+  body:not(.home-page) .news-cta .cta-search button { margin-left: auto; }
+  body:not(.home-page) .dealer-intro h1,
+  body:not(.home-page) .dealer-intro p { display: block; }
+  body:not(.home-page) .dealer-intro h1 { font-size: var(--mk-type-display-size); margin-bottom: var(--mk-space-6); }
+  body:not(.home-page) .map-wrap { height: 420px; }
+  body:not(.home-page) .map-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 var(--mk-grid-gap) var(--mk-grid-gap); }
+  body:not(.home-page) .marketplaces .stat { margin-bottom: var(--mk-space-6); }
+  body:not(.home-page) .marketplaces .market-card { margin-bottom: var(--mk-grid-gap); }
+  body:not(.home-page) .club-bar { height: auto; min-height: 32px; flex-wrap: wrap; gap: var(--mk-space-2); }
+
+  .home-page .home-hero { min-height: var(--mk-home-hero-height-mobile); padding: 56px var(--mk-page) var(--mk-space-4); }
+  .home-page .home-hero-content { display: block; }
+  .home-page .home-hero-copy h1 { font-size: var(--mk-home-hero-title-size-mobile); }
+  .home-page .home-hero-copy p { font-size: var(--mk-type-body-size); }
+  .search-input-suggestion-layer { -webkit-mask-image: linear-gradient(to right, var(--mk-ink) 0, var(--mk-ink) calc(100% - var(--mk-space-16)), transparent 100%); mask-image: linear-gradient(to right, var(--mk-ink) 0, var(--mk-ink) calc(100% - var(--mk-space-16)), transparent 100%); }
+  .home-page .home-hero-actions { margin-top: var(--mk-space-6); justify-content: flex-start; }
+  .home-page .home-hero-actions .home-button { width: auto; min-width: 0; }
+  .home-page .home-catalog,
+  .home-page .home-about,
+  .home-page .home-news { display: block; padding: var(--mk-space-10) var(--mk-page) var(--mk-space-16); }
+  .home-page .home-catalog-heading,
+  .home-page .home-about-heading,
+  .home-page .home-news-heading { margin-top: var(--mk-space-8); }
+  .home-page .home-catalog-heading h2,
+  .home-page .home-about-heading h2,
+  .home-page .home-news-heading h2 { font-size: var(--mk-type-heading-2-size); }
+  .home-page .home-catalog-tags { min-width: 0; max-width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+  .home-page .home-catalog-tags .search-mode-tag { flex: 0 0 auto; }
+  .home-page .home-news-grid { display: block; margin-top: var(--mk-space-6); }
+  .home-page .home-news-card { height: auto; min-height: 0; aspect-ratio: 1 / 1.2; margin-bottom: var(--mk-grid-gap); }
+  .home-page .home-news-subscribe { grid-template-columns: minmax(0, 1fr) max-content; align-items: end; flex-wrap: nowrap; gap: var(--mk-space-4); }
+  .home-page .home-news-subscribe a { margin-left: auto; }
+  .home-page .home-club { height: var(--mk-home-club-height); min-height: var(--mk-home-club-height); margin-inline: var(--mk-page); }
+  .home-page .home-club { height: var(--mk-home-club-height); min-height: var(--mk-home-club-height); padding: var(--mk-space-6); }
+  .home-page .home-club > img,
+  .home-page .home-club::after { inset: var(--mk-space-6); width: calc(100% - (var(--mk-space-6) * 2)); height: calc(100% - (var(--mk-space-6) * 2)); }
+  .home-page .home-club-top { top: var(--mk-space-6); right: var(--mk-space-6); left: var(--mk-space-6); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mk-space-4) var(--mk-grid-gap); }
+  .home-page .home-club-content { right: var(--mk-space-6); bottom: calc(var(--mk-space-6) + var(--mk-control-height-mobile) + var(--mk-space-4)); left: var(--mk-space-6); }
+  .home-page .home-club-content h2 { font-size: var(--mk-type-heading-2-size); line-height: var(--mk-type-heading-2-line); }
+  .home-page .home-club-link { right: var(--mk-space-6); bottom: var(--mk-space-6); left: var(--mk-space-6); min-height: var(--mk-control-height-mobile); }
+  .home-page .home-cta { display: block; padding: var(--mk-space-16) var(--mk-page); }
+  .home-page .home-cta h2 { font-size: var(--mk-type-heading-2-size); line-height: var(--mk-type-heading-2-line); }
+  .home-page .home-cta-marketplace-line { display: flex; gap: var(--mk-space-2); flex-wrap: wrap; }
+  .home-page .home-cta-search { height: auto; min-height: var(--mk-control-height-mobile); gap: var(--mk-space-3); }
+  .home-page .home-cta-search-field { min-width: 0; white-space: normal; font-size: var(--mk-type-body-size); line-height: var(--mk-type-body-line); }
+  .home-page .home-cta-search .home-button { width: var(--mk-control-width); min-width: 0; }
+}
+
+@media (max-width: 480px) {
+  body:not(.home-page) .mk-topbar,
+  body:not(.home-page) .site-header-top { grid-template-columns: 1fr auto; }
+  body:not(.home-page) .mk-logo,
+  body:not(.home-page) .brand-mark { flex-basis: 124px; width: 124px; }
+  body:not(.home-page) .mk-nav,
+  body:not(.home-page) .site-nav { font-size: var(--mk-type-body-sm-size); }
+  body:not(.home-page) .map-cards { grid-template-columns: 1fr; }
+  body:not(.home-page) .news-feature img { height: 150px; }
+  body:not(.home-page) .news-cta .cta-search { align-items: stretch; }
+  body:not(.home-page) .news-cta .cta-search button { width: 100%; margin-left: 0; }
+  body:not(.home-page) .warranty-copy,
+  body:not(.home-page) .warranty-row,
+  body:not(.home-page) .check-grid,
+  body:not(.home-page) .step-grid { gap: var(--mk-space-6); }
+  .home-page .home-news-card { height: auto; min-height: 0; aspect-ratio: 1 / 1.2; }
+  .home-page .home-stats { grid-template-columns: 1fr; }
+  .home-page .home-stat span { max-width: none; }
+  .home-page .home-accordion-trigger { font-size: var(--mk-type-heading-3-size); line-height: var(--mk-type-heading-3-line); }
+  .home-page .home-club { height: var(--mk-home-club-height); min-height: var(--mk-home-club-height); }
+  .home-page .home-club-top { grid-template-columns: 1fr; }
+  .home-page .home-club-status-panel { margin-left: 0; }
+  .home-page .home-club-content { bottom: calc(var(--mk-space-6) + var(--mk-control-height-mobile) + var(--mk-space-4)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after { transition-duration: 0.01ms; animation-duration: 0.01ms; }
+}

@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MasterKit — Дизайн-система</title>
+  <link rel="stylesheet" href="masterkit-tokens.css?v=design-system-catalog-2">
+  <link rel="stylesheet" href="masterkit-components.css?v=design-system-catalog-2">
+  <link rel="stylesheet" href="masterkit-layout.css">
+  <link rel="stylesheet" href="masterkit-typography.css">
+  <link rel="stylesheet" href="masterkit-pages-system.css?v=accordion-type-3">
+  <link rel="stylesheet" href="masterkit-responsive.css">
+  <link rel="stylesheet" href="masterkit-grid-system.css">
+  <link rel="stylesheet" href="catalog-search.css?v=search-mask-3">
+  <link rel="stylesheet" href="masterkit-header.css">
+  <link rel="stylesheet" href="masterkit-system.css?v=review-20">
+</head>
+<body class="mk-system-page">
+  <a class="skip-link" href="#main-content">К содержанию</a>
+
+  <header class="mk-system-header" aria-label="Шапка MasterKit">
+    <div class="mk-topbar">
+      <div class="mk-brand">
+        <a class="mk-logo" href="masterkit-home.html" aria-label="MasterKit">
+          <img src="assets/figma/logo-main.svg" alt="MasterKit">
+        </a>
+        <span class="mk-lang">RU <img src="assets/figma/chevron.svg" alt=""></span>
+      </div>
+      <nav class="mk-nav" aria-label="Основная навигация">
+        <a href="masterkit-about.html">О компании</a>
+        <a href="catalog-groups.third.html">Продукция</a>
+        <a href="masterkit-dealers.html">Где купить</a>
+        <a href="masterkit-warranty.html">Гарантия</a>
+      </nav>
+      <a class="mk-search" href="catalog-search.html"><img src="assets/figma/search.svg" alt="">Поиск по каталогу</a>
+    </div>
+
+    <div class="mk-system-hero">
+      <div>
+        <p class="mk-system-kicker">MasterKit / Foundations &amp; Components</p>
+        <h1 class="page-title">Дизайн-система</h1>
+      </div>
+      <nav class="mk-system-hero-tags" aria-label="Разделы страницы">
+        <a class="mk-tag" href="#quarks">Кварки</a>
+        <a class="mk-tag" href="#atoms">Атомы</a>
+        <a class="mk-tag" href="#molecules">Молекулы</a>
+        <a class="mk-tag" href="#colors">Цвета</a>
+        <a class="mk-tag" href="#type">Типографика</a>
+        <a class="mk-tag" href="#components">Компоненты</a>
+        <a class="mk-tag" href="#patterns">Паттерны</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="mk-system-intro" aria-labelledby="system-intro-title">
+      <div class="mk-system-section-label">
+        <span class="mk-tag">01 / Overview</span>
+      </div>
+      <div class="mk-system-intro-content">
+        <h2 id="system-intro-title" class="display-title">Единый визуальный язык MasterKit</h2>
+      </div>
+    </section>
+
+    <section class="mk-system-section" id="colors" aria-labelledby="colors-title">
+      <div class="mk-system-section-label">
+        <span class="mk-tag">02 / Color tokens</span>
+        <p class="mk-system-section-note">Семантические роли</p>
+      </div>
+      <div class="mk-system-section-content">
+        <div class="mk-system-section-heading">
+          <h2 id="colors-title" class="display-title">Цвета</h2>
+        </div>
+        <div class="mk-system-swatch-grid">
+          <article class="mk-system-swatch">
+            <div class="mk-system-swatch-color mk-system-swatch-color--ink" aria-hidden="true"></div>
+            <div class="mk-system-swatch-copy"><strong>Ink</strong><code>--mk-color-ink</code><span class="mk-system-swatch-value" data-token-value="--mk-color-ink"></span><span>Основной текст и тёмные поверхности</span></div>
+          </article>
+          <article class="mk-system-swatch">
+            <div class="mk-system-swatch-color mk-system-swatch-color--paper" aria-hidden="true"></div>
+            <div class="mk-system-swatch-copy"><strong>Paper</strong><code>--mk-color-paper</code><span class="mk-system-swatch-value" data-token-value="--mk-color-paper"></span><span>Фон внутренних страниц</span></div>
+          </article>
+          <article class="mk-system-swatch">
+            <div class="mk-system-swatch-color mk-system-swatch-color--white" aria-hidden="true"></div>
+            <div class="mk-system-swatch-copy"><strong>White</strong><code>--mk-color-white</code><span class="mk-system-swatch-value" data-token-value="--mk-color-white"></span><span>Карточки и светлые поверхности</span></div>
+          </article>
+          <article class="mk-system-swatch">
+            <div class="mk-system-swatch-color mk-system-swatch-color--tile" aria-hidden="true"></div>
+            <div class="mk-system-swatch-copy"><strong>Tile</strong><code>--mk-color-tile</code><span class="mk-system-swatch-value" data-token-value="--mk-color-tile"></span><span>Тональные плитки и wells</span></div>
+          </article>
+          <article class="mk-system-swatch">
+            <div class="mk-system-swatch-color mk-system-swatch-color--red" aria-hidden="true"></div>
+            <div class="mk-system-swatch-copy"><strong>Red</strong><code>--mk-color-red</code><span class="mk-system-swatch-value" data-token-value="--mk-color-red"></span><span>Акцент, CTA и фокус</span></div>
+          </article>
+          <article class="mk-system-swatch">
+            <div class="mk-system-swatch-color mk-system-swatch-color--muted" aria-hidden="true"></div>
+            <div class="mk-system-swatch-copy"><strong>Muted</strong><code>--mk-color-muted</code><span class="mk-system-swatch-value" data-token-value="--mk-color-muted"></span><span>Вторичный текст</span></div>
+          </article>
+        </div>
+        <div class="mk-system-token-list" aria-label="Дополнительные цветовые токены">
+          <div class="mk-system-token-row"><span class="mk-system-token-swatch mk-system-token-swatch--line" aria-hidden="true"></span><code>--mk-color-line</code><span data-token-value="--mk-color-line"></span><span>Разделители</span></div>
+          <div class="mk-system-token-row"><span class="mk-system-token-swatch mk-system-token-swatch--line-light" aria-hidden="true"></span><code>--mk-color-line-light</code><span data-token-value="--mk-color-line-light"></span><span>Мягкие разделители</span></div>
+          <div class="mk-system-token-row"><span class="mk-system-token-swatch mk-system-token-swatch--surface-hover" aria-hidden="true"></span><code>--mk-color-surface-hover</code><span data-token-value="--mk-color-surface-hover"></span><span>Hover-поверхность</span></div>
+          <div class="mk-system-token-row"><span class="mk-system-token-swatch mk-system-token-swatch--on-dark-muted" aria-hidden="true"></span><code>--mk-color-on-dark-muted</code><span data-token-value="--mk-color-on-dark-muted"></span><span>Текст на тёмном фоне</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mk-system-section" id="type" aria-labelledby="type-title">
+      <div class="mk-system-section-label">
+        <span class="mk-tag">03 / Type tokens</span>
+        <p class="mk-system-section-note">Stapel type ramp</p>
+      </div>
+      <div class="mk-system-section-content">
+        <div class="mk-system-section-heading">
+          <h2 id="type-title" class="display-title">Типографика</h2>
+        </div>
+        <div class="mk-system-type-table">
+          <div class="mk-system-type-row mk-system-type-row--display"><code>--mk-type-display-size</code><span>Display / <span data-token-value="--mk-type-display-size"></span> / <span data-token-value="--mk-type-display-line"></span></span><strong>MasterKit</strong></div>
+          <div class="mk-system-type-row mk-system-type-row--heading-1"><code>--mk-type-heading-1-size</code><span>Heading 1 / <span data-token-value="--mk-type-heading-1-size"></span> / <span data-token-value="--mk-type-heading-1-line"></span></span><strong>Каталог MasterKit</strong></div>
+          <div class="mk-system-type-row mk-system-type-row--heading"><code>--mk-type-heading-2-size</code><span>Heading 2 / <span data-token-value="--mk-type-heading-2-size"></span> / <span data-token-value="--mk-type-heading-2-line"></span></span><strong>Разработка и поставка</strong></div>
+          <div class="mk-system-type-row mk-system-type-row--heading-3"><code>--mk-type-heading-3-size</code><span>Heading 3 / <span data-token-value="--mk-type-heading-3-size"></span> / <span data-token-value="--mk-type-heading-3-line"></span></span><strong>Каталог деталей</strong></div>
+          <div class="mk-system-type-row mk-system-type-row--body"><code>--mk-type-body-size</code><span>Body / <span data-token-value="--mk-type-body-size"></span> / <span data-token-value="--mk-type-body-line"></span></span><strong>Подберите совместимые запчасти для автомобиля</strong></div>
+          <div class="mk-system-type-row mk-system-type-row--body-tight"><code>--mk-type-body-tight-line</code><span>Body tight / <span data-token-value="--mk-type-body-size"></span> / <span data-token-value="--mk-type-body-tight-line"></span></span><strong>Колодки тормозные дисковые</strong></div>
+          <div class="mk-system-type-row mk-system-type-row--body-sm"><code>--mk-type-body-sm-size</code><span>Body small / <span data-token-value="--mk-type-body-sm-size"></span> / <span data-token-value="--mk-type-body-sm-line"></span></span><strong>О компании</strong></div>
+        </div>
+        <div class="mk-system-type-meta">
+          <div><code>--mk-font-body</code><span data-token-value="--mk-font-body"></span></div>
+          <div><code>--mk-font-display</code><span data-token-value="--mk-font-display"></span></div>
+          <div><code>--mk-weight-medium</code><span data-token-value="--mk-weight-medium"></span></div>
+          <div><code>--mk-type-search-m-size</code><span data-token-value="--mk-type-search-m-size"></span></div>
+          <div><code>--mk-type-search-m-line</code><span data-token-value="--mk-type-search-m-line"></span></div>
+          <div><code>--mk-icon-search-m</code><span data-token-value="--mk-icon-search-m"></span></div>
+          <div><code>--mk-search-control-height-m</code><span data-token-value="--mk-search-control-height-m"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mk-system-section" id="quarks" aria-labelledby="quarks-title">
+      <div class="mk-system-section-label">
+        <span class="mk-tag">04 / Quarks</span>
+        <p class="mk-system-section-note">Минимальные визуальные единицы</p>
+      </div>
+      <div class="mk-system-section-content">
+        <div class="mk-system-section-heading">
+          <h2 id="quarks-title" class="display-title">Кварки</h2>
+        </div>
+
+        <article class="mk-system-doc-block">
+          <div class="mk-system-component-head"><h3>Иконки и знаки</h3><code>assets/figma/**/*.svg</code></div>
+          <div class="mk-system-icon-list" aria-label="Инвентарь иконок MasterKit">
+            <div class="mk-system-icon-item"><span class="mk-system-icon-preview"><img src="assets/figma/logo-main.svg" alt=""></span><code>logo-main.svg</code><span>Логотип</span></div>
+            <div class="mk-system-icon-item"><span class="mk-system-icon-preview"><img src="assets/figma/logo-dot.svg" alt=""></span><code>logo-dot.svg</code><span>Точка логотипа</span></div>
+            <div class="mk-system-icon-item"><span class="mk-system-icon-preview"><img src="assets/figma/search.svg" alt=""></span><code>search.svg</code><span>Поиск в навигации</span></div>
+            <div class="mk-system-icon-item"><span class="mk-system-icon-preview"><img src="assets/figma/search-large.svg" alt=""></span><code>search-large.svg</code><span>Поисковая строка</span></div>
+            <div class="mk-system-icon-item"><span class="mk-system-icon-preview"><img src="assets/figma/chevron.svg" alt=""></span><code>chevron.svg</code><span>Ссылка с раскрытием</span></div>
+            <div class="mk-system-icon-item"><span class="mk-system-icon-preview"><img src="assets/figma/chevron-red.svg" alt=""></span><code>chevron-red.svg</code><span>Язык / red accent</span></div>
+            <div class="mk-system-icon-item"><span class="mk-system-icon-preview"><img src="assets/figma/about/search-icon.svg" alt=""></span><code>about/search-icon.svg</code><span>Поиск на about</span></div>
+            <div class="mk-system-icon-item"><span class="mk-system-icon-preview"><img src="assets/figma/pages/warranty-star.svg" alt=""></span><code>warranty-star.svg</code><span>Знак примечания</span></div>
+            <div class="mk-system-icon-item"><span class="mk-system-icon-preview"><img src="assets/figma/pages/warranty-open.svg" alt=""></span><code>warranty-open.svg</code><span>Открытие документа</span></div>
+            <div class="mk-system-icon-item"><span class="mk-system-icon-preview"><img src="assets/figma/pages/warranty-note.svg" alt=""></span><code>warranty-note.svg</code><span>Гарантийная заметка</span></div>
+            <div class="mk-system-icon-item"><span class="mk-system-icon-preview"><img src="assets/figma/about/vector.svg" alt=""></span><code>about/vector.svg</code><span>Графический знак</span></div>
+            <div class="mk-system-icon-item"><span class="mk-system-icon-preview"><img src="assets/figma/about/line-36.svg" alt=""></span><code>about/line-36.svg</code><span>Линия / разделитель</span></div>
+          </div>
+        </article>
+
+        <article class="mk-system-doc-block">
+          <div class="mk-system-component-head"><h3>Состояния фокуса и motion</h3><code>--mk-focus-* / --mk-motion-*</code></div>
+          <div class="mk-system-state-list">
+            <div><span class="mk-system-state-dot mk-system-state-dot--default"></span><strong>Default</strong><span>базовое состояние компонента</span></div>
+            <div><span class="mk-system-state-dot mk-system-state-dot--hover"></span><strong>Hover</strong><span>изменение поверхности или акцента</span></div>
+            <div><span class="mk-system-state-dot mk-system-state-dot--active"></span><strong>Active</strong><span>выбранный тег или текущий пункт</span></div>
+            <div><span class="mk-system-state-dot mk-system-state-dot--focus"></span><strong>Focus visible</strong><span>клавиатурное состояние</span></div>
+            <div><span class="mk-system-state-dot mk-system-state-dot--disabled"></span><strong>Disabled</strong><span>недоступное действие</span></div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="mk-system-section" id="atoms" aria-labelledby="atoms-title">
+      <div class="mk-system-section-label">
+        <span class="mk-tag">05 / Atoms</span>
+        <p class="mk-system-section-note">Одиночные controls и labels</p>
+      </div>
+      <div class="mk-system-section-content">
+        <div class="mk-system-section-heading">
+          <h2 id="atoms-title" class="display-title">Атомы</h2>
+        </div>
+
+        <article class="mk-system-doc-block">
+          <div class="mk-system-component-head"><h3>Ссылки навигации</h3><code>.mk-nav a</code></div>
+          <div class="mk-system-link-states">
+            <a href="#atoms">О компании</a>
+            <a class="mk-system-link-demo--hover" href="#atoms">Продукция</a>
+            <a href="#atoms">Где купить</a>
+            <a class="mk-system-link-demo--current" href="#atoms" aria-current="page">Гарантия</a>
+          </div>
+        </article>
+
+        <article class="mk-system-doc-block">
+          <div class="mk-system-component-head"><h3>Теги и tag-buttons</h3><code>.mk-tag / .compat-product-tag</code></div>
+          <div class="mk-system-atom-row">
+            <a class="mk-tag" href="#atoms">Неактивный</a>
+            <a class="mk-tag mk-tag--active" href="#atoms">Активный</a>
+            <button class="mk-tag" type="button">С иконкой <img class="mk-system-tag-icon" src="assets/figma/chevron.svg" alt=""></button>
+            <button class="mk-tag mk-tag--active" type="button">Активная с иконкой <img class="mk-system-tag-icon mk-system-tag-icon--on-dark" src="assets/figma/chevron.svg" alt=""></button>
+          </div>
+          <div class="mk-system-atom-row mk-system-surface--image">
+            <a class="mk-tag mk-tag--on-dark" href="#atoms">На изображении</a>
+            <button class="mk-tag mk-tag--on-dark" type="button">С иконкой <img class="mk-system-tag-icon mk-system-tag-icon--on-dark" src="assets/figma/chevron.svg" alt=""></button>
+          </div>
+          <div class="mk-system-atom-row">
+            <span class="compat-product-tag"><span class="compat-product-tag-label">Тип</span> Ремкомплект</span>
+            <a class="compat-product-tag compat-product-tag--link" href="#patterns">Каталог</a>
+          </div>
+        </article>
+
+        <article class="mk-system-doc-block">
+          <div class="mk-system-component-head"><h3>Режимы поиска</h3><code>.mk-tag</code></div>
+          <div class="mk-system-atom-row">
+            <button class="mk-tag" type="button">По детали</button>
+            <button class="mk-tag mk-tag--active" type="button">По машине</button>
+          </div>
+          <div class="mk-system-atom-row mk-system-surface--image">
+            <button class="mk-tag mk-tag--on-dark" type="button">По детали</button>
+            <button class="mk-tag mk-tag--on-dark mk-tag--active" type="button">По машине</button>
+          </div>
+        </article>
+
+        <article class="mk-system-doc-block">
+          <div class="mk-system-component-head"><h3>Кнопки</h3><code>.mk-button</code></div>
+          <div class="mk-system-atom-row mk-system-atom-row--buttons">
+            <button class="mk-button mk-button--primary" type="button">Primary</button>
+            <button class="mk-button mk-button--dark" type="button">Dark</button>
+            <button class="mk-button mk-button--ghost" type="button">Ghost</button>
+            <button class="mk-button mk-button--sm" type="button">Small</button>
+            <button class="mk-button" type="button" disabled>Disabled</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="mk-system-section" id="molecules" aria-labelledby="molecules-title">
+      <div class="mk-system-section-label">
+        <span class="mk-tag">06 / Molecules</span>
+        <p class="mk-system-section-note">Связанные атомы</p>
+      </div>
+      <div class="mk-system-section-content">
+        <div class="mk-system-section-heading">
+          <h2 id="molecules-title" class="display-title">Молекулы</h2>
+        </div>
+
+        <article class="mk-system-doc-block">
+          <div class="mk-system-component-head"><h3>Хедер: white</h3><code>.mk-topbar</code></div>
+          <div class="mk-system-header-demo mk-system-surface--white">
+            <div class="mk-topbar mk-system-demo-topbar">
+              <div class="mk-brand"><a class="mk-logo" href="#molecules" aria-label="MasterKit"><img src="assets/figma/logo-main.svg" alt="MasterKit"></a><span class="mk-lang">RU <img src="assets/figma/chevron.svg" alt=""></span></div>
+              <nav class="mk-nav" aria-label="Пример основной навигации"><a href="#molecules">О компании</a><a href="#molecules">Продукция</a><a href="#molecules">Где купить</a><a href="#molecules">Гарантия</a></nav>
+              <a class="mk-search" href="#molecules"><img src="assets/figma/search.svg" alt="">Поиск по каталогу</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="mk-system-doc-block">
+          <div class="mk-system-component-head"><h3>Хедер: on-image</h3><code>.mk-topbar.on-dark</code></div>
+          <div class="mk-system-header-demo mk-system-header-demo--image">
+            <div class="mk-topbar on-dark mk-system-demo-topbar">
+              <div class="mk-brand"><a class="mk-logo" href="#molecules" aria-label="MasterKit"><img src="assets/figma/logo-main.svg" alt="MasterKit"></a><span class="mk-lang">RU <img src="assets/figma/chevron.svg" alt=""></span></div>
+              <nav class="mk-nav" aria-label="Пример основной навигации на изображении"><a href="#molecules">О компании</a><a href="#molecules">Продукция</a><a href="#molecules">Где купить</a><a href="#molecules">Гарантия</a></nav>
+              <a class="mk-search" href="#molecules"><img src="assets/figma/search.svg" alt="">Поиск по каталогу</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="mk-system-doc-block">
+          <div class="mk-system-component-head"><h3>Поиск: четыре подтверждённых варианта</h3><code>.search-line[data-mk-search-size]</code></div>
+          <div class="mk-system-search-stack">
+            <div><span class="mk-system-variant-label">L / white</span><div class="search-line" data-mk-search="catalog" data-mk-search-size="l"><img class="search-large-icon" src="assets/figma/search-large.svg" alt=""><div class="search-input-wrap"><div class="search-input-suggestion-layer" aria-hidden="true"><span class="search-input-placeholder">77A2281</span><span class="search-input-ghost"></span></div><input class="search-input" type="search" aria-label="Поиск по каталогу, размер L"></div></div></div>
+            <div class="mk-system-surface--image"><span class="mk-system-variant-label">L / on-image</span><div class="search-line search-line--on-dark" data-mk-search="catalog" data-mk-search-size="l"><img class="search-large-icon" src="assets/figma/search-large.svg" alt=""><div class="search-input-wrap"><div class="search-input-suggestion-layer" aria-hidden="true"><span class="search-input-placeholder">77A2281</span><span class="search-input-ghost"></span></div><input class="search-input" type="search" aria-label="Поиск по каталогу на изображении, размер L"></div></div></div>
+            <div><span class="mk-system-variant-label">M / white</span><div class="search-line mk-system-search--m" data-mk-search="vehicle" data-mk-search-size="m"><img class="search-large-icon" src="assets/figma/search-large.svg" alt=""><div class="search-input-wrap"><div class="search-input-suggestion-layer" aria-hidden="true"><span class="search-input-placeholder">Поиск по машине</span><span class="search-input-ghost"></span></div><input class="search-input" type="search" aria-label="Поиск по машине, размер M"></div></div></div>
+            <div class="mk-system-surface--image"><span class="mk-system-variant-label">M / on-image</span><div class="search-line search-line--on-dark mk-system-search--m" data-mk-search="vehicle" data-mk-search-size="m"><img class="search-large-icon" src="assets/figma/search-large.svg" alt=""><div class="search-input-wrap"><div class="search-input-suggestion-layer" aria-hidden="true"><span class="search-input-placeholder">Поиск по машине</span><span class="search-input-ghost"></span></div><input class="search-input" type="search" aria-label="Поиск по машине на изображении, размер M"></div></div></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="mk-system-section" id="components" aria-labelledby="components-title">
+      <div class="mk-system-section-label">
+        <span class="mk-tag">07 / Components</span>
+        <p class="mk-system-section-note">Live component API</p>
+      </div>
+      <div class="mk-system-section-content">
+        <div class="mk-system-section-heading">
+          <h2 id="components-title" class="display-title">Компоненты</h2>
+        </div>
+
+        <div class="mk-system-component-grid">
+          <article class="mk-system-component">
+            <div class="mk-system-component-head"><h3>Button</h3><code>.mk-button</code></div>
+            <div class="mk-system-component-preview mk-system-component-preview--buttons">
+              <button class="mk-button mk-button--primary" type="button">Primary <span aria-hidden="true">↗</span></button>
+              <button class="mk-button mk-button--dark" type="button">Dark <span aria-hidden="true">↗</span></button>
+              <button class="mk-button mk-button--ghost" type="button">Ghost <span aria-hidden="true">↗</span></button>
+              <button class="mk-button mk-button--sm" type="button">Small</button>
+              <button class="mk-button" type="button" disabled>Disabled</button>
+            </div>
+          </article>
+
+          <article class="mk-system-component">
+            <div class="mk-system-component-head"><h3>Card</h3><code>.mk-card</code></div>
+            <div class="mk-system-component-preview">
+              <article class="mk-card mk-system-card-demo">
+                <div class="mk-card__body"><p class="mk-card__meta">Product / 01</p><h4 class="mk-card__title">Ремкомплект тормозной системы</h4><p class="mk-card__meta">Совместимость и характеристики</p></div>
+              </article>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="mk-system-section" id="patterns" aria-labelledby="patterns-title">
+      <div class="mk-system-section-label">
+        <span class="mk-tag">08 / Patterns</span>
+        <p class="mk-system-section-note">Сценарии каталога и контента</p>
+      </div>
+      <div class="mk-system-section-content">
+        <div class="mk-system-section-heading">
+          <h2 id="patterns-title" class="display-title">Паттерны</h2>
+        </div>
+
+        <article class="mk-system-doc-block">
+          <div class="mk-system-component-head"><h3>Шапка попапа: classic</h3><code>.compat-header--classic</code></div>
+          <div class="mk-system-popup-frame">
+            <header class="compat-header compat-header--classic">
+              <div class="compat-photo-frame"><img class="compat-photo" src="assets/catalog/product-10.png" alt="Пример детали MasterKit"></div>
+              <div class="compat-heading-copy"><h2 class="compat-title">77A2281</h2><p class="compat-description">Ремкомплект суппорта</p></div>
+            </header>
+          </div>
+        </article>
+
+        <article class="mk-system-doc-block">
+          <div class="mk-system-component-head"><h3>Шапка попапа: product / Figma</h3><code>.compat-header--product</code></div>
+          <div class="mk-system-popup-frame mk-system-popup-frame--product">
+            <header class="compat-header compat-header--product">
+              <div class="compat-header-main">
+                <div class="compat-photo-frame"><img class="compat-photo" src="assets/catalog/product-10.png" alt="Пример детали MasterKit"></div>
+                <div class="compat-product-copy"><div class="compat-heading-copy"><h2 class="compat-title">77A2281</h2><p class="compat-description">Ремкомплект суппорта</p></div><div class="compat-product-tags" aria-label="Характеристики детали"><span class="compat-product-tag"><span class="compat-product-tag-label">Тип</span> Ремкомплект</span><a class="compat-product-tag compat-product-tag--link" href="#patterns">Каталог</a></div></div>
+              </div>
+              <aside class="compat-header-aside"><p class="compat-header-note">Продукция выпускается на 47 заводах и проходит контроль качества на каждом этапе производства.</p><div class="compat-specs"><div class="compat-spec-row"><span class="compat-spec-label">Бренд</span><span class="compat-spec-value">MasterKit</span></div><div class="compat-spec-row"><span class="compat-spec-label">Категория</span><span class="compat-spec-value">Тормозная система</span></div></div></aside>
+            </header>
+          </div>
+        </article>
+
+        <article class="mk-system-doc-block">
+          <div class="mk-system-component-head"><h3>Результаты поиска: summary и раскрытые детали</h3><code>.compat-summary / .compat-table-wrap</code></div>
+          <div class="mk-system-results-demo">
+            <div class="compat-summary" aria-label="Сводка результатов поиска">
+              <section class="compat-summary-group" aria-label="Volkswagen"><span class="compat-summary-brand">Volkswagen</span><div class="compat-summary-models"><div class="compat-summary-model-row"><span class="compat-summary-model">Golf <span class="compat-model-code">VII</span></span><span class="compat-summary-modifications"><span class="compat-summary-modification">1.4 TSI</span><span class="compat-summary-modification">1.6 TDI</span></span></div><div class="compat-summary-model-row"><span class="compat-summary-model">Passat</span><span class="compat-summary-modifications"><span class="compat-summary-modification">2.0 TDI</span></span></div></div></section>
+            </div>
+            <div class="mk-system-results-divider"><span>Развернуто / table detail</span><button class="compat-view-toggle" type="button" aria-expanded="true">Свернуть</button></div>
+            <div class="compat-table-wrap">
+              <table class="compat-table" aria-label="Детали применимости">
+                <colgroup><col style="width:12.5%"><col style="width:25%"><col style="width:12.5%"><col style="width:12.5%"><col style="width:12.5%"><col style="width:7.5%"><col style="width:7.5%"><col style="width:10%"></colgroup>
+                <thead class="sr-only"><tr><th>Марка</th><th>Модель</th><th>Модификация</th><th>Кузов</th><th>Годы выпуска</th><th>Код двигателя</th><th>Мощность, л.с.</th><th>Топливо</th></tr></thead>
+                <tbody>
+                  <tr class="brand-start mk-system-table-row--hovered" tabindex="0" role="link" aria-label="Volkswagen Golf VII 1.4 TSI"><td class="compat-group compat-group-0" rowspan="2"><span class="compat-sticky-label">Volkswagen</span></td><td class="compat-group" rowspan="2"><span class="compat-sticky-label">Golf <span class="compat-model-code">VII</span></span></td><td class="compat-group compat-group-2"><span class="compat-sticky-label">1.4 TSI</span></td><td class="compat-data" data-col="3" data-label="Кузов">Hatchback</td><td class="compat-data" data-col="4" data-label="Годы выпуска"><span class="compat-years-value has-range"><span>2012</span><span>2017</span></span></td><td class="compat-data" data-col="5" data-label="Код двигателя">CAXA</td><td class="compat-data" data-col="6" data-label="Мощность, л.с.">122</td><td class="compat-data" data-col="7" data-label="Топливо">Бензин</td></tr>
+                  <tr class="modification-start" tabindex="0" role="link" aria-label="Volkswagen Golf VII 1.6 TDI"><td class="compat-group compat-group-2"><span class="compat-sticky-label">1.6 TDI</span></td><td class="compat-data" data-col="3" data-label="Кузов">Hatchback</td><td class="compat-data" data-col="4" data-label="Годы выпуска"><span class="compat-years-value has-range"><span>2013</span><span>2018</span></span></td><td class="compat-data" data-col="5" data-label="Код двигателя">CLHA</td><td class="compat-data" data-col="6" data-label="Мощность, л.с.">105</td><td class="compat-data" data-col="7" data-label="Топливо">Дизель</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <article class="mk-system-doc-block">
+          <div class="mk-system-component-head"><h3>Строки таблицы: состояния</h3><code>.compat-table tr</code></div>
+          <div class="mk-system-table-state-list">
+            <div><span class="mk-system-table-state">Default</span><span>граница разделяет строки</span></div>
+            <div class="mk-system-table-state mk-system-table-state--hover">Hover</div>
+            <div><span class="mk-system-table-state">Brand start</span><span>начало новой марки, верхняя граница возвращается</span></div>
+            <div><span class="mk-system-table-state mk-system-table-state--focus">Focus</span><span>без скругления и обводки</span></div>
+          </div>
+        </article>
+
+        <article class="mk-system-doc-block">
+          <div class="mk-system-component-head"><h3>Аккордеоны: L / M / S</h3><code>.accordion details</code></div>
+          <div class="mk-system-accordion-list">
+            <div class="mk-system-accordion-demo mk-system-accordion-demo--lg">
+              <span class="mk-system-variant-label">L / editorial</span>
+              <div class="accordion">
+                <details open><summary>Гарантия</summary><p>Продукция выпускается на 47 заводах с применением современных технологий и проходит строгий контроль качества на каждом этапе производства.<br><br>Оптимальное соотношение качества и цены сделало MasterKit брендом с доверием автомобилистов, автосервисов и магазинов запчастей.</p></details>
+                <details><summary>История бренда</summary><p>Продукция выпускается на 47 заводах с применением современных технологий и проходит строгий контроль качества на каждом этапе производства.<br><br>Оптимальное соотношение качества и цены сделало MasterKit брендом с доверием автомобилистов, автосервисов и магазинов запчастей.</p></details>
+                <details><summary>Партнеры</summary><p>Продукция выпускается на 47 заводах с применением современных технологий и проходит строгий контроль качества на каждом этапе производства.<br><br>Оптимальное соотношение качества и цены сделало MasterKit брендом с доверием автомобилистов, автосервисов и магазинов запчастей.</p></details>
+              </div>
+            </div>
+            <div class="mk-system-accordion-demo mk-system-accordion-demo--md">
+              <span class="mk-system-variant-label">M / default</span>
+              <div class="accordion">
+                <details><summary>Квалифицированная установка</summary><p>Выполнены инструкции по установке и условия обслуживания оригинальных изделий и продукции MasterKit, а автомобиль обслуживался квалифицированно.</p></details>
+                <details><summary>Срок замены не истёк</summary><p>Выполнены инструкции по установке и условия обслуживания оригинальных изделий и продукции MasterKit, а автомобиль обслуживался квалифицированно.</p></details>
+                <details open><summary>Соблюдение инструкций и техобслуживания</summary><p>Выполнены инструкции по установке и условия обслуживания оригинальных изделий и продукции MasterKit, а автомобиль обслуживался квалифицированно.</p></details>
+                <details><summary>Правильный подбор и полный комплект деталей</summary><p>Выполнены инструкции по установке и условия обслуживания оригинальных изделий и продукции MasterKit, а автомобиль обслуживался квалифицированно.</p></details>
+              </div>
+            </div>
+            <div class="mk-system-accordion-demo mk-system-accordion-demo--sm mk-system-surface--image">
+              <span class="mk-system-variant-label">S / on-image</span>
+              <div class="accordion">
+                <details><summary>Особый статус</summary><p>Прокачивай свой уровень в клубе, получай уникальный статус, больше привилегий и эксклюзивные бонусы.</p></details>
+                <details><summary>Реальные деньги</summary><p>Прокачивай свой уровень в клубе, получай уникальный статус, больше привилегий и эксклюзивные бонусы.</p></details>
+                <details open><summary>Персональный статус</summary><p>Прокачивай свой уровень в клубе, получай уникальный статус, больше привилегий и эксклюзивные бонусы.</p></details>
+                <details><summary>Скидочная система</summary><p>Прокачивай свой уровень в клубе, получай уникальный статус, больше привилегий и эксклюзивные бонусы.</p></details>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+        <article class="mk-system-doc-block">
+          <div class="mk-system-component-head"><h3>Каталог: утверждённые interaction contracts</h3><code>mk-catalog-card / mk-card-carousel / mk-vehicle-picker</code></div>
+          <div class="mk-system-state-list">
+            <div><strong>Карточка</strong><code>mk-card mk-catalog-card</code><span>S / M / L, hover, focus, description-open</span></div>
+            <div><strong>Описание</strong><code>mk-card__description</code><span>выезжает снизу, переключает «Подробнее» / «Закрыть»</span></div>
+            <div><strong>Курсорное действие</strong><code>mk-cursor-action</code><span>fixed, edge-aware, delayed, pointer-events none</span></div>
+            <div><strong>Карусель</strong><code>mk-card-carousel</code><span>горизонтальный overflow, progress thumb, без вертикального скролла</span></div>
+            <div><strong>Автомобиль</strong><code>mk-vehicle-picker</code><span>Марка / Модель, сохранение scroll position, конфигурации</span></div>
+            <div><strong>Навигация</strong><code>mk-sticky-nav</code><span>появляется на scroll up после первого раздела</span></div>
+            <div><strong>Идентичность секции</strong><code>mk-section-identity</code><span>логотип и цветная полоса синхронно меняются по секциям</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="mk-system-footer-note" aria-labelledby="usage-title">
+      <div class="mk-system-section-label"><span class="mk-tag">09 / Usage</span></div>
+      <div><h2 id="usage-title" class="display-title">Один источник истины</h2></div>
+    </section>
+  </main>
+
+  <script src="masterkit-components.js?v=design-system-catalog-2"></script>
+  <script src="masterkit-links.js"></script>
+  <script src="masterkit-system.js"></script>
+</body>
+</html>

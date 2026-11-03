@@ -1,0 +1,348 @@
+/*
+ * MasterKit grid system
+ *
+ * This is the single structural layer shared by every active page. Page files
+ * own content and art direction; this file owns rails, repeated component
+ * geometry and breakpoint behavior. Layout is content-driven: Grid controls
+ * columns and alignment, while intrinsic content controls height.
+ */
+
+:root {
+  --mk-grid-inline-padding: var(--mk-page-gutter);
+  --mk-grid-columns-active: var(--mk-grid-columns);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Shared header primitives */
+.mk-topbar,
+.site-header-top,
+.header {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  align-items: start;
+  column-gap: var(--mk-space-4);
+  min-width: 0;
+}
+
+.mk-brand,
+.site-brand {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  align-items: start;
+  column-gap: var(--mk-space-4);
+  min-width: 0;
+}
+
+.mk-nav,
+.site-nav,
+.nav {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  justify-content: center;
+  align-items: center;
+  gap: var(--mk-space-6);
+  min-width: 0;
+}
+
+.mk-nav a,
+.site-nav a,
+.nav a,
+.mk-search,
+.site-search,
+.search-link,
+.locale {
+  display: grid;
+  grid-auto-flow: column;
+  align-items: center;
+  gap: var(--mk-space-2);
+  min-width: 0;
+}
+
+.mk-search,
+.site-search,
+.search-link { justify-content: end; }
+
+.hero,
+.site-header,
+.hero-image,
+.promo-hero {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.hero-image > .mk-topbar,
+.promo-hero > .mk-topbar { grid-row: 1; }
+
+.hero-image > .hero-title-wrap,
+.promo-hero > .display { grid-row: 2; align-self: end; }
+
+.warranty-page-shell .hero-title-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-self: stretch;
+  grid-row: 2;
+}
+
+.hero-title-wrap,
+.page-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: end;
+  gap: var(--mk-space-6);
+  min-width: 0;
+}
+
+/* Catalog rails */
+.hero-search {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: var(--mk-space-4);
+  min-width: 0;
+}
+
+.catalog-section,
+.section-content {
+  min-width: 0;
+}
+
+.section-content { display: grid; row-gap: var(--mk-grid-section-gap); }
+
+.tile { display: grid; min-width: 0; }
+
+.tile-visual {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+}
+
+.table-values { display: grid; gap: var(--mk-space-1); }
+
+body:not(.accordion-page) > main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--mk-grid-section-gap);
+}
+
+body.accordion-page > main {
+  display: grid;
+  row-gap: 0;
+}
+
+body > main .table-row > div:first-child { display: grid; }
+
+/* Repeated cards and text blocks */
+.news-feature .copy,
+.news-hero .copy,
+.news-tile,
+.related-card,
+.map-card,
+.market-card,
+.partner-card,
+.contact-card,
+.home-news-card .copy,
+.promo-callout {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-content: stretch;
+  min-width: 0;
+}
+
+.news-feature .copy,
+.news-hero .copy,
+.news-tile,
+.related-card,
+.map-card,
+.market-card,
+.partner-card,
+.contact-card,
+.home-news-card .copy { gap: var(--mk-space-4); }
+
+.news-feature .copy > :last-child,
+.news-hero .copy > :last-child,
+.news-tile > :last-child,
+.related-card > :last-child,
+.map-card > :last-child,
+.market-card > :last-child,
+.partner-card > :last-child,
+.contact-card > :last-child,
+.home-news-card .copy > :last-child { align-self: end; }
+
+.news-heading,
+.dealer-banner,
+.club-bar,
+.home-news-heading,
+.home-news-subscribe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: end;
+  gap: var(--mk-space-6);
+}
+
+.news-tags { justify-self: end; }
+
+.news-cta .cta-search,
+.home-cta-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: var(--mk-space-6);
+}
+
+body .marketplaces .market-card,
+body .home-page .home-news-card {
+  display: grid;
+}
+
+body .marketplaces .market-card { grid-template-rows: auto 1fr auto; }
+body .home-page .home-news-card { grid-template-rows: 1fr auto; }
+
+.home-cta-placeholder,
+.home-cta-marketplace-line,
+.home-cta-marketplace-logos,
+.home-news-subscribe a {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  align-items: center;
+  gap: var(--mk-space-3);
+}
+
+/* Homepage structural grid */
+.home-page .home-hero-actions { display: grid; justify-items: end; }
+
+/* Keep the news title wide enough for the reference two-line heading without overflow. */
+.home-page .home-news-heading {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  column-gap: var(--mk-space-7);
+}
+
+.home-page .home-product-grid { display: grid; row-gap: var(--mk-grid-gap); }
+
+.accordion:not(.home-accordions):not(.home-club-top) summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+}
+
+.logo-strip,
+.field,
+.dealer-search {
+  display: grid;
+}
+
+.logo-strip { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.field { align-items: center; }
+
+/* About page content groups */
+.media-column,
+.intro-top,
+.fact-list,
+.partner-card,
+.contact-card,
+.numbers-list { display: grid; }
+
+.media-column,
+.intro-top,
+.fact-list,
+.numbers-list { align-content: start; }
+
+.partner-card,
+.contact-card { grid-template-rows: auto 1fr auto; }
+
+/* Responsive column drop */
+@media (max-width: 1023px) {
+  :root {
+    --mk-grid-columns-active: var(--mk-grid-columns-tablet);
+    --mk-page-gutter: 20px;
+  }
+
+  .mk-topbar,
+  .site-header-top,
+  .header {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    row-gap: var(--mk-space-4);
+  }
+
+  .mk-nav,
+  .site-nav,
+  .nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: start;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .mk-search,
+  .site-search,
+  .search-link { grid-column: 2; grid-row: 1; }
+
+  .hero-title-wrap,
+  .page-hero { grid-template-columns: minmax(0, 1fr); }
+
+  .news-heading,
+  .dealer-banner,
+  .club-bar,
+  .home-news-heading,
+  .home-news-subscribe { grid-template-columns: minmax(0, 1fr); }
+
+  .news-tags { justify-self: start; }
+
+  .home-page .home-news-heading { grid-template-columns: minmax(0, 1fr); }
+  .home-page .home-cta-marketplace-line { display: flex; flex-wrap: wrap; gap: var(--mk-space-3); }
+
+  .home-page .home-hero-actions { justify-items: start; }
+}
+
+@media (max-width: 650px) {
+  :root {
+    --mk-grid-columns-active: var(--mk-grid-columns-mobile);
+    --mk-page-gutter: 16px;
+  }
+
+  .mk-topbar,
+  .site-header-top,
+  .header {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    column-gap: var(--mk-space-3);
+  }
+
+  .mk-brand,
+  .site-brand { column-gap: var(--mk-space-2); }
+
+  .mk-nav,
+  .site-nav,
+  .nav { gap: var(--mk-space-4); }
+
+  .mk-search,
+  .site-search,
+  .search-link { justify-content: end; }
+
+  .hero-search { grid-template-columns: max-content minmax(0, 1fr); }
+
+  .news-cta .cta-search,
+  .home-cta-search { grid-template-columns: minmax(0, 1fr) max-content; gap: var(--mk-space-3); }
+
+  .home-page .home-news-heading,
+  .home-page .home-news-subscribe { display: grid; }
+
+  .home-page .home-news-heading { display: block; }
+  .home-page .home-news-subscribe {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    width: 100%;
+  }
+  .home-page .home-news-subscribe button { justify-self: start; max-width: 100%; white-space: normal; }
+
+  .home-page .home-cta-placeholder { min-width: 0; white-space: normal; }
+
+  .media-column,
+  .intro-top,
+  .fact-list,
+  .numbers-list { display: grid; }
+}

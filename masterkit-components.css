@@ -1,0 +1,479 @@
+/* MasterKit component layer.
+   Use mk-* classes for new markup. Existing page classes remain supported as
+   compatibility aliases until each page is migrated to the component API. */
+
+/* Button: link and button elements share the same visual contract. */
+.mk-button,
+.home-button,
+.home-catalog-link,
+.home-club-link,
+.cta-search button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--mk-button-height);
+  gap: var(--mk-space-4);
+  padding: 0 var(--mk-button-padding-inline);
+  border: 0;
+  border-radius: var(--mk-radius-none);
+  background: var(--mk-white);
+  color: var(--mk-ink);
+  font-family: var(--mk-font-body);
+  font-size: var(--mk-type-body-size);
+  font-weight: var(--mk-weight-medium);
+  line-height: var(--mk-type-body-line);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--mk-motion-fast) ease, color var(--mk-motion-fast) ease, border-color var(--mk-motion-fast) ease;
+}
+
+.mk-button:hover,
+.home-button:hover,
+.home-catalog-link:hover,
+.home-club-link:hover,
+.cta-search button:hover,
+.mk-button:focus-visible,
+.home-button:focus-visible { background: var(--mk-red); color: var(--mk-white); }
+
+.mk-button--primary,
+.home-button.red { background: var(--mk-red); color: var(--mk-white); }
+
+.mk-button--dark,
+.home-button.dark,
+.cta-search button { background: var(--mk-ink); color: var(--mk-white); }
+
+.mk-button--dark:hover,
+.home-button.dark:hover,
+.cta-search button:hover { background: var(--mk-red); }
+
+.mk-button--ghost { border: var(--mk-border-thin); background: transparent; }
+.mk-button--sm { min-height: var(--mk-button-height-sm); padding-inline: var(--mk-space-4); font-size: var(--mk-type-body-size); line-height: var(--mk-type-body-line); }
+.mk-button:disabled,
+.home-button:disabled,
+.cta-search button:disabled,
+.mk-button[aria-disabled="true"] { opacity: .45; cursor: not-allowed; pointer-events: none; }
+
+/* Tag: compact filter, category or anchor label. */
+.mk-tag,
+.search-mode-tag,
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--mk-tag-height);
+  gap: var(--mk-space-2);
+  padding: var(--mk-tag-padding-block) var(--mk-tag-padding-inline);
+  border: 0;
+  border-radius: var(--mk-radius-pill);
+  background: var(--mk-color-line-light);
+  color: var(--mk-ink);
+  font-family: var(--mk-font-body);
+  font-size: var(--mk-type-body-sm-size);
+  font-weight: var(--mk-weight-medium);
+  line-height: var(--mk-type-body-sm-line);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background-color var(--mk-motion-fast) ease, color var(--mk-motion-fast) ease;
+}
+
+.mk-tag:where(:not(.mk-tag--active)):hover,
+.mk-tag:where(:not(.mk-tag--active)):focus-visible,
+.search-mode-tag:where(:not(.is-active)):hover,
+.search-mode-tag:where(:not(.is-active)):focus-visible,
+.tag:where(:not(.active)):hover,
+.tag:where(:not(.active)):focus-visible {
+  background: var(--mk-color-surface-hover);
+  color: var(--mk-ink);
+}
+
+.mk-tag--active,
+.search-mode-tag.is-active,
+.tag.active { background: var(--mk-ink); color: var(--mk-white); }
+
+.mk-tag--active:hover,
+.mk-tag--active:focus-visible {
+  background: var(--mk-red);
+  color: var(--mk-white);
+}
+
+.mk-tag--on-dark,
+.search-mode-tag--on-dark {
+  background: var(--mk-color-on-dark-surface);
+  color: var(--mk-white);
+  transition: background-color var(--mk-motion-fast) ease;
+  -webkit-backdrop-filter: blur(var(--mk-tag-backdrop-blur));
+  backdrop-filter: blur(var(--mk-tag-backdrop-blur));
+}
+
+.mk-tag--on-dark:where(:not(.mk-tag--active)):hover,
+.mk-tag--on-dark:where(:not(.mk-tag--active)):focus-visible,
+.search-mode-tag--on-dark:where(:not(.is-active)):hover,
+.search-mode-tag--on-dark:where(:not(.is-active)):focus-visible {
+  background: var(--mk-color-on-dark-surface-hover);
+  color: var(--mk-white);
+}
+
+.mk-tag--on-dark.mk-tag--active,
+.search-mode-tag--on-dark.is-active {
+  background: var(--mk-white);
+  color: var(--mk-ink);
+}
+
+/* Card: shared surface rules. Page classes own layout and content spacing. */
+.mk-card,
+.mk-card--news,
+.mk-card--product,
+.mk-card--contact,
+.home-news-card,
+.news-feature,
+.news-tile,
+.related-card,
+.partner-card,
+.contact-card,
+.market-card,
+.map-card,
+.warranty-card,
+.promo-callout {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--mk-white);
+}
+
+.mk-card__media { display: block; width: 100%; height: auto; object-fit: cover; }
+.mk-card__body { min-width: 0; padding: var(--mk-card-padding); }
+.mk-card__title { margin: 0; font-family: var(--mk-font-body); font-size: var(--mk-type-heading-3-size); line-height: var(--mk-type-heading-3-line); }
+.mk-card__meta { color: var(--mk-color-muted-strong); font-size: var(--mk-type-meta-size); line-height: var(--mk-type-meta-line); }
+
+/* Disclosure control: the JS component owns state, CSS owns the contract. */
+.mk-disclosure,
+.home-disclosure {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 var(--mk-disclosure-size);
+  width: var(--mk-disclosure-size);
+  height: var(--mk-disclosure-size);
+  border-radius: 50%;
+  background: var(--mk-red);
+  color: var(--mk-white);
+  font-family: var(--mk-font-body);
+  font-size: var(--mk-type-body-size);
+  line-height: var(--mk-type-body-line);
+}
+
+.mk-disclosure-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: var(--mk-control-height);
+  padding: var(--mk-space-3) 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mk-disclosure-panel {
+  box-sizing: border-box;
+  min-width: 0;
+  height: auto;
+  overflow: hidden;
+  opacity: 1;
+  transition: height var(--mk-motion-accordion, 360ms) cubic-bezier(.4, 0, .2, 1), opacity var(--mk-motion-fast, 220ms) ease;
+}
+
+.mk-disclosure-panel[hidden] {
+  display: block;
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.mk-disclosure-icon {
+  transform: rotate(0deg);
+  transform-origin: center;
+  transition: transform var(--mk-motion-fast, 300ms) cubic-bezier(.4, 0, .2, 1), background-color var(--mk-motion-fast, 300ms) ease, color var(--mk-motion-fast, 300ms) ease;
+}
+
+.mk-disclosure-icon.is-open { transform: rotate(45deg); }
+
+/* The fourth catalog uses the same disclosure controller for its full section panel. */
+body.accordion-page .catalog-section .section-content.mk-disclosure-panel,
+body.accordion-page .catalog-section .section-content.mk-disclosure-panel[hidden] {
+  display: block;
+}
+
+body.accordion-page .catalog-section .section-content.mk-disclosure-panel[hidden] {
+  height: 0;
+  min-height: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+/* Native details keep their semantics while the shared controller animates the panel. */
+.mk-details > summary::after,
+.mk-details[open] > summary::after {
+  content: "+";
+  display: inline-grid;
+  place-items: center;
+  transform: rotate(0deg);
+  transition: transform var(--mk-motion-fast, 300ms) cubic-bezier(.4, 0, .2, 1);
+}
+
+.mk-details.is-open > summary::after { transform: rotate(45deg); }
+
+/* Search field: icon, input and action keep one aligned row. */
+.mk-search-field {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: var(--mk-control-height);
+  gap: var(--mk-space-4);
+  border-bottom: var(--mk-border-thin);
+}
+
+.mk-search-field__icon { flex: 0 0 var(--mk-icon-search); width: var(--mk-icon-search); height: var(--mk-icon-search); object-fit: contain; }
+.mk-search-field__input { min-width: 0; flex: 1 1 auto; border: 0; outline: 0; background: transparent; color: var(--mk-ink); font-family: var(--mk-font-body); font-size: var(--mk-type-body-size); font-weight: var(--mk-weight-medium); line-height: var(--mk-type-body-line); }
+.mk-search-field__action { flex: 0 0 auto; }
+
+/* The same search field on dark surfaces; markup and interaction stay shared. */
+.mk-search-field--light { border-bottom-color: var(--mk-color-on-dark-muted); color: var(--mk-white); }
+.mk-search-field--light .mk-search-field__icon { filter: brightness(0) invert(1); }
+.mk-search-field--light .mk-search-field__input { color: var(--mk-white); caret-color: var(--mk-white); }
+.mk-search-field--light .mk-search-field__input::placeholder { color: var(--mk-color-on-dark-muted); opacity: 1; }
+
+/* Canonical catalog search line. L/M size differences belong to page variants;
+   markup, focus behavior and suggestion layers stay identical everywhere. */
+.search-line {
+  display: flex;
+  align-items: center;
+  gap: var(--mk-space-3);
+  width: 100%;
+  min-width: 0;
+  padding: var(--mk-space-3) 0;
+  border-bottom: var(--mk-border-light);
+  transition: border-color var(--mk-motion-fast) ease;
+}
+
+.search-line:hover { border-color: var(--mk-color-muted-soft); }
+.search-line:focus-within { border-color: var(--mk-ink); }
+.search-large-icon { display: block; flex: 0 0 var(--mk-icon-search); width: var(--mk-icon-search); height: var(--mk-icon-search); }
+.search-input-wrap { position: relative; display: flex; align-items: center; min-width: 0; flex: 1 1 auto; height: var(--mk-control-height-mobile); }
+.search-input-suggestion-layer { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(to right, var(--mk-ink) 0, var(--mk-ink) calc(100% - var(--mk-space-24)), transparent 100%); mask-image: linear-gradient(to right, var(--mk-ink) 0, var(--mk-ink) calc(100% - var(--mk-space-24)), transparent 100%); }
+.search-input-placeholder,
+.search-input-ghost,
+.search-input {
+  font-family: var(--mk-font-display);
+  font-size: var(--mk-type-input-size);
+  font-weight: var(--mk-weight-medium);
+  line-height: var(--mk-type-input-line);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.search-input-placeholder,
+.search-input-ghost { position: absolute; z-index: 0; inset: 0; display: flex; align-items: center; overflow: visible; color: var(--mk-color-muted-soft); pointer-events: none; }
+.search-input-placeholder { transition: opacity var(--mk-motion-fast) ease; }
+.search-input-placeholder.is-changing,
+.search-input-placeholder.is-erasing,
+.search-input-placeholder.is-hidden { opacity: 0; }
+.search-input-placeholder.is-hidden { visibility: hidden; }
+.search-input-ghost { opacity: 0; visibility: hidden; transition: opacity var(--mk-motion-fast) ease; transform: translateX(0); }
+.search-input-ghost { white-space: pre; }
+.search-input-ghost.is-visible { opacity: 1; visibility: visible; }
+.search-input { position: relative; z-index: 1; display: block; min-width: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: var(--mk-radius-none); background: transparent; color: var(--mk-ink); caret-color: var(--mk-ink); text-transform: uppercase; outline: 0; }
+.search-input::-webkit-search-cancel-button { appearance: none; -webkit-appearance: none; width: 0; height: 0; margin: 0; }
+.mk-catalog-search[data-has-value] .search-large-icon { opacity: var(--mk-search-icon-value-opacity); }
+.search-line--on-dark { border-bottom: var(--mk-border-on-dark-strong); color: var(--mk-white); }
+.search-line--on-dark:hover { border-color: var(--mk-white); }
+.search-line--on-dark:focus-within { border-color: var(--mk-white); }
+.search-line--on-dark .search-large-icon { filter: brightness(0) invert(1); }
+.search-line--on-dark .search-input { color: var(--mk-white); caret-color: var(--mk-white); }
+.search-line--on-dark .search-input-placeholder,
+.search-line--on-dark .search-input-ghost { color: var(--mk-color-on-dark-soft); }
+
+/* Catalog card contract. The catalog page may add layout-specific tile classes,
+   but these semantic hooks own the reusable card states. */
+.mk-catalog-search,
+.mk-search-suggestions,
+.mk-vehicle-picker {
+  min-width: 0;
+  width: 100%;
+}
+
+.mk-catalog-search__field { min-width: 0; width: 100%; }
+
+.mk-vehicle-picker { position: relative; }
+
+.mk-sticky-nav,
+.mk-section-identity {
+  pointer-events: none;
+}
+
+.mk-sticky-nav > *,
+.mk-section-identity.is-visible {
+  pointer-events: auto;
+}
+
+.mk-catalog-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.mk-card__description,
+.mk-catalog-card__description {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  padding: var(--mk-card-padding);
+  overflow: auto;
+  background: var(--mk-red);
+  color: var(--mk-white);
+  pointer-events: none;
+  transform: translateY(100%);
+  transition: transform var(--mk-motion-accordion) ease;
+}
+
+.mk-card.is-description-open .mk-card__description,
+.mk-catalog-card.is-description-open .mk-card__description,
+.mk-catalog-card.is-description-open .mk-catalog-card__description {
+  pointer-events: auto;
+  transform: none;
+}
+
+.mk-card__disclosure,
+.mk-catalog-card__disclosure {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Cursor-follow actions are rendered at document level so cards cannot clip them. */
+.mk-cursor-action {
+  position: fixed;
+  z-index: var(--mk-dev-z-index);
+  top: 0;
+  left: 0;
+  transform: translate3d(var(--mk-cursor-x), var(--mk-cursor-y), 0);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(var(--mk-tag-backdrop-blur));
+  backdrop-filter: blur(var(--mk-tag-backdrop-blur));
+  transition: opacity var(--mk-motion-catalog-cursor) ease,
+    visibility 0s linear var(--mk-motion-catalog-cursor);
+}
+
+.mk-cursor-action.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s, 0s;
+}
+
+.mk-cursor-action.is-repositioning {
+  transition: transform var(--mk-motion-catalog-cursor) cubic-bezier(.22, 1, .36, 1),
+    opacity var(--mk-motion-catalog-cursor) ease,
+    visibility 0s linear var(--mk-motion-catalog-cursor);
+}
+
+/* Shared scroll-indicator geometry for horizontal and vertical collections. */
+.mk-scroll-indicator {
+  position: relative;
+  display: block;
+  pointer-events: none;
+}
+
+.mk-scroll-indicator--horizontal {
+  width: 100%;
+  border-top: var(--mk-border-thin);
+}
+
+.mk-scroll-indicator--vertical {
+  position: absolute;
+  top: var(--mk-catalog-scroll-indicator-inset);
+  right: 0;
+  bottom: var(--mk-catalog-scroll-indicator-inset);
+  z-index: 5;
+  display: none;
+  width: var(--mk-hairline-size);
+}
+
+.mk-scroll-indicator__track {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-left: var(--mk-border-thin);
+}
+
+.mk-scroll-indicator__thumb {
+  position: absolute;
+  top: var(--mk-machine-suggestion-scroll-thumb-offset);
+  left: var(--mk-scroll-indicator-overlap);
+  display: block;
+  width: var(--mk-hairline-size);
+  height: var(--mk-machine-suggestion-scroll-thumb-height);
+  border-left: 1px solid var(--mk-ink);
+}
+
+/* Horizontal card collections share the same no-vertical-overflow contract. */
+.mk-card-carousel {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--mk-catalog-carousel-gap);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.mk-card-carousel::-webkit-scrollbar { display: none; }
+
+.mk-card-carousel__indicator {
+  position: relative;
+  width: 100%;
+  border-top: var(--mk-border-thin);
+}
+
+.mk-card-carousel__thumb {
+  position: absolute;
+  top: var(--mk-scroll-indicator-overlap);
+  left: var(--mk-carousel-thumb-offset, 0%);
+  display: block;
+  width: var(--mk-carousel-thumb-width, 25%);
+  border-top: 1px solid var(--mk-ink);
+}
+
+/* Shared keyboard focus and motion policy. */
+.mk-button:focus-visible,
+.mk-tag:focus-visible,
+.search-mode-tag:focus-visible,
+.mk-disclosure-trigger:focus-visible,
+.mk-search-field__input:focus-visible {
+  outline: var(--mk-focus-width) solid var(--mk-ink);
+  outline-offset: var(--mk-focus-offset);
+}
+
+@media (max-width: 650px) {
+  .mk-button,
+  .home-button { min-height: var(--mk-control-height-mobile); padding-inline: var(--mk-space-4); font-size: var(--mk-type-body-size); line-height: var(--mk-type-body-line); }
+  .mk-card__body { padding: var(--mk-card-padding-mobile); }
+  .mk-disclosure-trigger { min-height: var(--mk-control-height-mobile); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-button,
+  .home-button,
+  .mk-tag,
+  .search-mode-tag,
+  .mk-disclosure-panel,
+  .mk-disclosure-icon,
+  .mk-details > summary::after { transition: none; }
+}

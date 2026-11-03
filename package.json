@@ -1,0 +1,20 @@
+{
+  "name": "masterkit-visual-qa",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "consistency": "node masterkit-consistency-check.mjs",
+    "consistency:report": "node masterkit-consistency-check.mjs --report-only",
+    "visual:qa": "node visual-qa/capture.mjs",
+    "visual:qa:home": "node visual-qa/capture.mjs --page home",
+    "visual:qa:about": "node visual-qa/capture.mjs --page about",
+    "visual:qa:warranty": "node visual-qa/capture.mjs --page warranty",
+    "visual:qa:dealers": "node visual-qa/capture.mjs --page dealers",
+    "visual:qa:catalog": "node visual-qa/capture.mjs --page catalog"
+  },
+  "devDependencies": {
+    "pixelmatch": "^6.0.0",
+    "playwright": "^1.55.0",
+    "pngjs": "^7.0.0"
+  }
+}

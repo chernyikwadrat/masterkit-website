@@ -1,0 +1,1258 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог — Masterkit</title>
+  <style>
+    @font-face { font-family: "Stapel"; src: url("assets/fonts/Stapel_Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Stapel Semi Expanded"; src: url("assets/fonts/Stapel_Semi-Expanded-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+    :root { --paper:#fbfbfb; --white:#fff; --ink:#1c1c1f; --red:#cc0d0d; --tile:#efefef; --muted:rgba(28,28,31,.2); --font:"Stapel",Arial,sans-serif; --page-gutter:24px; --grid-gutter:4px; --grid-columns:var(--mk-catalog-grid-columns); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:auto; }
+    body { margin:0; color:var(--ink); background:var(--paper); font:500 14px/1.2 var(--font); }
+    a { color:inherit; }
+    button,input { font:inherit; }
+    :focus-visible { outline:2px solid var(--red); outline-offset:3px; }
+    .skip-link { position:absolute; top:-48px; left:16px; z-index:10; padding:10px 14px; background:var(--white); }
+    .skip-link:focus { top:12px; }
+    .hero { height:400px; padding:var(--page-gutter); display:flex; flex-direction:column; justify-content:space-between; background:var(--white); }
+    .header { position:relative; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { width:clamp(120px,12vw,170px); height:auto; display:inline-flex; }
+    .brand img { display:block; width:100%; height:auto; }
+    .nav { display:flex; align-items:center; gap:24px; }
+    .nav a,.locale,.search-link { font-size:14px; line-height:18px; white-space:nowrap; text-decoration:none; }
+    .nav a,.locale { display:inline-flex; align-items:center; gap:4px; }
+    .nav img,.locale img { width:12px; height:12px; }
+    .locale { position:absolute; left:186px; top:0; color:var(--red); }
+    .search-link { width:170px; display:inline-flex; align-items:center; justify-content:flex-end; gap:8px; color:var(--red); }
+    .search-link img { width:14px; height:14px; }
+    .catalog-search-eyebrow { display:none; margin:0; color:var(--ink); font-size:14px; line-height:14px; }
+    main { display:flex; flex-direction:column; gap:200px; padding-top:120px; padding-bottom:200px; }
+    .catalog-section { display:block; min-height:0; scroll-margin-top:12px; }
+    .section-label { display:grid; grid-template-columns:var(--grid-columns); column-gap:var(--grid-gutter); align-items:start; padding:0 0 64px var(--page-gutter); }
+    .section-label a { grid-column:1 / span 3; display:block; padding:0; border-radius:0; background:none; font-family:"Stapel Semi Expanded",var(--font); font-size:clamp(21px,3.08vw,45px); font-weight:500; line-height:.95; opacity:1; text-decoration:none; }
+    .section-content { width:100%; min-width:0; display:flex; flex-direction:column; justify-content:space-between; gap:80px; padding:0 var(--page-gutter); }
+    .catalog-section:not(:has(.catalog-table)) { min-height:0; }
+    .mosaic { display:grid; grid-template-columns:var(--grid-columns); column-gap:var(--grid-gutter); row-gap:var(--grid-gutter); grid-auto-flow:row; width:100%; margin-left:0; padding:0; align-items:start; }
+    .tile { --tile-inset:var(--mk-space-3); position:relative; min-width:0; display:flex; flex-direction:column; gap:0; }
+    .tile-visual { --shadow-bottom:15%; --shadow-width:48%; --shadow-height:8%; position:relative; width:100%; height:auto; min-height:0; aspect-ratio:1 / 1; display:grid; place-items:center; overflow:hidden; padding-bottom:0; background:var(--mk-color-surface-open); }
+    .tile-shadow { position:absolute; z-index:0; left:50%; bottom:var(--shadow-bottom); width:var(--shadow-width); height:var(--shadow-height); transform:translate(-50%,50%); border-radius:50%; background:radial-gradient(ellipse at center, rgba(28,28,31,.16) 0%, rgba(28,28,31,.08) 42%, rgba(28,28,31,0) 78%); filter:blur(8px); opacity:.88; pointer-events:none; }
+    .tile-visual img { position:relative; z-index:1; display:block; width:auto; height:auto; max-width:calc(100% - 40px); max-height:calc(100% - 40px); object-fit:contain; transform:translateY(var(--image-shift,18%)); scale:.8; filter:none; }
+    .tile-name { position:absolute; z-index:2; left:var(--tile-inset); right:var(--tile-inset); bottom:var(--tile-inset); margin:0; padding:0; font:var(--mk-weight-medium) var(--mk-type-body-sm-size)/var(--mk-type-body-sm-line) var(--mk-font-body); overflow-wrap:anywhere; opacity:1; color:var(--mk-color-ink); text-shadow:none; transition:opacity .2s ease; }
+    .tile-actions { position:absolute; z-index:auto; right:var(--tile-inset); bottom:var(--tile-inset); display:flex; flex-wrap:wrap; justify-content:flex-end; gap:var(--mk-catalog-action-gap); max-width:calc(100% - var(--tile-inset) - var(--tile-inset)); opacity:0; pointer-events:none; transition:opacity var(--mk-motion-fast) ease; }
+    .tile { transition:opacity .2s ease; }
+    .tile-visual { transition:background-color .2s ease; }
+    @media (hover:hover) {
+      .tile:hover .tile-visual { background:var(--mk-color-surface-open); }
+      .tile:hover .tile-name { opacity:1; }
+      .tile:hover .tile-actions { opacity:1; pointer-events:auto; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .tile,.tile-visual,.tile-name { transition:none; }
+    }
+    .tile:focus-visible .tile-actions { opacity:1; pointer-events:auto; }
+    .tile--vertical .tile-visual { --shadow-bottom:18%; --shadow-width:40%; --shadow-height:7%; height:auto; aspect-ratio:3 / 4; }
+    .tile--horizontal .tile-visual { --shadow-bottom:16%; --shadow-width:56%; --shadow-height:8%; height:auto; aspect-ratio:179 / 120; }
+    .tile--vertical .tile-visual img { max-width:calc(100% - 48px); max-height:calc(100% - 48px); transform:translateY(var(--image-shift,16%)); }
+    .tile--horizontal .tile-visual img { max-width:calc(100% - 36px); max-height:calc(100% - 32px); transform:translateY(var(--image-shift,18%)); }
+    .tile--m-square,.tile--m-horizontal,.tile--m-wide { grid-column:span 2; }
+    .tile--l { grid-column:span 4; }
+    @media (min-width:1201px) {
+      .mosaic .tile[style*="--grid-column"] { grid-column:var(--grid-column) / span var(--grid-span); grid-row:var(--grid-row); }
+      #braking .tile[style*="--grid-column"] { grid-column:var(--grid-column) / span var(--grid-span); grid-row:var(--grid-row); }
+    }
+    .tile--m-square .tile-visual { --shadow-bottom:15%; --shadow-width:46%; --shadow-height:7%; height:auto; aspect-ratio:3 / 2; }
+    .tile--m-square .tile-visual img { max-width:calc(100% - 56px); max-height:calc(100% - 56px); transform:translateY(var(--image-shift,14%)); }
+    .tile--generator .tile-visual { aspect-ratio:3 / 2; }
+    .tile--brake-disc .tile-visual img { width:72%; height:72%; max-width:none; max-height:none; object-fit:contain; scale:1; transform:translateY(var(--mk-catalog-brake-disc-image-shift)); }
+    .tile--brake-dust-shield .tile-visual img { width:48%; height:48%; max-width:none; max-height:none; object-fit:contain; scale:1; transform:translateY(8%); }
+    .tile--brake-drum .tile-visual img { width:60%; height:60%; max-width:none; max-height:none; object-fit:contain; scale:1; transform:translateY(8%); }
+    .tile--m-horizontal .tile-visual { --shadow-bottom:15%; --shadow-width:56%; --shadow-height:8%; height:auto; aspect-ratio:3 / 2; }
+    .tile--m-horizontal .tile-visual img { max-width:calc(100% - 48px); max-height:calc(100% - 40px); transform:translateY(var(--image-shift,6%)); }
+    .tile--m-wide .tile-visual { --shadow-bottom:15%; --shadow-width:56%; --shadow-height:8%; height:auto; aspect-ratio:3 / 2; }
+    .tile--m-wide .tile-visual img { max-width:calc(100% - 48px); max-height:calc(100% - 40px); transform:translateY(var(--image-shift,6%)); }
+    .tile--timing-chain .tile-visual img { max-width:calc(100% - 72px); max-height:calc(100% - 64px); transform:translateY(var(--image-shift,6%)); }
+    .tile--timing-belt-kit .tile-visual img { max-width:calc(100% - 96px); max-height:calc(100% - 96px); transform:translateY(0); }
+    .tile--timing-chain-kit .tile-visual img { max-width:calc(100% - 120px); max-height:calc(100% - 120px); transform:translateY(-8%); }
+    .tile--clips .tile-visual img { max-width:calc(100% - 32px); max-height:calc(100% - 36px); transform:scale(.81) translateY(30%); }
+    .tile--fuel-pump .tile-visual { --shadow-bottom:19%; --shadow-width:34%; --shadow-height:7%; }
+    .tile--fuel-pump .tile-visual img { max-width:calc(100% - 72px); max-height:calc(100% - 72px); transform:scale(.9) translateY(-2%); }
+    .tile--l .tile-visual { --shadow-bottom:16%; --shadow-width:42%; --shadow-height:7%; height:auto; aspect-ratio:3 / 2; }
+    .tile--l .tile-visual img { max-width:calc(100% - 120px); max-height:calc(100% - 128px); transform:translateY(var(--image-shift,12%)); }
+    /* Keep every product inside a centered safe area; the card rhythm should not crop the object. */
+    .mosaic .tile-visual img { width:auto; height:auto; max-width:calc(100% - 48px); max-height:calc(100% - 48px); margin:auto; object-fit:contain; object-position:center; top:calc(-1 * var(--mk-space-2)); transform:none; scale:1; filter:none; }
+    .mosaic .tile--m-square .tile-visual img,
+    .mosaic .tile--m-horizontal .tile-visual img,
+    .mosaic .tile--m-wide .tile-visual img { max-width:calc(100% - 96px); max-height:calc(100% - 96px); }
+    .mosaic .tile--l .tile-visual img { max-width:calc(100% - 120px); max-height:calc(100% - 128px); }
+    .mosaic .tile--timing-belt-kit .tile-visual img { width:58%; height:58%; max-width:none; max-height:none; object-fit:contain; transform:translateY(-6%); }
+    .mosaic .tile--generator .tile-visual img { width:86%; height:86%; max-width:none; max-height:none; object-fit:contain; transform:translateY(-6%); }
+    .tile--space { display:none; }
+    .tile--space .tile-name { display:none; }
+    .tile--space { display:block; visibility:hidden; }
+    .mosaic .tile:not(.tile--m-square):not(.tile--m-horizontal):not(.tile--m-wide):not(.tile--l):not(.tile--space) .tile-visual { aspect-ratio:3 / 4; }
+    .catalog-table { display:none; margin-top:24px; margin-left:calc((100% - 68px) / 3 + 8px); padding:0 var(--page-gutter); font-family:"Stapel",var(--font); font-weight:500; }
+    .table-row { display:grid; grid-template-columns:40% 60%; gap:0; padding:8px 0; border-top:1px solid var(--ink); font-size:clamp(10px,.85vw,13px); line-height:1.28; }
+    .table-row>div:first-child { display:flex; align-items:flex-start; justify-content:flex-start; }
+    .table-values { display:flex; flex-direction:column; }
+    .table-values p { margin:0; }
+    .section-mark { display:none; }
+    .section-brand { position:fixed; left:24px; bottom:24px; top:auto; z-index:20; display:block; width:clamp(120px,12vw,170px); height:auto; object-fit:contain; pointer-events:none; }
+    .section-color-bar { display:none; position:fixed; left:0; right:0; bottom:0; z-index:25; width:100%; height:8px; background:#c3c3d2; transition:background-color .2s ease; pointer-events:none; }
+    .version-switcher { position:fixed; top:24px; right:24px; z-index:30; display:flex; gap:4px; padding:4px; border-radius:999px; background:rgba(255,255,255,.92); box-shadow:0 4px 16px rgba(28,28,31,.08); font:500 11px/1 "Stapel",var(--font); }
+    .version-switcher a { padding:7px 10px; border-radius:999px; color:var(--ink); text-decoration:none; white-space:nowrap; }
+    .version-switcher a[aria-current="page"] { color:var(--white); background:var(--ink); }
+    .empty { display:none; padding:24px; color:#777; }
+    .empty.is-visible { display:block; }
+    .is-hidden { display:none; }
+    .tabs { position:sticky; top:0; z-index:35; display:flex; flex-wrap:wrap; align-content:center; gap:var(--grid-gutter); width:100%; margin:0 0 64px; padding:32px var(--page-gutter) 16px; }
+    .tab { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:32px; padding:8px 16px; border:0; border-radius:1000px; background:#e0e0e0; color:#5f5f5f; font-family:var(--font); font-size:13px; font-weight:500; line-height:16px; text-decoration:none; white-space:nowrap; }
+    .tab.active { background:var(--ink); color:#fff; }
+    .tab:focus-visible { outline:2px solid var(--red); outline-offset:2px; }
+    main#catalog { gap:0; }
+    .catalog-section + .catalog-section { margin-top:200px; }
+    .catalog-section { scroll-margin-top:calc(var(--sticky-search-offset,0px) + var(--catalog-tabs-height,0px) + 8px); }
+    @media(max-width:700px) {
+      .tabs { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-bottom:40px; padding:22px 16px 12px; }
+      .tab { flex:0 0 auto; min-height:30px; padding:7px 12px; font-size:12px; line-height:16px; }
+      .catalog-section + .catalog-section { margin-top:120px; }
+    }
+    @media (max-width:760px) {
+      .hero { height:auto; min-height:260px; gap:72px; padding:16px; }
+      .header { flex-wrap:wrap; align-items:flex-start; }
+      .nav { order:3; width:100%; justify-content:space-between; gap:12px; overflow-x:auto; }
+      .nav a,.locale,.search-link { font-size:12px; }
+      .locale { position:static; margin-left:auto; }
+      .search-link { width:auto; }
+      main { gap:200px; padding-top:72px; padding-bottom:200px; }
+      .catalog-section { display:block; min-height:0; }
+      .section-label { display:block; padding:0 16px 24px; }
+      .section-label a { font-size:clamp(20px,5.6vw,30px); }
+      .mosaic { grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; width:100%; margin-left:0; padding:0; }
+      .tile--m-square,.tile--m-horizontal,.tile--m-wide,.tile--l { grid-column:span 1; }
+      .mosaic .tile { grid-column:span 1; grid-row:auto; }
+      .mosaic .tile[style*="--grid-column"] { grid-column:span 1; grid-row:auto; }
+      .mosaic .tile--space { display:none; }
+      .tile--l .tile-visual { aspect-ratio:1 / 1; }
+      .tile--space { display:none; }
+      .tile--m-square .tile-visual,.tile--m-horizontal .tile-visual,.tile--m-wide .tile-visual,.tile--l .tile-visual { height:auto; aspect-ratio:1 / 1; }
+      .catalog-table { margin-left:0; padding:0 16px; overflow-x:auto; }
+      .table-row { min-width:620px; grid-template-columns:40% 60%; }
+      .section-brand { left:16px; bottom:16px; top:auto; width:min(170px,calc(100vw - 32px)); }
+    }
+    @media (max-aspect-ratio:4/3) {
+      .catalog-section { display:flex; flex-direction:column; gap:0; }
+      .catalog-section:not(:has(.catalog-table)) { min-height:0; }
+      .catalog-section:not(:has(.catalog-table)) .section-content { flex:1; }
+      .section-label { display:block; position:static; order:0; padding:16px 24px 40px; }
+      .section-label a { font-size:clamp(21px,4.2vw,36px); }
+      .section-content { order:1; width:100%; gap:48px; }
+      .mosaic { padding:0; }
+    }
+  </style>
+  <link rel="preload" href="assets/fonts/Stapel_Medium.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/Stapel_Semi-Expanded-Medium.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="masterkit-tokens.css?v=design-system-catalog-3">
+  <link rel="stylesheet" href="masterkit-components.css?v=design-system-catalog-2">
+  <link rel="stylesheet" href="masterkit-layout.css">
+  <link rel="stylesheet" href="masterkit-typography.css">
+  <link rel="stylesheet" href="masterkit-pages-system.css">
+  <link rel="stylesheet" href="masterkit-responsive.css">
+  <link rel="stylesheet" href="masterkit-grid-system.css">
+  <link rel="stylesheet" href="masterkit-header.css?v=canonical-3">
+  <link rel="stylesheet" href="catalog-search.css?v=shared-search-component-155">
+  <link rel="stylesheet" href="catalog-groups.third.overrides.css?v=catalog-components-76">
+  <link rel="stylesheet" href="catalog-dev-mode.css?v=grid-editor-12">
+</head>
+<body class="catalog-page-shell">
+  <a class="skip-link" href="#catalog">К каталогу</a>
+  <nav class="version-switcher" aria-label="Версии страницы"><a href="catalog-groups.html">Эксперимент</a><a href="catalog-groups.backup.html">Сохранённая</a><a href="catalog-groups.third.html" aria-current="page">Третья</a></nav>
+  <div class="mk-first-screen catalog-first-screen">
+  <header class="site-header catalog-site-header" id="top" aria-label="Шапка MasterKit">
+    <div class="site-header-top">
+      <div class="site-brand">
+        <a class="brand-mark" href="#top" aria-label="MasterKit"><img class="brand-word" src="assets/figma/logo-main.svg" alt="MasterKit"><img class="brand-dot" src="assets/figma/logo-dot.svg" alt=""></a>
+        <span class="site-language">RU <img src="assets/figma/chevron-red.svg" alt=""></span>
+      </div>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="masterkit-about.html">О компании <img src="assets/figma/chevron.svg" alt=""></a>
+        <a href="catalog-groups.third.html" aria-current="page">Продукция <img src="assets/figma/chevron.svg" alt=""></a>
+        <a href="masterkit-dealers.html">Где купить</a>
+        <a href="masterkit-warranty.html">Гарантия</a>
+      </nav>
+      <a class="site-search" href="catalog-search.html"><img src="assets/figma/search.svg" alt="">Поиск по каталогу</a>
+    </div>
+  </header>
+  <div class="catalog-search-region">
+    <div class="catalog-search-stage search-stage">
+      <div class="search-content">
+      <p class="catalog-search-eyebrow search-eyebrow" id="catalog-search-heading">Поиск в каталоге</p>
+      <form id="catalog-search-form" class="mk-catalog-search catalog-search-form" role="search" aria-label="Поиск по каталогу" autocomplete="off">
+        <div class="mk-catalog-search__field search-line" data-mk-search="catalog" data-mk-search-size="l">
+          <img class="search-large-icon" src="assets/figma/search-large.svg" alt="">
+          <div class="search-input-wrap">
+            <div class="search-input-suggestion-layer" aria-hidden="true">
+              <span class="search-input-placeholder">77A2281</span>
+              <span class="search-input-ghost"></span>
+            </div>
+            <input class="search-input" id="catalog-search-input" type="search" placeholder="" aria-label="Поиск по каталогу" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search">
+          </div>
+        </div>
+      </form>
+      <div class="search-static-tags" role="tablist" aria-label="Режим поиска">
+        <button class="search-mode-tag is-active" type="button" data-search-mode="part" role="tab" aria-selected="true" aria-controls="search-suggestions">По детали</button>
+        <button class="search-mode-tag" type="button" data-search-mode="machine" role="tab" aria-selected="false" aria-controls="search-suggestions" tabindex="-1">По машине</button>
+        <button class="search-mode-tag" type="button" data-search-mode="engine" role="tab" aria-selected="false" aria-controls="search-suggestions" tabindex="-1">По двигателю</button>
+      </div>
+      <section class="mk-search-suggestions search-suggestions" id="search-suggestions" aria-live="polite" aria-label="Подсказки поиска" hidden></section>
+      </div>
+    </div>
+  </div>
+  <div id="catalog-featured" class="mk-card-carousel-section catalog-featured" aria-label="Новинки"></div>
+  </div>
+  <main id="catalog">
+    <p class="empty" id="empty-state">По такому запросу групп не найдено.</p>
+    <div class="mk-sticky-nav catalog-sticky-tabs-shell">
+      <nav class="mk-sticky-nav__list tabs catalog-sticky-tabs" aria-label="Категории каталога"></nav>
+    </div>
+    <section class="catalog-section" id="body-interior" data-category="body interior parts"><aside class="section-label"><a href="#body-interior">Body &amp; Interior Parts</a></aside><div class="section-content"><div class="mosaic"><article class="tile tile--m-horizontal"><div class="tile-visual"></div><p class="tile-name">Кузовные детали</p></article><article class="tile tile--horizontal"><div class="tile-visual"></div><p class="tile-name">Стеклоочистители</p></article><article class="tile"><div class="tile-visual"></div><p class="tile-name">Замки</p></article><article class="tile tile--space"><div class="tile-visual"></div><p class="tile-name">Пустое пространство</p></article><article class="tile tile--horizontal"><div class="tile-visual"></div><p class="tile-name">Замки</p></article></div><div class="section-mark"><img src="assets/figma/masterkit.png" alt="Masterkit"></div></div></section>
+    <section class="catalog-section" id="braking" data-category="braking parts"><aside class="section-label"><a href="#braking">Braking Parts</a></aside><div class="section-content"><div><div class="mosaic"><article class="tile"><div class="tile-visual"></div><p class="tile-name">Колодки тормозные барабанные</p></article><article class="tile tile--space"><div class="tile-visual"></div><p class="tile-name">Пустое пространство</p></article><article class="tile"><div class="tile-visual"></div><p class="tile-name">Диск тормозной</p></article><article class="tile"><div class="tile-visual"></div><p class="tile-name">Колодки тормозные дисковые</p></article></div><div class="catalog-table"><div class="table-row"><div>Тормозные механизмы</div><div class="table-values"><p>Колодки тормозные дисковые</p><p>Колодки тормозные барабанные</p><p>Диск тормозной</p><p>Барабан тормозной</p><p>Электропривод стояночного тормоза</p></div></div><div class="table-row"><div>Гидравлика</div><div class="table-values"><p>Цилиндр тормозной главный</p><p>Шланг тормозной</p></div></div><div class="table-row"><div>Комплектующие</div><div class="table-values"><p>Скобы суппорта</p><p>Кожухи тормозных дисков</p><p>Ремкомплект тормозной системы</p></div></div></div></div><div class="section-mark"><img src="assets/figma/masterkit.png" alt="Masterkit"></div></div></section>
+    <section class="catalog-section" id="cooling" data-category="cooling system"><aside class="section-label"><a href="#cooling">Cooling System</a></aside><div class="section-content"><div class="mosaic"><article class="tile tile--m-horizontal"><div class="tile-visual"></div><p class="tile-name">Водяные насосы</p></article><article class="tile"><div class="tile-visual"></div><p class="tile-name">Термостаты</p></article><article class="tile tile--m-square"><div class="tile-visual"></div><p class="tile-name">Вентилятор системы охлаждения</p></article></div><div class="section-mark"><img src="assets/figma/masterkit.png" alt="Masterkit"></div></div></section>
+    <section class="catalog-section" id="electro" data-category="electro"><aside class="section-label"><a href="#electro">Electro</a></aside><div class="section-content"><div class="mosaic"><article class="tile tile--m-horizontal"><div class="tile-visual"></div><p class="tile-name">Генераторы</p></article><article class="tile tile--m-horizontal"><div class="tile-visual"></div><p class="tile-name">Стартеры</p></article><article class="tile tile--space"><div class="tile-visual"></div><p class="tile-name">Пустое пространство</p></article><article class="tile tile--vertical"><div class="tile-visual"></div><p class="tile-name">Топливный насос</p></article><article class="tile tile--horizontal"><div class="tile-visual"></div><p class="tile-name">Датчики ABS</p></article></div><div class="catalog-table"><div class="table-row"><div>Запуск и зарядка</div><div class="table-values"><p>Генераторы</p><p>Стартеры</p><p>Комплектующие стартеров и генераторов</p></div></div><div class="table-row"><div>Топливо и смесь</div><div class="table-values"><p>Топливный насос</p><p>Регуляторы холостого хода</p><p>Лямбда зонды</p></div></div><div class="table-row"><div>Датчики</div><div class="table-values"><p>Электронные датчики</p><p>Механические датчики</p><p>Датчики ABS</p></div></div></div><div class="section-mark"><img src="assets/figma/masterkit.png" alt="Masterkit"></div></div></section>
+    <section class="catalog-section" id="engine" data-category="engine parts"><aside class="section-label"><a href="#engine">Engine Parts</a></aside><div class="section-content"><div class="mosaic"><article class="tile tile--m-square"><div class="tile-visual"></div><p class="tile-name">Масляные насосы</p></article><article class="tile tile--space"><div class="tile-visual"></div><p class="tile-name">Пустое пространство</p></article><article class="tile tile--l"><div class="tile-visual"></div><p class="tile-name">Комплекты ремней ГРМ</p></article><article class="tile tile--m-horizontal"><div class="tile-visual"></div><p class="tile-name">Цепи ГРМ</p></article></div><div class="catalog-table"><div class="table-row"><div>ГРМ</div><div class="table-values"><p>Комплекты ремней ГРМ</p><p>Цепи ГРМ</p><p>Ролики и направляющие цепи</p></div></div><div class="table-row"><div>Головка блока и клапаны</div><div class="table-values"><p>Головки блока цилиндров</p><p>Крышки клапанные</p><p>Клапаны</p></div></div><div class="table-row"><div>Система смазки</div><div class="table-values"><p>Масляные насосы</p><p>Сальники и прокладки</p></div></div></div><div class="section-mark"><img src="assets/figma/masterkit.png" alt="Masterkit"></div></div></section>
+    <section class="catalog-section" id="steering" data-category="steering system"><aside class="section-label"><a href="#steering">Steering System</a></aside><div class="section-content"><div class="mosaic"><article class="tile tile--m-horizontal"><div class="tile-visual"></div><p class="tile-name">Рулевая рейка</p></article><article class="tile tile--m-horizontal"><div class="tile-visual"></div><p class="tile-name">Электрические рулевые рейки</p></article><article class="tile"><div class="tile-visual"></div><p class="tile-name">Насосы ГУР</p></article></div><div class="section-mark"><img src="assets/figma/masterkit.png" alt="Masterkit"></div></div></section>
+    <section class="catalog-section" id="suspension" data-category="suspension transmission parts"><aside class="section-label"><a href="#suspension">Suspension &amp; Transmission Parts</a></aside><div class="section-content"><div class="mosaic"><article class="tile tile--m-horizontal"><div class="tile-visual"></div><p class="tile-name">Вал привода в сборе</p></article><article class="tile tile--space"><div class="tile-visual"></div><p class="tile-name">Пустое пространство</p></article><article class="tile tile--m-square"><div class="tile-visual"></div><p class="tile-name">ШРУСы внутренние и наружные</p></article><article class="tile"><div class="tile-visual"></div><p class="tile-name">Ступицы</p></article></div><div class="catalog-table"><div class="table-row"><div>Привод колеса</div><div class="table-values"><p>Вал привода в сборе</p><p>ШРУСы внутренние и наружные</p></div></div><div class="table-row"><div>Колесный узел</div><div class="table-values"><p>Ступицы</p><p>Подшипники ступиц</p></div></div></div><div class="section-mark"><img src="assets/figma/masterkit.png" alt="Masterkit"></div></div></section>
+  </main>
+  <img class="mk-section-identity section-brand" id="section-brand" src="assets/figma/section-brands/body-interior.png" alt="Body &amp; Interior Parts">
+  <div class="mk-section-identity__bar section-color-bar" id="section-color-bar" aria-hidden="true"></div>
+
+  <main class="catalog parts-results-catalog" id="parts-results-shell" hidden>
+    <nav class="tabs" aria-label="Категории каталога"></nav>
+    <section class="right" aria-label="Каталог деталей"></section>
+    <div class="vehicle-bar" id="vehicle-bar"><span id="vehicle-label">Автомобиль не выбран</span><button id="reset-vehicle" type="button" hidden>Сбросить</button></div>
+  </main>
+
+  <dialog class="compat-dialog" id="compat-dialog" aria-labelledby="compat-title">
+    <div class="compat-modal">
+      <div class="compat-top">
+      <header class="compat-header compat-header--classic">
+        <div class="compat-photo-frame"><img class="compat-photo" id="compat-photo" src="assets/catalog/product-10.png" alt=""></div>
+        <div class="compat-heading-copy"><h2 class="compat-title" id="compat-title"></h2><p class="compat-description" id="compat-description"></p></div>
+      </header>
+      <header class="compat-header compat-header--product" hidden>
+        <div class="compat-header-main">
+          <div class="compat-photo-frame"><img class="compat-photo" id="compat-product-photo" src="assets/catalog/product-10.png" alt=""></div>
+          <div class="compat-product-copy">
+            <div class="compat-heading-copy"><h2 class="compat-title" id="compat-product-title"></h2><p class="compat-description" id="compat-product-description"></p></div>
+            <div class="compat-product-tags" id="compat-product-tags" aria-label="Характеристики детали"></div>
+          </div>
+        </div>
+        <aside class="compat-header-aside">
+          <p class="compat-header-note">Продукция выпускается на 47 заводах с применением современных технологий и проходит строгий контроль качества на каждом этапе производства</p>
+          <div class="compat-specs" id="compat-specs"></div>
+        </aside>
+      </header>
+      <div class="compat-header-switcher" role="group" aria-label="Вариант шапки">
+        <button class="compat-header-switch is-active" type="button" data-compat-header="classic" aria-pressed="true">Старая</button>
+        <button class="compat-header-switch" type="button" data-compat-header="product" aria-pressed="false">Figma</button>
+      </div>
+      <div class="compat-search">
+        <p class="compat-fit-count" id="compat-fit-count">Подходит для 240+ автомобилей</p>
+        <div class="mk-catalog-search__field search-line compat-search-line" data-mk-search="vehicle" data-mk-search-size="m">
+          <img class="search-large-icon" src="assets/figma/search-large.svg" alt="">
+          <div class="search-input-wrap">
+            <div class="search-input-suggestion-layer" aria-hidden="true">
+              <span class="search-input-placeholder" id="compat-query-placeholder">Поиск по машине</span>
+              <span class="search-input-ghost" id="compat-query-ghost"></span>
+            </div>
+            <input id="compat-query" class="search-input" type="search" placeholder="" aria-label="Поиск по машине" autocomplete="off" autocapitalize="off" spellcheck="false">
+          </div>
+        </div>
+        <button class="compat-view-toggle" id="compat-view-toggle" type="button" aria-controls="compat-table-wrap" aria-expanded="false">Развернуть</button>
+      </div>
+      </div>
+      <div class="compat-results" id="compat-results">
+        <div class="compat-summary" id="compat-summary" aria-label="Марки, модели и модификации"></div>
+        <div class="compat-table-wrap" id="compat-table-wrap" hidden>
+          <div class="compat-hover-band" id="compat-hover-band" aria-hidden="true"><span></span><span></span><span></span></div>
+          <table class="compat-table" aria-label="Применимость детали на автомобилях">
+            <colgroup><col style="width:12.5%"><col style="width:25%"><col style="width:12.5%"><col style="width:12.5%"><col style="width:12.5%"><col style="width:7.5%"><col style="width:7.5%"><col style="width:10%"></colgroup>
+            <thead class="sr-only"><tr><th>Марка</th><th>Модель</th><th>Модификация</th><th>Кузов</th><th>Годы выпуска</th><th>Код двигателя</th><th>Мощность, л.с.</th><th>Топливо</th></tr></thead>
+            <tbody id="compat-table-body"></tbody>
+          </table>
+        </div>
+        <p class="compat-empty" id="compat-empty">Автомобили не найдены</p>
+      </div>
+    </div>
+    <button class="compat-close" type="button" aria-label="Закрыть список моделей">×</button>
+  </dialog>
+  <script>
+    const noveltiesData = {
+      id:'novelties',
+      title:'Новинки',
+      isNovelties:true,
+      cards:[
+        ['Генераторы','m-horizontal'],
+        ['Электрические водяные насосы','m-horizontal'],
+        ['Электрические рулевые рейки','m-horizontal'],
+        ['Турбокомпрессоры','m-horizontal'],
+        ['Стартеры','m-horizontal'],
+        ['Термостаты','m-horizontal'],
+        ['Рулевая рейка','m-horizontal'],
+        ['Диск тормозной','m-horizontal']
+      ]
+    };
+    const catalogData = [
+      { id:'body-interior', title:'Body & Interior Parts', cards:[
+        ['Трапеция','m-horizontal'], ['Пустое пространство','space'], ['Клипсы','square'], ['Моторчик стеклоочистителя','square'], ['Замки','square']
+      ] },
+      { id:'braking', title:'Braking Parts', cards:[
+        ['Колодки тормозные дисковые','square'], ['Скобы суппорта','square'], ['Пустое пространство','space'], ['Диск тормозной','m-wide'],
+        ['Колодки тормозные барабанные','square'], ['Ремкомплект тормозной системы','square'], ['Шланг тормозной','square'], ['Пустое пространство','space'], ['Пустое пространство','space'], ['Цилиндр тормозной главный','square'],
+        ['Кожухи тормозных дисков','square'], ['Электропривод стояночного тормоза','square'], ['Пустое пространство','space'], ['Барабан тормозной','m-wide']
+      ], tables:[
+        ['Тормозные механизмы',['Колодки тормозные дисковые','Диск тормозной','Скобы суппорта','Кожухи тормозных дисков']],
+        ['Барабанные тормоза',['Колодки тормозные барабанные','Барабан тормозной']],
+        ['Гидравлика',['Цилиндр тормозной главный','Шланг тормозной']],
+        ['Стояночный тормоз',['Электропривод стояночного тормоза']],
+        ['Ремонтный комплект',['Ремкомплект тормозной системы']]
+      ] },
+      { id:'cooling', title:'Cooling System', cards:[
+        ['Электрические водяные насосы','square'], ['Вентилятор системы охлаждения','m-horizontal'], ['Пустое пространство','space'], ['Термостаты','square']
+      ] },
+      { id:'electro', title:'Electro', cards:[
+        ['Генераторы','m-horizontal'], ['Стартеры','m-horizontal'], ['Комплектующие стартеров и генераторов','square'], ['Пустое пространство','space'], ['Пустое пространство','space'], ['Датчики ABS','square'], ['Электронные и механические датчики','square'], ['Регуляторы холостого хода','square'], ['Резисторы','square'], ['Пустое пространство','space'], ['Пустое пространство','space'], ['Лямбда зонды','square'], ['Пустое пространство','space'], ['Топливный насос','square'], ['Свечи зажигания','square'], ['Пустое пространство','space'], ['Катушки зажигания','square'], ['Подрулевые переключатели','square']
+      ], tables:[
+        ['Запуск и зарядка',['Стартеры','Генераторы','Комплектующие стартеров и генераторов']],
+        ['Топливо и смесь',['Топливный насос','Регуляторы холостого хода','Лямбда зонды']],
+        ['Датчики',['Электронные датчики','Механические датчики','Датчики ABS']],
+        ['Зажигание',['Свечи зажигания','Катушки зажигания']],
+        ['Органы управления',['Подрулевые переключатели']],
+        ['Электрокомпоненты',['Резисторы']]
+      ] },
+      { id:'engine', title:'Engine Parts', cards:[
+        ['Цепи ГРМ','m-horizontal'], ['Ремкомплект цепей ГРМ','square'], ['Комплекты ремней ГРМ','m-square'], ['Турбокомпрессоры','m-square'], ['Масляные насосы','m-square'],
+        ['Направляющие цепи ГРМ','square'], ['Ролики натяжные ремней','square'], ['Ролики обводные ремней','square'],
+        ['Распредвал','square'], ['Фазорегулятор','square'], ['Клапан VVTi','square'],
+        ['Головки блока цилиндра','square'], ['Крышки клапанные','square'], ['Клапаны','square'],
+        ['Направляющая клапана (Втулки)','square'], ['Маслосъёмные колпачки (77BSV…)','square'], ['Сальник (77BGS…)','square'],
+        ['Поршни и кольца','square'], ['Поршни в сборе с кольцами','square'], ['Комплект прокладок','square']
+      ], tables:[
+        ['ГРМ',['Ремкомплект цепей ГРМ','Цепи ГРМ','Направляющие цепи ГРМ']],
+        ['Управление фазами',['Распредвал','Фазорегулятор','Клапан VVTi']],
+        ['Ременной ГРМ',['Комплекты ремней ГРМ','Ролик натяжной ремня ГРМ','Ролик обводной ремня ГРМ']],
+        ['Приводной ремень',['Ролик натяжной приводного ремня','Ролик обводной приводного ремня']],
+        ['Головка блока и клапаны',['Головки блока цилиндра','Крышки клапанные','Клапаны','Направляющая клапана (Втулки)','Маслосъёмные колпачки (77BSV…)']],
+        ['Поршневая группа',['Поршни и кольца','Поршни в сборе с кольцами']],
+        ['Уплотнения',['Комплект прокладок','Сальник (77BGS…)']],
+        ['Система смазки',['Масляные насосы']],
+        ['Наддув',['Турбокомпрессоры']]
+      ] },
+      { id:'steering', title:'Steering System', cards:[
+        ['Рулевая рейка','m-horizontal'], ['Электрические рулевые рейки','square'], ['Пустое пространство','space'], ['Насосы ГУР','square']
+      ] },
+      { id:'suspension', title:'Suspension & Transmission Parts', cards:[
+        ['Вал привода в сборе','m-horizontal'], ['ШРУСы внутренние и наружные','square'], ['Ступицы','square'], ['Подшипники ступиц','square']
+      ] }
+    ];
+    const catalogBaseData = catalogData.map(section => ({ ...section, cards: section.cards.map(card => [...card]) }));
+    const catalogLayoutOverrides = new Map();
+    const imageMap = {
+      'Трапеция':'assets/catalog/generated-wiper.png',
+      'Моторчик стеклоочистителя':'assets/catalog/generated-wiper-motor.png',
+      'Замки':'assets/catalog/generated-lock.png',
+      'Клипсы':'assets/catalog/generated-clips.png',
+      'Колодки тормозные барабанные':'assets/catalog/generated-drum-shoes.png',
+      'Диск тормозной':'assets/catalog/generated-disc.png',
+      'Колодки тормозные дисковые':'assets/catalog/generated-disc-pads.png',
+      'Барабан тормозной':'assets/catalog/generated-brake-drum.png',
+      'Цилиндр тормозной главный':'assets/catalog/generated-master-cylinder.png',
+      'Кожухи тормозных дисков':'assets/catalog/generated-brake-dust-shield.png',
+      'Электропривод стояночного тормоза':'assets/catalog/generated-parking-brake-actuator.png',
+      'Электрические водяные насосы':'assets/catalog/generated-water-pump.png',
+      'Термостаты':'assets/catalog/generated-thermostat.png',
+      'Вентилятор системы охлаждения':'assets/catalog/generated-fan.png',
+      'Генераторы':'assets/catalog/generated-alternator.png',
+      'Стартеры':'assets/catalog/generated-starter.png',
+      'Комплектующие стартеров и генераторов':'assets/catalog/generated-starter-alternator-components.png',
+      'Топливный насос':'assets/catalog/generated-fuel-pump.png',
+      'Датчики ABS':'assets/catalog/generated-abs-sensors.png',
+      'Регуляторы холостого хода':'assets/catalog/generated-idle-air-control-valve.png',
+      'Лямбда зонды':'assets/catalog/generated-oxygen-sensor.png',
+      'Электронные и механические датчики':'assets/catalog/generated-vehicle-sensors.png',
+      'Электронные датчики':'assets/catalog/generated-vehicle-sensors.png',
+      'Механические датчики':'assets/catalog/generated-vehicle-sensors.png',
+      'Подрулевые переключатели':'assets/catalog/generated-steering-column-switches.png',
+      'Резисторы':'assets/catalog/generated-resistors.png',
+      'Масляные насосы':'assets/catalog/product-04.png',
+      'Комплекты ремней ГРМ':'assets/catalog/generated-timing-belt-kit.png',
+      'Цепи ГРМ':'assets/catalog/generated-timing-chain-kit.png',
+      'Ремкомплект цепей ГРМ':'assets/catalog/product-01.png',
+      'Направляющие цепи ГРМ':'assets/catalog/generated-timing-chain-guides.png',
+      'Распредвал':'assets/catalog/generated-camshaft.png',
+      'Фазорегулятор':'assets/catalog/product-02.png',
+      'Клапан VVTi':'assets/catalog/product-03.png',
+      'Ролики натяжные ремней':'assets/catalog/generated-timing-belt-tensioner.png',
+      'Ролик натяжной ремня ГРМ':'assets/catalog/generated-timing-belt-tensioner.png',
+      'Ролик обводной ремня ГРМ':'assets/catalog/generated-timing-belt-idler.png',
+      'Ролик натяжной приводного ремня':'assets/catalog/generated-timing-belt-tensioner.png',
+      'Ролик обводной приводного ремня':'assets/catalog/generated-timing-belt-idler.png',
+      'Ролики обводные ремней':'assets/catalog/generated-timing-belt-idler.png',
+      'Головки блока цилиндра':'assets/catalog/generated-cylinder-head.png',
+      'Крышки клапанные':'assets/catalog/generated-valve-cover.png',
+      'Клапаны':'assets/catalog/product-07.png',
+      'Направляющая клапана (Втулки)':'assets/catalog/generated-valve-guides.png',
+      'Маслосъёмные колпачки (77BSV…)':'assets/catalog/generated-valve-stem-seals.png',
+      'Поршни и кольца':'assets/catalog/generated-pistons-rings.png',
+      'Поршни в сборе с кольцами':'assets/catalog/generated-piston-assembly.png',
+      'Комплект прокладок':'assets/catalog/product-08.png',
+      'Сальник (77BGS…)':'assets/catalog/generated-oil-seal.png',
+      'Турбокомпрессоры':'assets/catalog/generated-turbocharger.png',
+      'Скобы суппорта':'assets/catalog/product-09.png',
+      'Ремкомплект тормозной системы':'assets/catalog/product-10.png',
+      'Шланг тормозной':'assets/catalog/generated-brake-hose.png',
+      'Свечи зажигания':'assets/catalog/generated-spark-plugs.png',
+      'Катушки зажигания':'assets/catalog/product-12.png',
+      'Рулевая рейка':'assets/catalog/product-05.png',
+      'Электрические рулевые рейки':'assets/catalog/generated-electric-rack.png',
+      'Насосы ГУР':'assets/catalog/product-06.png',
+      'Вал привода в сборе':'assets/catalog/generated-cv-hub.png',
+      'ШРУСы внутренние и наружные':'assets/catalog/generated-cv-joint.png',
+      'Ступицы':'assets/catalog/generated-wheel-hub.png',
+      'Подшипники ступиц':'assets/catalog/generated-wheel-bearing.png'
+    };
+    const imageShiftMap = {
+      'Трапеция':'4%',
+      'Моторчик стеклоочистителя':'20%',
+      'Замки':'18%',
+      'Клипсы':'36%',
+      'Колодки тормозные барабанные':'18%',
+      'Диск тормозной':'18%',
+      'Колодки тормозные дисковые':'18%',
+      'Электрические водяные насосы':'4%',
+      'Термостаты':'18%',
+      'Вентилятор системы охлаждения':'12%',
+      'Генераторы':'10%',
+      'Стартеры':'4%',
+      'Топливный насос':'16%',
+      'Датчики ABS':'24%',
+      'Масляные насосы':'16%',
+      'Комплекты ремней ГРМ':'12%',
+      'Цепи ГРМ':'6%',
+      'Свечи зажигания':'24%',
+      'Катушки зажигания':'24%',
+      'Рулевая рейка':'6%',
+      'Электрические рулевые рейки':'8%',
+      'Насосы ГУР':'18%',
+      'Вал привода в сборе':'6%',
+      'ШРУСы внутренние и наружные':'14%',
+      'Ступицы':'18%'
+    };
+    const descriptionMap = {
+      'Трапеция':'Связывает мотор стеклоочистителя с поводками и синхронно перемещает щётки по стеклу. Помогает сохранить равномерный ход механизма без перекосов. В состав узла входят тяги и шарнирные соединения, поэтому важно проверять их люфт и состояние перед заменой.',
+      'Клипсы':'Фиксируют обшивку, молдинги и декоративные панели кузова. Используются для аккуратной замены сломанных или потерянных креплений.',
+      'Моторчик стеклоочистителя':'Электропривод перемещает щётки по лобовому стеклу. От его работы зависят скорость, плавность и стабильность очистки.',
+      'Замки':'Отвечают за запирание дверей, капота и других кузовных элементов. Обеспечивают плотное закрытие и безопасную фиксацию деталей.',
+      'Колодки тормозные дисковые':'Фрикционные элементы замедляют автомобиль при контакте с тормозным диском. От их состояния зависят эффективность торможения и стабильность работы системы.',
+      'Скобы суппорта':'Кронштейны для установки и фиксации тормозного суппорта. Передают нагрузку на узел и помогают удерживать колодки в рабочем положении.',
+      'Диск тормозной':'Вращающийся элемент дисковой тормозной системы, работающий в паре с колодками. Отводит тепло и обеспечивает ровное торможение колеса. Равномерность рабочей поверхности влияет на отсутствие вибраций, шумов и биения при замедлении.',
+      'Колодки тормозные барабанные':'Фрикционные элементы для торможения внутри барабанного механизма. Прижимаются к внутренней поверхности барабана и создают необходимое усилие.',
+      'Ремкомплект тормозной системы':'Набор деталей для восстановления и обслуживания тормозного узла. Помогает заменить изношенные уплотнения, пружины и крепёж без подбора каждой детали отдельно.',
+      'Шланг тормозной':'Гибкая магистраль для передачи тормозной жидкости к рабочему механизму. Компенсирует движение подвески и сохраняет герметичность гидравлического контура.',
+      'Цилиндр тормозной главный':'Создаёт давление в гидравлическом контуре при нажатии на педаль тормоза. Передаёт усилие водителя к рабочим цилиндрам и суппортам.',
+      'Кожухи тормозных дисков':'Защитные элементы, которые закрывают тормозной диск от грязи и влаги. Снижают попадание дорожного мусора в зону торможения и помогают отводить тепло.',
+      'Электропривод стояночного тормоза':'Электрический механизм включения и отпускания стояночного тормоза. Управляет прижимом тормозных элементов по команде автомобиля.',
+      'Барабан тормозной':'Вращающийся корпус барабанного тормозного механизма. Работает вместе с барабанными колодками и отводит тепло во время торможения. Внутренняя поверхность должна сохранять правильную геометрию, чтобы колодки прилегали равномерно по всей площади.',
+      'Электрические водяные насосы':'Обеспечивают циркуляцию охлаждающей жидкости в системе охлаждения. Поддерживают нужный поток при работе двигателя и вспомогательных контуров.',
+      'Термостаты':'Регулируют поток охлаждающей жидкости и поддерживают рабочую температуру двигателя. Переключают контуры циркуляции по мере прогрева системы.',
+      'Вентилятор системы охлаждения':'Отводит лишнее тепло от радиатора при недостаточном воздушном потоке. Включается автоматически, когда температура охлаждающей жидкости повышается. Исправный вентилятор помогает избежать перегрева в пробках и при высокой нагрузке на двигатель.',
+      'Генераторы':'Вырабатывают электроэнергию для питания систем автомобиля и зарядки аккумулятора. Работают от привода двигателя и поддерживают стабильное напряжение бортовой сети. Состояние генератора влияет на запуск автомобиля, работу электрооборудования и ресурс аккумулятора.',
+      'Стартеры':'Электрические двигатели для запуска двигателя внутреннего сгорания. Передают высокий пусковой момент на маховик до начала самостоятельной работы двигателя.',
+      'Комплектующие стартеров и генераторов':'Компоненты для ремонта и восстановления стартеров и генераторов. Позволяют заменить отдельные изношенные узлы без полной замены агрегата.',
+      'Топливный насос':'Подаёт топливо из бака к системе питания двигателя. Поддерживает необходимое давление и стабильную подачу топлива в разных режимах работы.',
+      'Подрулевые переключатели':'Объединяют органы управления светом, поворотниками и дополнительными функциями. Передают команды водителя электронным системам автомобиля.',
+      'Датчики ABS':'Контролируют скорость вращения колёс для работы антиблокировочной системы. Передают блоку управления данные для предотвращения блокировки при торможении.',
+      'Электронные и механические датчики':'Измеряют параметры двигателя и передают данные в системы управления. Помогают контролировать температуру, давление, положение и другие рабочие показатели.',
+      'Регуляторы холостого хода':'Поддерживают стабильные обороты двигателя без нажатия на педаль газа. Корректируют подачу воздуха при изменении нагрузки на холостом ходу.',
+      'Резисторы':'Регулируют ток и сопротивление в электрических цепях автомобиля. Используются в цепях управления, отопления, вентиляции и других системах.',
+      'Лямбда зонды':'Измеряют содержание кислорода в выхлопных газах для корректировки смеси. Помогают блоку управления поддерживать экономичную работу двигателя и снижать выбросы.',
+      'Свечи зажигания':'Создают искру для воспламенения топливно-воздушной смеси. Обеспечивают запуск двигателя и стабильное сгорание смеси в цилиндрах.',
+      'Катушки зажигания':'Преобразуют напряжение бортовой сети в импульс для свечей зажигания. Передают высоковольтный разряд в нужный момент работы двигателя.',
+      'Цепи ГРМ':'Синхронизируют вращение коленчатого и распределительного валов двигателя. Обеспечивают точное открытие клапанов и передачу момента внутри привода ГРМ. Вместе с натяжителями и направляющими цепь должна сохранять заданное натяжение, чтобы фазы двигателя не смещались.',
+      'Ремкомплект цепей ГРМ':'Набор деталей для замены и обслуживания цепного привода ГРМ. Обычно включает цепь, направляющие, натяжитель и необходимые элементы крепления.',
+      'Комплекты ремней ГРМ':'Комплект для синхронной работы механизма газораспределения. Содержит основные детали для плановой замены ременного привода и роликов.',
+      'Турбокомпрессоры':'Повышают давление воздуха на впуске и увеличивают эффективность двигателя. Используют энергию выхлопных газов, чтобы обеспечить больше воздуха для сгорания смеси. Работоспособность агрегата зависит от качества смазки, герметичности патрубков и исправности системы управления наддувом.',
+      'Масляные насосы':'Обеспечивают циркуляцию масла и смазку деталей двигателя. Поддерживают рабочее давление, необходимое для защиты трущихся поверхностей.',
+      'Направляющие цепи ГРМ':'Удерживают цепь ГРМ на заданной траектории и снижают вибрации. Помогают стабилизировать работу привода при изменении оборотов двигателя.',
+      'Ролики натяжные ремней':'Поддерживают необходимое натяжение ремня и стабильность его работы. Компенсируют растяжение ремня и уменьшают риск проскальзывания.',
+      'Ролики обводные ремней':'Направляют ремень по заданной траектории и поддерживают его натяжение. Снижают трение и помогают ремню равномерно работать на шкивах.',
+      'Распредвал':'Управляет открытием и закрытием клапанов двигателя. Передаёт движение кулачковому механизму в соответствии с фазами газораспределения.',
+      'Фазорегулятор':'Изменяет фазы газораспределения для оптимальной работы двигателя. Помогает улучшить отклик, тягу и экономичность на разных оборотах.',
+      'Клапан VVTi':'Управляет подачей масла к механизму изменения фаз газораспределения. По команде блока управления корректирует положение фазорегулятора.',
+      'Головки блока цилиндра':'Формируют верхнюю часть камер сгорания и размещают клапанный механизм. Обеспечивают герметичность цилиндров и отвод тепла от двигателя.',
+      'Крышки клапанные':'Закрывают верхнюю часть головки блока и защищают клапанный механизм. Удерживают масло внутри узла и предотвращают попадание загрязнений.',
+      'Клапаны':'Регулируют впуск топливно-воздушной смеси и выпуск отработавших газов. Работают в заданной последовательности, обеспечивая наполнение и очистку цилиндров.',
+      'Направляющая клапана (Втулки)':'Обеспечивают точное перемещение клапана внутри головки блока. Центрируют стержень клапана и помогают отводить тепло к головке.',
+      'Маслосъёмные колпачки (77BSV…)':'Сдерживают поступление масла в камеру сгорания через направляющие клапанов. Помогают снизить расход масла и дымность выхлопа.',
+      'Сальник (77BGS…)':'Герметизирует вращающийся вал и предотвращает утечку моторного масла. Сохраняет герметичность узла при постоянном вращении и нагреве.',
+      'Поршни и кольца':'Комплект деталей для уплотнения камеры сгорания и передачи давления на шатун. Кольца удерживают компрессию и регулируют плёнку масла на стенках цилиндра.',
+      'Поршни в сборе с кольцами':'Готовый поршневой узел для замены изношенных деталей двигателя. Упрощает ремонт благодаря совместимости поршня и установленных колец.',
+      'Комплект прокладок':'Набор прокладок для герметизации соединений двигателя при ремонте. Помогает восстановить плотность стыков после разборки агрегата.',
+      'Рулевая рейка':'Передаёт движение от рулевого колеса к управляемым колёсам автомобиля. Преобразует вращение рулевого механизма в линейное перемещение тяг. Исправный механизм обеспечивает точную реакцию на поворот руля, устойчивость и отсутствие лишнего люфта.',
+      'Электрические рулевые рейки':'Обеспечивают поворот колёс с помощью встроенного электропривода. Электронный блок регулирует усилие и помогает сделать управление точнее.',
+      'Насосы ГУР':'Создают давление рабочей жидкости в гидроусилителе рулевого управления. Снижают усилие на руле и поддерживают работу системы при маневрировании.',
+      'Вал привода в сборе':'Передаёт крутящий момент от трансмиссии к ведущему колесу. Компенсирует рабочие углы подвески и сохраняет плавность вращения. ШРУСы и защитные чехлы должны сохранять герметичность, чтобы смазка оставалась внутри узла, а загрязнения не попадали к шарнирам.',
+      'ШРУСы внутренние и наружные':'Передают крутящий момент при изменении угла между приводом и ступицей. Внутренний шарнир компенсирует ход подвески, а наружный работает при повороте колеса.',
+      'Ступицы':'Соединяют колесо с подвеской и обеспечивают его вращение. Передают нагрузку от колеса на подшипник и элементы ходовой части.',
+      'Подшипники ступиц':'Снижают трение и поддерживают вращение ступицы колеса. Воспринимают радиальные и осевые нагрузки во время движения автомобиля.'
+    };
+    const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[char]));
+    let tileDescriptionId = 0;
+    const cardMarkup = (card, placement) => {
+      const [name, type] = card;
+      const modifier = type === 'square' || type === 'space' ? '' : ` tile--${type}`;
+      const image = type === 'space' ? '' : imageMap[name] || 'assets/catalog/product-03.png';
+      const shadowMarkup = image ? '<span class="tile-shadow" aria-hidden="true"></span>' : '';
+      const imageStyle = image ? ` style="--image-shift:${imageShiftMap[name] || '18%'}"` : '';
+      const detailClass = name === 'Комплекты ремней ГРМ' ? ' tile--timing-belt-kit' : name === 'Ремкомплект цепей ГРМ' ? ' tile--timing-chain-kit' : name === 'Цепи ГРМ' ? ' tile--timing-chain' : name === 'Топливный насос' ? ' tile--fuel-pump' : name === 'Генераторы' ? ' tile--generator' : name === 'Клипсы' ? ' tile--clips' : name === 'Моторчик стеклоочистителя' ? ' tile--wiper-motor' : name === 'Диск тормозной' ? ' tile--brake-disc' : name === 'Кожухи тормозных дисков' ? ' tile--brake-dust-shield' : name === 'Барабан тормозной' ? ' tile--brake-drum' : '';
+      const descriptionEnabled = image && ['m-square','m-horizontal','m-wide','l'].includes(type);
+      const descriptionId = descriptionEnabled ? `catalog-description-${++tileDescriptionId}` : '';
+      const actionsMarkup = descriptionEnabled ? `<div class="tile-actions"><button class="mk-card__disclosure mk-catalog-card__disclosure tile-description-toggle" type="button" aria-label="Открыть подробнее" aria-controls="${descriptionId}" aria-expanded="false">Подробнее</button></div>` : '';
+      const renderedImage = image ? `<img src="${image}" alt=""${imageStyle}>` : '';
+      const renderedName = name === 'Моторчик стеклоочистителя' ? 'Моторчик<br>стеклоочистителя' : escapeHtml(name);
+      const renderedDescription = descriptionEnabled ? `<div class="mk-card__description mk-catalog-card__description tile-description-panel" id="${descriptionId}" role="region" aria-hidden="true"><h2>${escapeHtml(name)}</h2><p>${escapeHtml(descriptionMap[name] || 'Деталь для обслуживания и ремонта соответствующего узла автомобиля.')}</p></div>` : '';
+      const placementStyle = placement ? ` style="--grid-column:${placement.column};--grid-row:${placement.row};--grid-span:${placement.span}"` : '';
+      return `<article class="mk-card mk-catalog-card tile${type === 'space' ? ' tile--space' : modifier + detailClass}"${placementStyle} tabindex="0"><div class="tile-visual">${shadowMarkup}${renderedImage}</div>${type === 'space' ? '' : `${actionsMarkup}<div class="tile-copy"><p class="tile-name">${renderedName}</p></div>${renderedDescription}`}</article>`;
+    };
+    const arrangeCards = cards => {
+      const placed = [];
+      let row = 1;
+      const spanFor = type => type === 'l' ? 4 : type === 'm-square' || type === 'm-horizontal' || type === 'm-wide' ? 2 : 1;
+      const nonSpaceCards = cards.filter(([, type]) => type !== 'space');
+      const singleRow = nonSpaceCards.reduce((total, [, type]) => total + spanFor(type), 0) <= 8;
+      const pending = (singleRow ? nonSpaceCards : cards).map((card, index) => ({ card, index }));
+      const small = pending.filter(item => spanFor(item.card[1]) === 1);
+      const wide = pending.filter(item => spanFor(item.card[1]) === 3);
+      const put = (item, atRow, atColumn, span) => {
+        placed.push({ card: item.card, column: atColumn, row: atRow, span, order: item.index });
+      };
+      const placementSpan = item => item.card[1] === 'm-wide' ? 2 : 4;
+      const pairSpan = item => item.card[1] === 'm-wide' ? 2 : 4;
+      let mode = 'reference-a';
+      while (small.length || wide.length) {
+        if (wide.length === 1 && small.length === 3) {
+          const compactRow = small.splice(0, 3);
+          compactRow.forEach((item, index) => put(item, row, index + 1, 1));
+          const item = wide.shift();
+          put(item, row, 4, placementSpan(item));
+          row += 1;
+          mode = 'reference-a';
+          continue;
+        }
+        if (wide.length >= 2 && small.length <= 1) {
+          const wideTail = wide.splice(0, 2);
+          wideTail.forEach((item, index) => put(item, row, index === 0 ? 1 : 5, pairSpan(item)));
+          row += 1;
+          if (small.length) {
+            put(small.shift(), row, 1, 1);
+            row += 1;
+          }
+          mode = 'reference-a';
+          continue;
+        }
+        if (mode === 'reference-a' && wide[0]?.card[1] === 'm-wide' && small.length >= 5) {
+          const item = wide.shift();
+          put(item, row, 1, placementSpan(item));
+          const rightCards = small.splice(0, 5);
+          rightCards.forEach((item, index) => put(item, row, index + 4, 1));
+          row += 1;
+          if (wide.length && small.length === 3) {
+            const leftCards = small.splice(0, 3);
+            leftCards.forEach((item, index) => put(item, row, index + 1, 1));
+            const nextWide = wide.shift();
+            put(nextWide, row, 4, placementSpan(nextWide));
+            row += 1;
+            mode = 'reference-a';
+          } else {
+            mode = 'reference-b';
+          }
+          continue;
+        }
+        if (mode === 'reference-a' && wide.length) {
+          const leftCards = small.splice(0, 2);
+          leftCards.forEach((item, index) => put(item, row, index + 1, 1));
+          const item = wide.shift();
+          put(item, row, 4, placementSpan(item));
+          row += 1;
+          mode = 'reference-b';
+          continue;
+        }
+        if (mode === 'reference-b' && small.length) {
+          const rowItems = small.splice(0, 4);
+          [1, 2, 3, 8].forEach((column, index) => {
+            if (rowItems[index]) put(rowItems[index], row, column, 1);
+          });
+          row += 1;
+          mode = 'reference-a';
+          continue;
+        }
+        if (wide.length) {
+          const rowItems = wide.splice(0, 2);
+          rowItems.forEach((item, index) => put(item, row, index === 0 ? 1 : 5, pairSpan(item)));
+          row += 1;
+          mode = 'reference-b';
+          continue;
+        }
+        const rowItems = small.splice(0, 6);
+        rowItems.forEach((item, index) => put(item, row, index + 1, 1));
+        row += 1;
+      }
+      return placed.sort((a, b) => a.row - b.row || a.column - b.column).map(({ card, column, row, span }) => ({ card, column, row, span }));
+    };
+    const arrangeBrakingCards = cards => {
+      const placed = [];
+      const spaces = cards.filter(([, type]) => type === 'space');
+      const products = cards.filter(([, type]) => type !== 'space');
+      const small = products.filter(([, type]) => type !== 'm-wide');
+      const wide = products.filter(([, type]) => type === 'm-wide');
+      const put = (card, row, column, span = 1) => placed.push({ card, column, row, span });
+
+      put(wide.shift(), 1, 1, 2);
+      [small.shift(), spaces.shift(), small.shift(), small.shift(), small.shift()]
+        .forEach((card, index) => { if (card) put(card, 1, index + 4); });
+      [small.shift(), small.shift(), small.shift(), small.shift(), spaces.shift()]
+        .forEach((card, index) => { if (card) put(card, 2, index + 1); });
+      put(wide.shift(), 2, 7, 2);
+
+      return placed;
+    };
+    const arrangeEngineCards = cards => {
+      const placed = [];
+      let row = 1;
+      const spanFor = type => type === 'l' ? 4 : type === 'm-square' || type === 'm-horizontal' ? 2 : 1;
+      const nonSpaceCards = cards.filter(([, type]) => type !== 'space');
+      const singleRow = nonSpaceCards.reduce((total, [, type]) => total + spanFor(type), 0) <= 8;
+      const pending = (singleRow ? nonSpaceCards : cards).map((card, index) => ({ card, index }));
+      const small = pending.filter(item => spanFor(item.card[1]) === 1);
+      const wide = pending.filter(item => spanFor(item.card[1]) === 3);
+      const put = (item, atRow, atColumn, span) => {
+        placed.push({ card: item.card, column: atColumn, row: atRow, span, order: item.index });
+      };
+      const rhythm = [
+        { wideColumn:4, wideSpan:4, smallColumns:[1, 2] },
+        { wideColumn:1, wideSpan:4, smallColumns:[7, 8] },
+        { wideColumn:4, wideSpan:4, smallColumns:[1, 2, 3] },
+        { wideColumn:1, wideSpan:4, smallColumns:[6, 7, 8] },
+        { wideColumn:4, wideSpan:4, smallColumns:[1, 2] },
+        { wideColumn:null, smallColumns:[1, 2, 3] }
+      ];
+      rhythm.forEach(pattern => {
+        pattern.smallColumns.forEach(column => {
+          const item = small.shift();
+          if (item) put(item, row, column, 1);
+        });
+        if (pattern.wideColumn !== null) {
+          const item = wide.shift();
+          if (item) put(item, row, pattern.wideColumn, pattern.wideSpan);
+        }
+        row += 1;
+      });
+      return placed.sort((a, b) => a.row - b.row || a.column - b.column).map(({ card, column, row, span }) => ({ card, column, row, span }));
+    };
+    const layoutPreset = (...items) => items.map(([name, type, column, row, span]) => ({
+      card:[name, type],
+      column,
+      row,
+      span
+    }));
+    const catalogLayoutPresets = {
+      novelties: layoutPreset(
+        ['Генераторы','m-horizontal',1,1,2], ['Электрические водяные насосы','m-horizontal',3,1,2], ['Электрические рулевые рейки','m-horizontal',5,1,2], ['Турбокомпрессоры','m-horizontal',7,1,2], ['Стартеры','m-horizontal',1,1,2], ['Термостаты','m-horizontal',3,1,2], ['Рулевая рейка','m-horizontal',5,1,2], ['Диск тормозной','m-horizontal',7,1,2]
+      ),
+      'body-interior': layoutPreset(
+        ['Трапеция','l',1,1,4], ['Клипсы','square',5,1,1], ['Моторчик стеклоочистителя','square',6,1,1], ['Пустое пространство','space',7,1,1], ['Замки','square',8,1,1]
+      ),
+      braking: layoutPreset(
+        ['Диск тормозной','l',1,1,4], ['Колодки тормозные дисковые','m-horizontal',5,1,2], ['Кожухи тормозных дисков','m-horizontal',7,1,2], ['Шланг тормозной','m-horizontal',1,2,2], ['Колодки тормозные барабанные','m-horizontal',3,2,2], ['Барабан тормозной','m-wide',5,2,2], ['Электропривод стояночного тормоза','m-horizontal',7,2,2], ['Ремкомплект тормозной системы','m-horizontal',1,3,2], ['Цилиндр тормозной главный','m-horizontal',3,3,2], ['Скобы суппорта','m-horizontal',5,3,2], ['Пустое пространство','space',7,3,1], ['Пустое пространство','space',8,3,1]
+      ),
+      cooling: layoutPreset(
+        ['Электрические водяные насосы','m-horizontal',1,1,2], ['Термостаты','square',3,1,1], ['Пустое пространство','space',4,1,1], ['Вентилятор системы охлаждения','l',5,1,4]
+      ),
+      electro: layoutPreset(
+        ['Генераторы','l',1,1,4], ['Стартеры','m-horizontal',5,1,2], ['Комплектующие стартеров и генераторов','m-horizontal',7,1,2], ['Топливный насос','m-horizontal',1,2,2], ['Подрулевые переключатели','m-horizontal',3,2,2], ['Датчики ABS','m-horizontal',5,2,2], ['Электронные и механические датчики','m-horizontal',7,2,2], ['Регуляторы холостого хода','m-horizontal',1,3,2], ['Резисторы','m-horizontal',3,3,2], ['Лямбда зонды','m-horizontal',5,3,2], ['Свечи зажигания','m-horizontal',7,3,2], ['Катушки зажигания','m-horizontal',1,4,2], ['Пустое пространство','space',3,4,1], ['Пустое пространство','space',4,4,1], ['Пустое пространство','space',5,4,1], ['Пустое пространство','space',6,4,1], ['Пустое пространство','space',7,4,1], ['Пустое пространство','space',8,4,1]
+      ),
+      engine: layoutPreset(
+        ['Цепи ГРМ','l',1,1,4], ['Комплекты ремней ГРМ','m-horizontal',5,1,2], ['Направляющие цепи ГРМ','m-horizontal',7,1,2], ['Ремкомплект цепей ГРМ','m-horizontal',1,2,2], ['Ролики натяжные ремней','m-horizontal',3,2,2], ['Ролики обводные ремней','m-horizontal',5,2,2], ['Распредвал','m-horizontal',7,2,2], ['Головки блока цилиндра','m-horizontal',1,3,2], ['Крышки клапанные','m-horizontal',3,3,2], ['Турбокомпрессоры','l',5,3,4], ['Масляные насосы','m-horizontal',1,4,2], ['Клапан VVTi','m-horizontal',3,4,2], ['Фазорегулятор','m-horizontal',5,4,2], ['Маслосъёмные колпачки (77BSV…)','m-horizontal',7,4,2], ['Клапаны','m-horizontal',1,5,2], ['Направляющая клапана (Втулки)','m-horizontal',3,5,2], ['Сальник (77BGS…)','m-horizontal',5,5,2], ['Поршни и кольца','m-horizontal',7,5,2], ['Поршни в сборе с кольцами','m-horizontal',1,6,2], ['Комплект прокладок','m-horizontal',3,6,2], ['Пустое пространство','space',5,6,1], ['Пустое пространство','space',6,6,1], ['Пустое пространство','space',7,6,1], ['Пустое пространство','space',8,6,1]
+      ),
+      steering: layoutPreset(
+        ['Рулевая рейка','l',1,1,4], ['Пустое пространство','space',5,1,1], ['Насосы ГУР','square',6,1,1], ['Электрические рулевые рейки','m-horizontal',7,1,2]
+      ),
+      suspension: layoutPreset(
+        ['Ступицы','square',1,1,1], ['Подшипники ступиц','square',2,1,1], ['ШРУСы внутренние и наружные','square',3,1,1], ['Пустое пространство','space',4,1,1], ['Вал привода в сборе','l',5,1,4]
+      )
+    };
+    const tableMarkup = rows => rows ? `<div class="catalog-table">${rows.map(([label, values]) => `<div class="table-row"><div>${escapeHtml(label)}</div><div class="table-values">${values.map(value => `<p>${escapeHtml(value)}</p>`).join('')}</div></div>`).join('')}</div>` : '';
+    const sectionMarkup = section => {
+      const cards = catalogLayoutOverrides.get(section.id) || catalogLayoutPresets[section.id] || (section.id === 'braking' ? arrangeBrakingCards(section.cards) : section.id === 'engine' ? arrangeEngineCards(section.cards) : arrangeCards(section.cards));
+      const description = '<p>Инструкции по установке и требования к обслуживанию оригинальной продукции MasterKit соблюдены. Детали подобраны для профессионального обслуживания автомобиля.</p><p>Продукция MasterKit разработана с учётом требований к совместимости, надёжности и корректной работе узлов автомобиля. Все комплектующие предназначены для профессионального ремонта.</p>';
+      const mosaicId = `${section.id}-mosaic`;
+      const showMoreMarkup = `<div class="load-more catalog-mosaic-load-more" data-mosaic-load-more hidden><button class="load-more-button" type="button" data-mosaic-toggle aria-controls="${mosaicId}" aria-expanded="false">Показать ещё</button></div>`;
+      const noveltiesSliderMarkup = section.isNovelties ? '<div class="mk-card-carousel__indicator novelties-slider-control" role="progressbar" aria-label="Положение в списке новинок" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="novelties-slider-track"><span class="mk-card-carousel__thumb novelties-slider-thumb"></span></div></div>' : '';
+      const sectionModifier = section.isNovelties ? ' catalog-section--novelties' : '';
+      const sectionLabelMarkup = section.isNovelties ? '' : `<aside class="section-label"><a href="#${section.id}">${escapeHtml(section.title)}</a></aside>`;
+      const mosaicModifier = section.isNovelties ? ' mk-card-carousel mosaic--novelties-carousel' : '';
+      return `<section class="catalog-section${sectionModifier}" id="${section.id}" data-category="${escapeHtml(section.title.toLocaleLowerCase('ru'))}">${sectionLabelMarkup}<div class="section-content"><div><div class="mosaic-shell" data-mosaic-shell><div class="mosaic${mosaicModifier}" id="${mosaicId}" data-collapsible-mosaic>${cards.map(({ card, ...placement }) => cardMarkup(card, placement)).join('')}</div></div>${noveltiesSliderMarkup}${showMoreMarkup}<div class="section-description">${description}</div>${tableMarkup(section.tables)}</div><div class="section-mark"><img src="assets/figma/masterkit.png" alt="Masterkit"></div></div></section>`;
+    };
+
+    const catalog = document.querySelector('#catalog');
+    let initialTabNav = document.querySelector('.catalog-sticky-tabs');
+    let tabNav = initialTabNav;
+    let stickyTabsShell = document.querySelector('.catalog-sticky-tabs-shell');
+    let sections = [];
+    let sectionTabs = [];
+    const empty = document.querySelector('#empty-state');
+    let collapsibleMosaics = [];
+    let mosaicToggles = [];
+    let cursorSearchCleanup;
+    let noveltiesCarouselCleanup;
+    let previousScrollY = window.scrollY;
+    let scrollVisibilityFrame = 0;
+    let stickyTabsVisibilityTimer = 0;
+    let stickyTabsVisibilityTarget = false;
+    let updateSectionBrand = () => {};
+    const rootStyles = getComputedStyle(document.documentElement);
+    const stickyTabsVisibilityDelay = Math.round(parseFloat(rootStyles.getPropertyValue('--mk-motion-load-more-delay')) * 500);
+    const requestStickyTabsVisibility = visible => {
+      if (stickyTabsVisibilityTarget === visible && stickyTabsShell?.classList.contains('is-scroll-visible') === visible) return;
+      stickyTabsVisibilityTarget = visible;
+      window.clearTimeout(stickyTabsVisibilityTimer);
+      stickyTabsVisibilityTimer = window.setTimeout(() => {
+        stickyTabsShell?.classList.toggle('is-scroll-visible', visible);
+        stickyTabsVisibilityTimer = 0;
+      }, stickyTabsVisibilityDelay);
+    };
+    const updateStickyTabsVisibility = () => {
+      scrollVisibilityFrame = 0;
+      const currentScrollY = window.scrollY;
+      const scrollingDown = currentScrollY > previousScrollY;
+      const atTop = currentScrollY <= 0;
+      const bodyInterior = sections.find(section => section.id === 'body-interior');
+      const bodyInteriorReached = Boolean(bodyInterior && bodyInterior.getBoundingClientRect().top <= window.innerHeight);
+      const showingOnScrollUp = bodyInteriorReached && currentScrollY > 0 && !scrollingDown && !atTop;
+      requestStickyTabsVisibility(showingOnScrollUp);
+      previousScrollY = currentScrollY;
+    };
+    const handlePageScroll = () => {
+      if (scrollVisibilityFrame) return;
+      scrollVisibilityFrame = window.requestAnimationFrame(() => {
+        updateStickyTabsVisibility();
+        updateSectionBrand();
+      });
+    };
+    window.addEventListener('scroll', handlePageScroll, { passive:true });
+    updateStickyTabsVisibility();
+    const mosaicMotionDuration = Math.round(parseFloat(rootStyles.getPropertyValue('--mk-motion-load-more')) * 1000);
+    const mosaicFadeDuration = Math.round(parseFloat(rootStyles.getPropertyValue('--mk-motion-load-more-fade')) * 1000);
+    const mosaicFadeDelay = Math.round(parseFloat(rootStyles.getPropertyValue('--mk-motion-load-more-delay')) * 1000);
+    const mosaicMotion = { duration:mosaicMotionDuration, easing:'cubic-bezier(.22,1,.36,1)' };
+    let tileRevealObserver;
+    const getMosaicRows = mosaic => {
+      const tiles = [...mosaic.querySelectorAll('.tile')].filter(tile => tile.getBoundingClientRect().height > 0);
+      const rowTops = [];
+      tiles.forEach(tile => {
+        const top = Math.round(tile.getBoundingClientRect().top);
+        if (!rowTops.some(rowTop => Math.abs(rowTop - top) <= 1)) rowTops.push(top);
+      });
+      return { tiles, rowTops: rowTops.sort((a, b) => a - b) };
+    };
+    const renderCatalogDOM = () => {
+      noveltiesCarouselCleanup?.();
+      const tabsMarkup = `<div class="mk-sticky-nav catalog-sticky-tabs-shell"><nav class="mk-sticky-nav__list tabs catalog-sticky-tabs" aria-label="Категории каталога">${catalogData.map((section, index) => `<a class="tab${index === 0 ? ' active' : ''}" href="#${section.id}"${index === 0 ? ' aria-current="location"' : ''}>${escapeHtml(section.title)}</a>`).join('')}</nav></div>`;
+      document.querySelector('#catalog-featured').innerHTML = sectionMarkup(noveltiesData);
+      catalog.innerHTML = '<p class="empty" id="empty-state">По такому запросу групп не найдено.</p>' + tabsMarkup + catalogData.map(sectionMarkup).join('');
+      initialTabNav = catalog.querySelector('.catalog-sticky-tabs');
+      tabNav = initialTabNav;
+      stickyTabsShell = catalog.querySelector('.catalog-sticky-tabs-shell');
+      sections = [...document.querySelectorAll('.catalog-section:not(.catalog-section--novelties)')];
+      sectionTabs = [...document.querySelectorAll('.tabs .tab')];
+      collapsibleMosaics = [...document.querySelectorAll('[data-collapsible-mosaic]')];
+      mosaicToggles = [...document.querySelectorAll('[data-mosaic-toggle]')];
+      mosaicToggles.forEach(toggle => toggle.addEventListener('click', () => { revealMoreMosaic(toggle); }));
+    };
+    const setupNoveltiesCarousel = () => {
+      const mosaic = document.querySelector('#novelties-mosaic');
+      const control = mosaic?.closest('.catalog-section')?.querySelector('.novelties-slider-control');
+      const thumb = control?.querySelector('.novelties-slider-thumb');
+      if (!mosaic || !control || !thumb) return;
+      let syncFrame = 0;
+      const syncProgress = () => {
+        syncFrame = 0;
+        const maxScroll = Math.max(0, mosaic.scrollWidth - mosaic.clientWidth);
+        const viewportRatio = mosaic.scrollWidth ? Math.min(1, mosaic.clientWidth / mosaic.scrollWidth) : 1;
+        const progressRatio = maxScroll ? Math.min(1, mosaic.scrollLeft / maxScroll) : 0;
+        const thumbWidth = viewportRatio * 100;
+        const thumbOffset = progressRatio * (100 - thumbWidth);
+        thumb.style.setProperty('--mk-carousel-thumb-width', `${thumbWidth}%`);
+        thumb.style.setProperty('--mk-carousel-thumb-offset', `${thumbOffset}%`);
+        thumb.style.setProperty('--novelties-thumb-width', `${thumbWidth}%`);
+        thumb.style.setProperty('--novelties-thumb-offset', `${thumbOffset}%`);
+        control.setAttribute('aria-valuenow', String(Math.round(progressRatio * 100)));
+      };
+      const scheduleProgress = () => {
+        if (syncFrame) return;
+        syncFrame = window.requestAnimationFrame(syncProgress);
+      };
+      mosaic.addEventListener('scroll', scheduleProgress, { passive:true });
+      window.addEventListener('resize', scheduleProgress);
+      requestAnimationFrame(syncProgress);
+      noveltiesCarouselCleanup = () => {
+        mosaic.removeEventListener('scroll', scheduleProgress);
+        window.removeEventListener('resize', scheduleProgress);
+        window.cancelAnimationFrame(syncFrame);
+        syncFrame = 0;
+      };
+    };
+    const setupTileReveal = () => {
+      tileRevealObserver?.disconnect();
+      document.body.classList.add('catalog-reveal-ready');
+      const tiles = [...document.querySelectorAll('.mosaic .tile:not(.tile--space)')];
+      let previousTop = null;
+      let rowIndex = 0;
+      tiles.forEach(tile => {
+        const top = Math.round(tile.getBoundingClientRect().top);
+        if (previousTop === null || Math.abs(top - previousTop) > 1) {
+          previousTop = top;
+          rowIndex = 0;
+        }
+        tile.classList.remove('is-revealed');
+        tile.style.setProperty('--tile-reveal-index', String(Math.min(rowIndex, 3)));
+        rowIndex += 1;
+      });
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        tiles.forEach(tile => tile.classList.add('is-revealed'));
+        return;
+      }
+      tileRevealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-revealed');
+          tileRevealObserver?.unobserve(entry.target);
+        });
+      }, { threshold:0.12 });
+      tiles.forEach(tile => tileRevealObserver.observe(tile));
+    };
+    const syncMosaicCollapses = () => {
+      collapsibleMosaics.forEach(mosaic => {
+        const isSixColumnMode = window.matchMedia('(min-width:901px) and (max-width:1200px)').matches;
+        mosaic.classList.remove('has-multiple-rows');
+        if (isSixColumnMode) {
+          const initialRows = getMosaicRows(mosaic);
+          mosaic.classList.toggle('has-multiple-rows', initialRows.rowTops.length > 1);
+        }
+        const toggle = document.querySelector(`[aria-controls="${mosaic.id}"]`);
+        const shell = mosaic.closest('[data-mosaic-shell]');
+        const footer = shell?.parentElement?.querySelector('[data-mosaic-load-more]');
+        if (!toggle) return;
+        const { tiles, rowTops } = getMosaicRows(mosaic);
+        const isCollapsible = rowTops.length > 2;
+        if (!shell || !footer) return;
+        if (!isCollapsible) {
+          shell.classList.remove('has-more', 'is-expanded');
+          shell.style.removeProperty('--mosaic-collapsed-height');
+          mosaic.classList.remove('is-expanded');
+          footer.hidden = true;
+          toggle.setAttribute('aria-expanded', 'false');
+          return;
+        }
+        if (mosaic.classList.contains('is-expanded')) {
+          shell.classList.remove('has-more');
+          footer.hidden = true;
+          return;
+        }
+        shell.classList.add('has-more');
+        footer.hidden = false;
+        const secondRowTop = rowTops[1];
+        const secondRowTiles = tiles.filter(tile => Math.abs(Math.round(tile.getBoundingClientRect().top) - secondRowTop) <= 1);
+        const secondRowBottom = Math.max(...secondRowTiles.map(tile => tile.getBoundingClientRect().bottom));
+        const collapsedHeight = Math.max(0, secondRowBottom - mosaic.getBoundingClientRect().top);
+        shell.style.setProperty('--mosaic-collapsed-height', `${collapsedHeight}px`);
+      });
+    };
+    const revealMoreMosaic = async toggle => {
+      if (toggle.disabled) return;
+      const mosaic = document.getElementById(toggle.getAttribute('aria-controls'));
+      const shell = mosaic?.closest('[data-mosaic-shell]');
+      const footer = toggle.closest('[data-mosaic-load-more]');
+      if (!mosaic || !shell || !footer) return;
+      toggle.disabled = true;
+      const { tiles, rowTops } = getMosaicRows(mosaic);
+      const secondRowTop = rowTops[1];
+      const hiddenTiles = tiles.filter(tile => Math.round(tile.getBoundingClientRect().top) > secondRowTop + 1);
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const fromHeight = shell.getBoundingClientRect().height;
+      shell.style.height = `${fromHeight}px`;
+      shell.style.overflow = 'hidden';
+      shell.classList.remove('has-more');
+      shell.classList.add('is-expanded');
+      mosaic.classList.add('is-expanded');
+      const toHeight = mosaic.getBoundingClientRect().height;
+      toggle.setAttribute('aria-expanded', 'true');
+      if (reducedMotion) {
+        shell.style.removeProperty('height');
+        shell.style.removeProperty('overflow');
+        footer.hidden = true;
+        toggle.disabled = false;
+        hiddenTiles[0]?.focus({ preventScroll:true });
+        return;
+      }
+      const animations = [shell.animate([{height:`${fromHeight}px`}, {height:`${toHeight}px`}], mosaicMotion)];
+      hiddenTiles.forEach(tile => animations.push(tile.animate([{opacity:0}, {opacity:1}], {duration:mosaicFadeDuration, delay:mosaicFadeDelay, easing:'ease-out'})));
+      const footerHeight = footer.getBoundingClientRect().height;
+      const footerMargin = getComputedStyle(footer).marginTop;
+      footer.style.minHeight = '0';
+      footer.style.height = '0px';
+      footer.style.marginTop = '0px';
+      footer.style.opacity = '0';
+      animations.push(footer.animate([{height:`${footerHeight}px`, marginTop:footerMargin, opacity:1}, {height:'0px', marginTop:'0px', opacity:0}], mosaicMotion));
+      await Promise.all(animations.map(animation => animation.finished.catch(() => {})));
+      shell.style.removeProperty('height');
+      shell.style.removeProperty('overflow');
+      footer.style.minHeight = '';
+      footer.style.height = '';
+      footer.style.marginTop = '';
+      footer.style.opacity = '';
+      footer.hidden = true;
+      toggle.disabled = false;
+      hiddenTiles[0]?.focus({ preventScroll:true });
+    };
+    window.addEventListener('load', syncMosaicCollapses, { once:true });
+    window.addEventListener('resize', syncMosaicCollapses);
+    const sectionBrand = document.querySelector('#section-brand');
+    const sectionColorBar = document.querySelector('#section-color-bar');
+    const sectionBrandMap = {
+      'body-interior': { src:'assets/figma/section-brands/body-interior.png', alt:'Body & Interior Parts', color:'#c3c3d2' },
+      braking: { src:'assets/figma/section-brands/braking.png', alt:'Braking Parts', color:'#ffa019' },
+      cooling: { src:'assets/figma/section-brands/cooling.png', alt:'Cooling System', color:'#6ee1c3' },
+      electro: { src:'assets/figma/section-brands/electro.png', alt:'Electro', color:'#87dc64' },
+      engine: { src:'assets/figma/section-brands/engine.png', alt:'Engine Parts', color:'#50bee6' },
+      'engine-parts': { src:'assets/figma/section-brands/engine.png', alt:'Engine Parts', color:'#50bee6' },
+      ignition: { src:'assets/figma/section-brands/electro.png', alt:'Electro', color:'#87dc64' },
+      steering: { src:'assets/figma/section-brands/steering.png', alt:'Steering System', color:'#fae18c' },
+      suspension: { src:'assets/figma/section-brands/suspension.png', alt:'Suspension Parts', color:'#b4b4e1' }
+    };
+    const setSectionBrand = id => {
+      const brand = sectionBrandMap[id] || sectionBrandMap.engine;
+      sectionColorBar.style.backgroundColor = brand.color;
+      if (sectionBrand.src.endsWith(brand.src)) return;
+      sectionBrand.src = brand.src;
+      sectionBrand.alt = brand.alt;
+    };
+    Object.values(sectionBrandMap).forEach(brand => { const preload = new Image(); preload.src = brand.src; });
+    let activeTabIndex = 0;
+    const setActiveTab = index => {
+      activeTabIndex = index;
+      sectionTabs.forEach((tab, tabIndex) => {
+        const active = tabIndex === index;
+        tab.classList.toggle('active', active);
+        if (active) tab.setAttribute('aria-current', 'location');
+        else tab.removeAttribute('aria-current');
+      });
+    };
+    const updateTabOffset = () => {
+      const tabHeight = Math.ceil(tabNav.getBoundingClientRect().height);
+      document.documentElement.style.setProperty('--catalog-tabs-height', `${tabHeight}px`);
+      document.documentElement.style.setProperty('--catalog-sticky-height', `${tabHeight}px`);
+    };
+    tabNav.addEventListener('click', event => {
+      const tab = event.target.closest('.tab');
+      if (!tab || !tabNav.contains(tab)) return;
+      event.preventDefault();
+      const index = sectionTabs.indexOf(tab);
+      const target = sections[index];
+      setActiveTab(index);
+      target?.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+    const setTileDescriptionState = (tile, open) => {
+      const toggle = tile.querySelector('.tile-description-toggle');
+      const panel = tile.querySelector('.tile-description-panel');
+      if (!toggle || !panel) return;
+      tile.classList.toggle('is-description-open', open);
+      toggle.textContent = open ? 'Закрыть' : 'Подробнее';
+      toggle.setAttribute('aria-label', open ? 'Закрыть описание' : 'Открыть подробнее');
+      toggle.setAttribute('aria-expanded', String(open));
+      panel.setAttribute('aria-hidden', String(!open));
+      if (open) document.querySelector('.tile-cursor-search')?.classList.remove('is-visible');
+    };
+    const setupTileCursorSearch = () => {
+      cursorSearchCleanup?.();
+      const searchLink = document.createElement('a');
+      searchLink.className = 'mk-tag mk-cursor-action tile-cursor-search';
+      searchLink.href = 'catalog-search.html';
+      searchLink.setAttribute('aria-label', 'Подобрать деталь');
+      searchLink.textContent = 'Подобрать деталь';
+      document.body.append(searchLink);
+      let pointerFrame = 0;
+      let cursorRepositionTimer = 0;
+      let cursorShowTimer = 0;
+      let cursorHoverTile = null;
+      let cursorPlacement = '';
+      let latestPointerEvent;
+      const scheduleCursorSearchVisibility = (activeTile, hasOpenDescription) => {
+        const shouldShow = Boolean(activeTile) && !hasOpenDescription;
+        if (!shouldShow) {
+          window.clearTimeout(cursorShowTimer);
+          cursorShowTimer = 0;
+          cursorHoverTile = null;
+          searchLink.classList.remove('is-visible');
+          return;
+        }
+        if (searchLink.classList.contains('is-visible')) {
+          cursorHoverTile = activeTile;
+          return;
+        }
+        if (cursorHoverTile === activeTile && cursorShowTimer) return;
+        window.clearTimeout(cursorShowTimer);
+        cursorHoverTile = activeTile;
+        const motionSeconds = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mk-motion-search-state'));
+        const delay = Number.isFinite(motionSeconds) ? motionSeconds * 1000 : 0;
+        cursorShowTimer = window.setTimeout(() => {
+          cursorShowTimer = 0;
+          if (cursorHoverTile === activeTile && activeTile.isConnected && !document.querySelector('.tile.is-description-open')) {
+            searchLink.classList.add('is-visible');
+          }
+        }, delay);
+      };
+      const setPosition = (event, activeTile) => {
+        const gap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mk-catalog-cursor-gap'));
+        const { width, height } = searchLink.getBoundingClientRect();
+        const viewportWidth = document.documentElement.clientWidth;
+        const viewportHeight = document.documentElement.clientHeight;
+        const tileRect = activeTile?.getBoundingClientRect();
+        const anchorX = tileRect ? tileRect.left + tileRect.width / 2 : event.clientX;
+        const anchorY = tileRect ? tileRect.top + tileRect.height / 2 : event.clientY;
+        const horizontalOrder = anchorX <= viewportWidth / 2 ? ['right','left'] : ['left','right'];
+        const verticalOrder = anchorY <= viewportHeight / 2 ? ['bottom','top'] : ['top','bottom'];
+        const getCandidate = (horizontal, vertical) => ({
+          placement:`${horizontal}-${vertical}`,
+          x:horizontal === 'right' ? event.clientX + gap : event.clientX - width - gap,
+          y:vertical === 'bottom' ? event.clientY + gap : event.clientY - height - gap
+        });
+        const candidates = [
+          getCandidate(horizontalOrder[0], verticalOrder[0]),
+          getCandidate(horizontalOrder[0], verticalOrder[1]),
+          getCandidate(horizontalOrder[1], verticalOrder[0]),
+          getCandidate(horizontalOrder[1], verticalOrder[1])
+        ];
+        const position = candidates.find(({ x, y }) => (
+          x >= 0 && y >= 0 && x + width <= viewportWidth && y + height <= viewportHeight
+        )) || {
+          placement:'clamped',
+          x:Math.min(Math.max(event.clientX + gap, 0), Math.max(viewportWidth - width, 0)),
+          y:Math.min(Math.max(event.clientY + gap, 0), Math.max(viewportHeight - height, 0))
+        };
+        if (position.placement !== cursorPlacement) {
+          cursorPlacement = position.placement;
+          searchLink.classList.add('is-repositioning');
+          window.clearTimeout(cursorRepositionTimer);
+          const motionSeconds = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mk-motion-fast'));
+          cursorRepositionTimer = window.setTimeout(() => {
+            searchLink.classList.remove('is-repositioning');
+            cursorRepositionTimer = 0;
+          }, Number.isFinite(motionSeconds) ? motionSeconds * 1000 : 0);
+        }
+        searchLink.style.setProperty('--mk-cursor-x', `${position.x}px`);
+        searchLink.style.setProperty('--mk-cursor-y', `${position.y}px`);
+      };
+      const handlePointerMove = event => {
+        if (event.pointerType && event.pointerType !== 'mouse') return;
+        latestPointerEvent = event;
+        if (pointerFrame) return;
+        pointerFrame = window.requestAnimationFrame(() => {
+          pointerFrame = 0;
+          const currentEvent = latestPointerEvent;
+          if (!currentEvent) return;
+          const hoveredElement = document.elementFromPoint(currentEvent.clientX, currentEvent.clientY);
+          const activeTile = hoveredElement?.closest('.tile:not(.tile--space)');
+          setPosition(currentEvent, activeTile);
+          if (hoveredElement?.closest('.tile-actions')) {
+            scheduleCursorSearchVisibility(null, false);
+            return;
+          }
+          const hasOpenDescription = document.querySelector('.tile.is-description-open');
+          scheduleCursorSearchVisibility(activeTile, hasOpenDescription);
+        });
+      };
+      document.addEventListener('pointermove', handlePointerMove);
+      cursorSearchCleanup = () => {
+        document.removeEventListener('pointermove', handlePointerMove);
+        window.cancelAnimationFrame(pointerFrame);
+        window.clearTimeout(cursorRepositionTimer);
+        window.clearTimeout(cursorShowTimer);
+        pointerFrame = 0;
+        cursorRepositionTimer = 0;
+        cursorShowTimer = 0;
+        cursorHoverTile = null;
+        cursorPlacement = '';
+        searchLink.remove();
+      };
+    };
+    document.addEventListener('click', event => {
+      const toggle = event.target.closest('.tile-description-toggle');
+      if (!toggle) return;
+      const tile = toggle.closest('.tile');
+      if (!tile) return;
+      if (!tile.classList.contains('is-description-open')) {
+        document.querySelectorAll('.tile.is-description-open').forEach(openTile => {
+          if (openTile !== tile) setTileDescriptionState(openTile, false);
+        });
+      }
+      setTileDescriptionState(tile, !tile.classList.contains('is-description-open'));
+    });
+    document.addEventListener('click', event => {
+      const tile = event.target.closest('.tile:not(.tile--space)');
+      if (!tile || event.target.closest('.tile-actions, .tile-description-panel')) return;
+      window.location.href = 'catalog-search.html';
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      const tile = event.target.closest('.tile:not(.tile--space)');
+      if (!tile || event.target !== tile) return;
+      event.preventDefault();
+      window.location.href = 'catalog-search.html';
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      const openTile = document.querySelector('.tile.is-description-open');
+      if (!openTile) return;
+      setTileDescriptionState(openTile, false);
+      openTile.querySelector('.tile-description-toggle')?.focus({preventScroll:true});
+    });
+    let sectionObserver;
+    const setupSectionObserver = () => {
+      sectionObserver?.disconnect();
+      const anchorY = Math.min(window.innerHeight * .34, 300);
+      updateSectionBrand = () => {
+        const active = sections.find(section => {
+          const rect = section.getBoundingClientRect();
+          return !section.classList.contains('is-hidden') && rect.top <= anchorY && rect.bottom > anchorY;
+        });
+        if (!active) {
+          const firstSectionTop = sections[0]?.getBoundingClientRect().top ?? 0;
+          const lastSectionBottom = sections.at(-1)?.getBoundingClientRect().bottom ?? 0;
+          const beforeCatalog = firstSectionTop > anchorY;
+          const afterCatalog = lastSectionBottom <= anchorY;
+          if (beforeCatalog || afterCatalog) sectionBrand.classList.remove('is-visible');
+          return;
+        }
+        setActiveTab(sections.indexOf(active));
+        setSectionBrand(active.id);
+        sectionBrand.classList.add('is-visible');
+      };
+      sectionObserver = new IntersectionObserver(() => updateSectionBrand(), { rootMargin:'0px', threshold:0 });
+      sections.forEach(section => sectionObserver.observe(section));
+      updateSectionBrand();
+    };
+    window.addEventListener('resize', () => {
+      updateTabOffset();
+      setupSectionObserver();
+    });
+    const cloneCatalogLayout = layout => layout.map(item => ({
+      card:[...item.card],
+      column:item.column,
+      row:item.row,
+      span:item.span
+    }));
+    const getCatalogLayout = sectionId => {
+      const section = catalogData.find(item => item.id === sectionId);
+      if (!section) return [];
+      const arranged = catalogLayoutOverrides.get(sectionId) || catalogLayoutPresets[section.id] || (section.id === 'braking' ? arrangeBrakingCards(section.cards) : section.id === 'engine' ? arrangeEngineCards(section.cards) : arrangeCards(section.cards));
+      return cloneCatalogLayout(arranged);
+    };
+    const rerenderCatalog = () => {
+      const activeSectionId = sections[activeTabIndex]?.id;
+      renderCatalogDOM();
+      setupNoveltiesCarousel();
+      setupTileReveal();
+      setupTileCursorSearch();
+      setupSectionObserver();
+      updateTabOffset();
+      const nextIndex = Math.max(0, sections.findIndex(section => section.id === activeSectionId));
+      setActiveTab(nextIndex);
+      requestAnimationFrame(syncMosaicCollapses);
+    };
+    renderCatalogDOM();
+    setupNoveltiesCarousel();
+    setupTileReveal();
+    setupTileCursorSearch();
+    const catalogFirstScreen = document.querySelector('.catalog-first-screen');
+    const catalogSearchInput = document.querySelector('#catalog-search-input');
+    const catalogSearchSuggestions = document.querySelector('#search-suggestions');
+    let catalogSearchRevealFrame = 0;
+    let catalogSearchRevealExpanded = false;
+    const syncCatalogSearchReveal = () => {
+      catalogSearchRevealFrame = 0;
+      if (!catalogSearchSuggestions || !catalogFirstScreen) return;
+      const isMachineSuggestions = catalogSearchSuggestions.classList.contains('is-machine-suggestions');
+      const suggestionRowLimit = isMachineSuggestions ? 5 : 2;
+      const hasMoreThanAllowedRows = catalogSearchSuggestions.querySelectorAll('.search-suggestion-row, .machine-suggestion-option, .machine-configurations-row:not(.is-header)').length > suggestionRowLimit;
+      const isVisible = !catalogSearchSuggestions.hidden && catalogSearchSuggestions.textContent.trim();
+      const hasQuery = catalogSearchInput?.value.trim();
+      if (isVisible && hasMoreThanAllowedRows) catalogSearchRevealExpanded = true;
+      catalogFirstScreen.classList.toggle('is-search-expanded', catalogSearchRevealExpanded);
+      catalogSearchSuggestions.style.setProperty('--catalog-search-suggestions-height', isVisible ? `${catalogSearchSuggestions.scrollHeight}px` : '0px');
+    };
+    const scheduleCatalogSearchReveal = () => {
+      if (catalogSearchRevealFrame) return;
+      catalogSearchRevealFrame = window.requestAnimationFrame(syncCatalogSearchReveal);
+    };
+    const catalogSearchRevealObserver = new MutationObserver(scheduleCatalogSearchReveal);
+    catalogSearchRevealObserver.observe(catalogSearchSuggestions, { childList:true, subtree:true, attributes:true, attributeFilter:['hidden'] });
+    catalogSearchInput?.addEventListener('input', scheduleCatalogSearchReveal);
+    scheduleCatalogSearchReveal();
+    const initialSection = sections.find(section => section.id === location.hash.slice(1)) || sections[0];
+    setSectionBrand(initialSection?.id);
+    setActiveTab(Math.max(0, sections.indexOf(initialSection)));
+    updateTabOffset();
+    setupSectionObserver();
+    window.masterkitCatalogDevApi = {
+      getSections:() => catalogData.map(section => ({ id:section.id, title:section.title })),
+      getBaseCards:sectionId => {
+        const section = catalogBaseData.find(item => item.id === sectionId);
+        return section ? section.cards.map(card => [...card]) : [];
+      },
+      getAllProductCards:() => {
+        const cards = [];
+        const seen = new Set();
+        catalogBaseData.forEach(section => section.cards.forEach(([name, type]) => {
+          if (type === 'space' || seen.has(name)) return;
+          seen.add(name);
+          cards.push([name, type]);
+        }));
+        return cards;
+      },
+      getLayout:sectionId => getCatalogLayout(sectionId),
+      getLayouts:() => Object.fromEntries(catalogData.map(section => [section.id, getCatalogLayout(section.id)])),
+      applyLayouts:layouts => {
+        catalogLayoutOverrides.clear();
+        Object.entries(layouts || {}).forEach(([sectionId, layout]) => {
+          if (!catalogData.some(section => section.id === sectionId) || !Array.isArray(layout)) return;
+          catalogLayoutOverrides.set(sectionId, cloneCatalogLayout(layout));
+        });
+        rerenderCatalog();
+      },
+      resetLayouts:() => {
+        catalogLayoutOverrides.clear();
+        rerenderCatalog();
+      }
+    };
+  </script>
+<script src="masterkit-components.js?v=design-system-catalog-2"></script>
+<script src="masterkit-links.js?v=separate-search"></script>
+<script src="masterkit-catalog-data.js"></script>
+<script src="masterkit-applicability-data.js"></script>
+<script src="catalog-search.js?v=shared-search-component-103"></script>
+<script src="catalog-dev-mode.js?v=grid-editor-24"></script>
+</body>
+</html>

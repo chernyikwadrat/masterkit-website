@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MasterKit — Дистрибьюторы и партнёры</title><link rel="stylesheet" href="masterkit-tokens.css"><link rel="stylesheet" href="masterkit-components.css"><link rel="stylesheet" href="masterkit-pages.css"><link rel="stylesheet" href="masterkit-layout.css"><link rel="stylesheet" href="masterkit-typography.css"><link rel="stylesheet" href="masterkit-pages-system.css"><link rel="stylesheet" href="masterkit-responsive.css"><link rel="stylesheet" href="masterkit-grid-system.css"><link rel="stylesheet" href="masterkit-dealers.css?v=dealers-flow-1"></head>
+<body class="dealers-page">
+  <header class="dealer-top">
+    <div class="mk-topbar">
+      <div class="mk-brand"><a class="mk-logo" href="masterkit-home.html" aria-label="MasterKit"><img src="assets/figma/logo-main.svg" alt="MasterKit"><img src="assets/figma/logo-dot.svg" alt=""></a><span class="mk-lang">RU <img src="assets/figma/chevron-red.svg" alt=""></span></div>
+      <nav class="mk-nav" aria-label="Основная навигация"><a href="masterkit-about.html">О компании <img src="assets/figma/chevron.svg" alt=""></a><a href="catalog-groups.third.html">Продукция <img src="assets/figma/chevron.svg" alt=""></a><a href="masterkit-dealers.html" aria-current="page">Где купить</a><a href="masterkit-warranty.html">Гарантия</a></nav>
+      <a class="mk-search" href="catalog-groups.third.html#catalog-search"><img src="assets/figma/search.svg" alt="">Поиск по каталогу</a>
+    </div>
+    <section class="dealer-search" aria-labelledby="dealer-search-title">
+      <div class="dealer-search-copy"><p class="dealer-kicker">Точки продаж</p><h1 class="display" id="dealer-search-title">Найти продавца<br>или локацию</h1></div>
+      <form class="dealer-search-form" id="dealer-search-form" role="search" aria-label="Поиск продавца или локации" autocomplete="off">
+        <div class="search-line dealer-search-field" data-mk-search="dealer" data-mk-search-size="l">
+          <img class="search-large-icon" src="assets/figma/search-large.svg" alt="">
+          <div class="search-input-wrap"><div class="search-input-suggestion-layer" aria-hidden="true"><span class="search-input-placeholder">Город, регион или продавец</span><span class="search-input-ghost"></span></div><label class="sr-only" for="dealer-search-input">Город, регион или продавец</label><input class="search-input" id="dealer-search-input" type="search" aria-label="Город, регион или продавец" autocomplete="off"></div>
+          <button class="mk-button mk-button--sm mk-button--ghost dealer-search-clear" id="dealer-search-clear" type="button" hidden>Очистить</button>
+        </div>
+        <p class="dealer-search-hint">Пока доступен демонстрационный набор данных. Подключение реестра продавцов — следующий этап.</p>
+      </form>
+    </section>
+    <section class="map-wrap" aria-labelledby="map-title">
+      <img src="assets/figma/pages/dealers-map.png" alt="Демонстрационная карта точек продаж">
+      <div class="map-overlay" aria-hidden="true"></div>
+      <div class="map-heading"><span class="dealer-kicker" id="map-title">Карта точек</span><span class="map-boundary">Демо-слой</span></div>
+      <div class="map-cards" id="map-cards" aria-live="polite"></div>
+    </section>
+    <button class="mk-button mk-button--dark dealer-banner" id="dealer-list-cta" type="button"><span>Показать все точки продаж списком</span><span aria-hidden="true">＋</span></button>
+  </header>
+  <main id="main-content">
+    <section class="dealer-intro">
+      <div><p class="dealer-kicker">MasterKit рядом</p><h2 class="display">Дистрибьюторы<br>и партнёры</h2></div>
+      <p>Непосредственные условия эксплуатации вынуждают нас устанавливать конкретные требования, сопряжённые с партнёрством. Более десяти лет MasterKit устойчиво сотрудничает и поддерживает партнёров.</p>
+    </section>
+    <section class="dealer-directory" id="list" aria-labelledby="directory-title">
+      <div class="directory-heading"><div><p class="dealer-kicker">Список точек</p><h2 id="directory-title">Выберите регион</h2></div><p class="directory-status" id="directory-status" role="status" aria-live="polite"></p></div>
+      <div class="dealer-tabs" id="dealer-tabs" role="tablist" aria-label="Фильтр по регионам"></div>
+      <div class="dealer-list" id="dealer-list" aria-live="polite"></div>
+      <div class="dealer-empty" id="dealer-empty" hidden>
+        <p class="dealer-empty-kicker">Совпадений нет</p><h3>Не нашли нужную точку</h3><p>Проверьте написание города или продавца. Если нужного региона ещё нет в списке, свяжитесь с MasterKit — мы подскажем доступность.</p>
+        <div class="dealer-empty-actions"><button class="mk-button mk-button--dark" id="dealer-reset" type="button">Сбросить фильтры</button><a class="mk-button mk-button--ghost" href="masterkit-about.html#contact">Связаться с нами</a></div>
+      </div>
+      <div class="dealer-data-note"><span class="dealer-data-mark" aria-hidden="true">i</span><p><strong>Граница данных.</strong> Сейчас здесь показан демонстрационный партнёр для проверки интерфейса. Настоящие адреса, контакты и координаты появятся после подключения реестра.</p></div>
+    </section>
+    <section class="marketplaces" id="marketplaces" aria-labelledby="marketplaces-title">
+      <div class="stat"><span>Демо</span><small class="fine">Маркетплейсы и<br>онлайн-партнёры</small></div>
+      <div class="marketplace-intro"><p class="dealer-kicker">Онлайн-покупка</p><h2 id="marketplaces-title">Где искать<br>MasterKit</h2><p>Ссылки на официальные витрины появятся после подтверждения аккаунтов и адресов магазинов.</p></div>
+      <article class="market-card is-pending"><div><strong>Wildberries</strong><span class="market-status">Ссылка готовится</span></div><p>Официальная витрина MasterKit</p><img src="assets/figma/pages/dealers-card-2.png" alt=""></article>
+      <article class="market-card is-pending"><div><strong>Ozon</strong><span class="market-status">Ссылка готовится</span></div><p>Официальная витрина MasterKit</p><img src="assets/figma/pages/dealers-card-3.png" alt=""></article>
+      <article class="market-card is-pending"><div><strong>Яндекс Маркет</strong><span class="market-status">Ссылка готовится</span></div><p>Официальная витрина MasterKit</p><img src="assets/figma/pages/dealers-card-3.png" alt=""></article>
+    </section>
+    <section class="dealer-contact-cta" aria-labelledby="dealer-contact-title"><div><p class="dealer-kicker">Не нашли нужный город?</p><h2 class="display" id="dealer-contact-title">Поможем найти<br>точку продаж</h2></div><a class="mk-button mk-button--dark" href="masterkit-about.html#contact">Связаться с MasterKit <span aria-hidden="true">↗</span></a></section>
+  </main>
+<script src="masterkit-components.js?v=accordion-motion-4"></script><script src="masterkit-links.js"></script><script src="masterkit-dealers.js?v=dealers-flow-1"></script>
+</body>
+</html>

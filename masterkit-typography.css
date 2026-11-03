@@ -1,0 +1,48 @@
+/* Shared typography roles. Values live in masterkit-tokens.css. */
+body,
+button,
+input,
+textarea,
+select {
+  font-family: var(--mk-font-body);
+  font-weight: var(--mk-weight-medium);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+strong,
+b { font-weight: var(--mk-weight-medium); }
+
+.display,
+.page-title,
+.display-title,
+.hero-search input,
+.sticky-search-selection,
+.marketplaces .stat,
+.marketplaces .stat > span,
+.home-stat strong,
+.numbers-list strong,
+.big-stat strong,
+.contact-info {
+  font-family: var(--mk-font-display);
+  font-weight: var(--mk-weight-medium);
+}
+
+.dealer-row .city,
+.dealer-row .dealer-name,
+.dealer-row a { font-size: var(--mk-type-body-size); line-height: var(--mk-type-body-line); }
+
+.marketplaces .stat {
+  font-size: var(--mk-type-display-size);
+  line-height: var(--mk-type-display-line);
+}
+
+.marketplaces .stat small { font-weight: var(--mk-weight-medium); }
+
+@media (max-width: 650px) {
+  .marketplaces .stat { font-size: var(--mk-type-display-size); }
+}
