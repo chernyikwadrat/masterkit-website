@@ -1,77 +1,87 @@
 /* Warranty page composition from Figma node 308:25908. */
-.warranty-page-shell .hero-image { height: var(--mk-warranty-hero-height); min-height: var(--mk-warranty-hero-height); }
+html:has(body.warranty-page-shell) { overflow-x: clip; }
+body.warranty-page-shell { overflow-x: clip; }
+html body.warranty-page-shell > .mk-topbar {
+  position: absolute;
+  inset: var(--mk-space-0) var(--mk-space-0) auto;
+  z-index: var(--mk-dev-z-index);
+}
+.warranty-page-shell .hero-image {
+  height: var(--mk-page-hero-height);
+  min-height: var(--mk-page-hero-height);
+  grid-template-rows: var(--mk-space-80) minmax(0, 1fr);
+  padding-top: 0;
+  padding-inline: var(--mk-page-gutter);
+  padding-block-end: var(--mk-page-gutter);
+  color: var(--mk-white);
+}
 .warranty-page-shell .hero-title-wrap {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: var(--mk-space-16);
   align-self: stretch;
   grid-row: 2;
 }
 .warranty-page-shell .hero-title-wrap .page-title { width: 50%; }
-.warranty-page-shell .hero-image .mk-search {
-  min-height: var(--mk-search-min-block-size);
-  padding: 0 var(--mk-space-2);
-  border-radius: var(--mk-radius-pill);
-  background: rgba(255, 255, 255, .08);
-  backdrop-filter: blur(22px);
+.warranty-hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-start;
+  column-gap: var(--mk-grid-gap);
+  row-gap: var(--mk-space-8);
+  width: 100%;
 }
-
 .warranty-page {
   display: grid;
-  grid-template-columns: var(--mk-warranty-content-columns);
+  grid-template-columns: var(--mk-grid-columns);
   gap: var(--mk-grid-gap);
   align-items: start;
-  margin-top: var(--mk-space-10);
-  padding: var(--mk-space-16) 0;
+  margin-top: var(--mk-space-48);
+  padding: var(--mk-space-64) var(--mk-page-gutter) var(--mk-space-0);
 }
 
 /* The shared grid system gives generic pages a single main track. Warranty
    owns a two-rail composition, so keep this override page-scoped and explicit. */
 .warranty-page-shell > .warranty-page {
-  grid-template-columns: var(--mk-warranty-content-columns);
-}
-
-.warranty-sidebar { min-width: 0; padding: 0 var(--mk-page); }
-.warranty-tags {
-  display: grid;
-  grid-template-columns: var(--mk-warranty-sidebar-columns);
-  grid-auto-flow: row;
-  align-content: flex-start;
-  gap: var(--mk-grid-gap);
-  width: fit-content;
-  max-width: 100%;
+  grid-template-columns: var(--mk-grid-columns);
 }
 
 .warranty-content {
+  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--mk-space-10);
-  min-width: 0;
+  gap: var(--mk-space-48);
+  min-width: var(--mk-space-0);
   width: 100%;
 }
 
-.warranty-section { min-width: 0; }
+.warranty-section { min-width: var(--mk-space-0); }
 .warranty-terms {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--mk-space-6);
-  min-width: 0;
+  gap: var(--mk-space-24);
+  min-width: var(--mk-space-0);
 }
 .warranty-section-heading {
-  margin: 0;
-  color: var(--mk-ink);
-  font-family: var(--mk-font-display);
-  font-size: var(--mk-warranty-heading-size);
-  font-weight: var(--mk-weight-medium);
-  line-height: var(--mk-type-heading-2-line);
-  opacity: .2;
+  margin: var(--mk-space-0);
+  color: var(--mk-color-muted-soft);
 }
 
 .warranty-terms-heading {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--mk-space-18);
-  padding: 0 var(--mk-space-6);
+  gap: var(--mk-space-24);
+  padding: 0 var(--mk-space-24);
+}
+
+.warranty-terms-heading > .warranty-section-heading,
+.warranty-documents > .warranty-section-heading,
+.warranty-card-title {
+  padding-bottom: var(--mk-space-24);
+  border-bottom: var(--mk-border-light);
 }
 
 .warranty-lead {
@@ -81,51 +91,56 @@
   align-items: end;
 }
 
-.warranty-lead p { min-width: 0; margin: 0; padding-right: var(--mk-space-6); }
-.warranty-lead-copy { font-size: var(--mk-warranty-lead-size); line-height: var(--mk-type-body-line); }
-.warranty-note { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mk-space-2); color: var(--mk-red); font-size: var(--mk-type-body-size); line-height: var(--mk-type-body-line); }
-.warranty-note-mark { display: block; width: var(--mk-warranty-note-mark-block-size); height: var(--mk-warranty-note-mark-block-size); }
-.warranty-note-mark img { display: block; width: 100%; height: 100%; }
+.warranty-lead p { min-width: var(--mk-space-0); margin: var(--mk-space-0); padding-right: var(--mk-space-0); }
+.warranty-lead-copy { width: 100%; max-width: none; margin: var(--mk-space-0); }
+.warranty-note { color: var(--mk-red); }
+.warranty-terms > .warranty-note { margin: var(--mk-space-24) var(--mk-space-24) var(--mk-space-0) var(--mk-space-0); }
 
 .warranty-table {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--mk-space-10);
-  margin: 0;
-  padding: var(--mk-space-12) var(--mk-space-6);
-  border-top: var(--mk-border-light);
+  gap: var(--mk-space-24);
+  margin: var(--mk-space-0);
+  padding: var(--mk-space-24) var(--mk-space-24) var(--mk-space-0);
+  border-top: var(--mk-border-none);
 }
 
 .warranty-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--mk-grid-gap);
-  min-width: 0;
+  min-width: var(--mk-space-0);
 }
 
-.warranty-row > * { min-width: 0; padding-right: var(--mk-space-6); }
-.warranty-term { display: grid; grid-template-columns: max-content max-content max-content; gap: var(--mk-grid-gap); white-space: nowrap; font-size: var(--mk-type-body-size); line-height: var(--mk-type-body-line); }
-.warranty-term-slash { opacity: .3; }
-body.warranty-page-shell .warranty-term,
-body.warranty-page-shell .warranty-row .body { font-size: var(--mk-type-body-size); line-height: var(--mk-warranty-table-line); }
-.warranty-term-products { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mk-space-3); }
+.warranty-row > * { min-width: var(--mk-space-0); padding-right: var(--mk-space-24); }
+.warranty-term { display: grid; grid-template-columns: max-content max-content max-content; gap: var(--mk-grid-gap); white-space: nowrap; }
+.warranty-term-slash { color: var(--mk-color-muted-soft); }
+.warranty-term-products { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mk-space-12); }
 .warranty-term-products > div { display: grid; grid-template-columns: minmax(0, 1fr); }
 
 .warranty-card,
 .warranty-faq {
-  min-width: 0;
-  padding: var(--mk-space-10) var(--mk-space-6);
+  min-width: var(--mk-space-0);
+  padding: var(--mk-space-48) var(--mk-space-24);
   background: var(--mk-white);
 }
 
-.warranty-card-title { margin-bottom: var(--mk-space-6); opacity: 1; }
+.warranty-content .warranty-card,
+.warranty-content .warranty-faq {
+  background: var(--mk-color-transparent);
+}
+
+.warranty-card-title {
+  margin-bottom: var(--mk-space-0);
+  color: var(--mk-color-muted-soft);
+}
 .warranty-benefit-layout,
 .warranty-faq-layout {
   display: grid;
-  grid-template-columns: var(--mk-warranty-benefit-columns);
-  column-gap: var(--mk-space-18);
-  row-gap: var(--mk-space-6);
-  min-width: 0;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: var(--mk-space-80);
+  row-gap: var(--mk-space-24);
+  min-width: var(--mk-space-0);
   border-top: var(--mk-border-light);
 }
 
@@ -134,180 +149,776 @@ body.warranty-page-shell .warranty-row .body { font-size: var(--mk-type-body-siz
 }
 
 .warranty-benefit-layout:first-of-type::before {
-  content: "";
-  grid-column: 1 / -1;
-  height: var(--mk-space-12);
-  border-bottom: var(--mk-border-light);
+  content: none;
 }
 
 .warranty-benefit-label,
-.warranty-faq-label { align-self: start; min-width: 0; margin: 0; padding: var(--mk-space-6) var(--mk-space-6) var(--mk-space-6) 0; font-size: var(--mk-type-body-size); line-height: var(--mk-type-body-line); }
+.warranty-faq-label { align-self: start; min-width: var(--mk-space-0); margin: var(--mk-space-0); padding: var(--mk-space-24) var(--mk-space-24) var(--mk-space-24) 0; }
 .warranty-benefit-list,
-.warranty-faq-list { min-width: 0; }
+.warranty-faq-list { min-width: var(--mk-space-0); }
 
 .warranty-benefit,
-.warranty-faq-item {
-  min-width: 0;
+.warranty-faq-item,
+.warranty-benefit-list .mk-details {
+  min-width: var(--mk-space-0);
   border-bottom: var(--mk-border-light);
 }
-.warranty-benefit-layout:first-of-type .warranty-benefit:last-child { border-bottom-color: transparent; }
+.warranty-benefit-layout:first-of-type .warranty-benefit:last-child,
+.warranty-benefit-layout:first-of-type .warranty-benefit-list .mk-details:last-child { border-bottom-color: transparent; }
 
-.warranty-benefit-trigger,
-.warranty-faq-trigger {
+.warranty-benefit-list .mk-details > summary {
   display: grid;
   grid-template-columns: var(--mk-icon-small) minmax(0, 1fr);
   grid-template-areas: "icon label";
   align-items: center;
   width: 100%;
-  min-height: var(--mk-control-height);
-  gap: var(--mk-space-3);
-  padding: var(--mk-space-6) 0;
-  border: 0;
-  background: transparent;
+  min-height: var(--mk-control-height-mobile);
+  gap: var(--mk-space-12);
+  padding: var(--mk-space-12) 0;
+  border: var(--mk-border-none);
+  background: var(--mk-color-transparent);
   color: var(--mk-ink);
-  font-family: var(--mk-font-body);
-  font-size: var(--mk-type-label-size);
-  font-weight: var(--mk-weight-medium);
-  line-height: var(--mk-type-heading-2-line);
   text-align: left;
   cursor: pointer;
 }
 
-.warranty-benefit-trigger > span:first-child,
-.warranty-faq-trigger > span:first-child { grid-area: label; min-width: 0; }
+.warranty-benefit-list .mk-details > summary > span:last-child { grid-area: label; min-width: var(--mk-space-0); }
 .warranty-benefit-icon,
-.warranty-faq-icon { grid-area: icon; }
-.warranty-benefit-icon,
-.warranty-faq-icon { display: grid; place-items: center; width: var(--mk-icon-small); height: var(--mk-icon-small); border-radius: var(--mk-radius-pill); background: var(--mk-red); color: var(--mk-white); font-size: var(--mk-type-icon-size); line-height: var(--mk-type-body-line); }
-.warranty-benefit-icon.is-open,
-.warranty-faq-icon.is-open { background: url("assets/figma/pages/warranty-open.svg") center / contain no-repeat; color: transparent; font-size: 0; }
-.warranty-benefit-icon.mk-disclosure-icon,
-.warranty-faq-icon.mk-disclosure-icon,
-.warranty-benefit-icon.mk-disclosure-icon.is-open,
-.warranty-faq-icon.mk-disclosure-icon.is-open { background: var(--mk-red); color: var(--mk-white); font-size: var(--mk-type-icon-size); }
+.warranty-faq-icon { grid-area: icon; align-self: center; justify-self: start; }
 .warranty-benefit-panel,
-.warranty-faq-panel { padding: var(--mk-space-4) var(--mk-space-7) var(--mk-space-6) var(--mk-space-7); color: var(--mk-color-muted-60); font-size: var(--mk-type-body-size); line-height: var(--mk-type-body-line); }
-.warranty-benefit-panel-list ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mk-space-2); margin: 0; padding: 0; list-style: none; }
-.warranty-benefit-panel-list li { position: relative; padding-left: var(--mk-space-3); }
-.warranty-benefit-panel-list li::before { content: "·"; position: absolute; left: 0; }
+.warranty-faq-panel { padding: var(--mk-space-8) var(--mk-space-32) var(--mk-space-16) var(--mk-space-32); color: var(--mk-ink); }
+.warranty-benefit-panel { padding-top: var(--mk-space-4); }
+.warranty-benefit-list .mk-details > .mk-disclosure-panel > p { max-width: none; padding: var(--mk-space-0); }
+.warranty-benefit-panel-list ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mk-space-8); margin: var(--mk-space-0); padding: var(--mk-space-0); color: var(--mk-muted); list-style: none; }
+.warranty-benefit-panel-list li { position: relative; padding-left: var(--mk-space-12); }
+.warranty-benefit-panel-list li::before { content: "·"; position: absolute; left: var(--mk-space-0); }
 
-.warranty-banner {
-  min-width: 0;
-  padding: var(--mk-space-4) var(--mk-space-6);
-  background: var(--mk-red);
-  color: var(--mk-white);
-  font-family: var(--mk-font-display);
-  font-size: var(--mk-type-banner-size);
-  line-height: var(--mk-type-banner-line);
+/* The surface may overhang the third-column guide; its text rail stays fixed. */
+@media (min-width: 651px) {
+  .warranty-terms-heading,
+  .warranty-appeal,
+  .warranty-document-column {
+    padding-inline-start: 0;
+  }
+
+  /* The inner two-rail blocks must resolve to the same fifth-column guide
+     as the warranty table after the shared 24px content padding. */
+  .warranty-lead {
+    gap: var(--mk-space-32);
+  }
+
+  .warranty-benefit-layout {
+    grid-template-columns: calc((100% - var(--mk-space-32)) / 2 - var(--mk-space-32)) minmax(0, 1fr);
+    column-gap: var(--mk-space-32);
+    row-gap: var(--mk-space-24);
+  }
+
+  /* Keep FAQ disclosures on the same in-row grid as the warranty-case
+     accordions so the affordance never hangs outside the component. */
+  .warranty-faq-list .mk-details > summary {
+    position: static;
+    grid-template-columns: var(--mk-icon-small) minmax(0, 1fr);
+    grid-template-areas: "icon label";
+    gap: var(--mk-space-12);
+  }
+
+  .warranty-faq-list .mk-details > summary > span:last-child {
+    grid-area: label;
+    min-width: var(--mk-space-0);
+  }
+
+  .warranty-faq-icon {
+    position: static;
+    grid-area: icon;
+    translate: none;
+  }
+
+  .warranty-faq-list .mk-details > .mk-disclosure-panel > p {
+    padding-inline-start: var(--mk-space-32);
+  }
+
+  /* The benefit list begins before the text guide so its icon can occupy the
+     affordance slot while the actual copy starts on the fifth column. */
+  .warranty-benefit-list .mk-details > summary {
+    position: static;
+    grid-template-columns: var(--mk-icon-small) minmax(0, 1fr);
+    grid-template-areas: "icon label";
+    gap: var(--mk-space-12);
+  }
+  .warranty-benefit-icon { position: static; translate: none; }
+  .warranty-benefit-panel { padding-inline-start: var(--mk-space-32); }
+
+  .warranty-card,
+  .warranty-faq,
+  .warranty-banner {
+    width: calc(100% + var(--mk-space-24));
+    margin-inline-start: calc(-1 * var(--mk-space-24));
+    padding-inline-start: var(--mk-space-24);
+  }
 }
 
 .warranty-appeal,
-.warranty-documents { padding: 0; }
+.warranty-documents { padding: var(--mk-space-0); }
 .warranty-appeal {
-  padding: var(--mk-space-24) var(--mk-space-6) var(--mk-warranty-section-end-space);
+  padding: var(--mk-space-24) var(--mk-space-24) var(--mk-space-48);
+  background: var(--mk-white);
 }
-.warranty-appeal .warranty-section-heading { margin-bottom: var(--mk-space-18); line-height: var(--mk-type-heading-2-line); }
+.warranty-appeal .warranty-section-heading { margin-bottom: var(--mk-space-80); }
 .warranty-step-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--mk-grid-gap); padding-bottom: 0; }
-.warranty-step { display: grid; grid-template-rows: auto auto 1fr; align-content: stretch; min-width: 0; min-height: var(--mk-warranty-step-min-block-size); padding-right: var(--mk-space-6); }
-.warranty-step-number { color: var(--mk-red); font-size: var(--mk-type-heading-3-size); line-height: var(--mk-type-heading-3-line); }
-.warranty-step h3 { margin: var(--mk-space-1) 0 0; font-size: var(--mk-type-body-size); line-height: var(--mk-type-body-line); }
-.warranty-step p { margin: 0; color: var(--mk-color-muted-40); font-size: var(--mk-type-body-size); line-height: var(--mk-type-body-line); }
+.warranty-step { padding-right: var(--mk-space-0); }
+.warranty-step .mk-step__copy { margin-top: var(--mk-space-16); }
 
-.warranty-document-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; }
-.warranty-document-column { width: 100%; min-width: 0; padding: var(--mk-space-6); border-top: var(--mk-border-light); }
-.warranty-document-column-full { padding-top: var(--mk-space-6); padding-bottom: var(--mk-space-6); border-top: var(--mk-border-light); }
-.warranty-document-column-short { padding-bottom: var(--mk-space-6); }
-.warranty-document-column-short h2 { max-width: var(--mk-warranty-docs-short-measure); }
-.warranty-document-column-full h2 { max-width: var(--mk-warranty-docs-full-heading-measure); }
-.warranty-document-column h2 { margin: 0 0 var(--mk-space-6); color: var(--mk-ink); font-family: var(--mk-font-body); font-size: var(--mk-type-heading-3-size); font-weight: var(--mk-weight-medium); line-height: var(--mk-type-heading-3-line); }
+.warranty-document-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mk-space-0); padding: var(--mk-space-0); }
+.warranty-documents > .warranty-section-heading { margin-bottom: var(--mk-space-0); }
+.warranty-document-column { width: 100%; min-width: var(--mk-space-0); padding: var(--mk-space-24); border-top: var(--mk-border-none); }
+.warranty-document-column-full { padding-top: var(--mk-space-24); padding-bottom: var(--mk-space-24); border-top: var(--mk-border-none); }
+.warranty-document-column-short { padding-bottom: var(--mk-space-24); }
+.warranty-document-column-short .mk-document-group__title { max-width: var(--mk-warranty-docs-measure); }
+.warranty-document-column-full .mk-document-group__title { max-width: var(--mk-warranty-docs-measure); }
 .warranty-document-download { color: var(--mk-red); text-decoration: underline; text-underline-offset: 3px; }
-.warranty-document-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mk-space-3); max-width: var(--mk-warranty-docs-short-measure); margin: 0; padding: 0; color: var(--mk-ink); font-family: var(--mk-font-body); font-size: var(--mk-type-body-size); font-weight: var(--mk-weight-medium); line-height: var(--mk-type-body-line); list-style: none; counter-reset: warranty-document; }
-.warranty-document-list li { display: grid; grid-template-columns: var(--mk-space-5) minmax(0, 1fr); column-gap: var(--mk-space-1); padding: 0; counter-increment: warranty-document; }
-.warranty-document-list li::before { content: counter(warranty-document) "."; grid-column: 1; grid-row: 1 / -1; }
-.warranty-document-list li > div,
-.warranty-document-list li > p { grid-column: 2; }
-.warranty-document-list li::marker { font-weight: var(--mk-weight-medium); }
-.warranty-document-list p { display: block; margin: var(--mk-space-1) 0 0; color: var(--mk-color-muted-40); font-family: var(--mk-font-body); font-size: var(--mk-type-body-size); line-height: var(--mk-type-body-line); }
-.warranty-document-column-full .warranty-document-list { max-width: var(--mk-warranty-docs-full-list-measure); padding-bottom: var(--mk-space-1); }
+.warranty-document-list { gap: var(--mk-space-12); max-width: var(--mk-warranty-docs-measure); }
+.warranty-document-column-full .warranty-document-list { max-width: var(--mk-warranty-docs-measure); padding-bottom: var(--mk-space-4); }
 .warranty-document-column-full .warranty-document-list li:nth-child(4),
 .warranty-document-column-full .warranty-document-list li:nth-child(6),
-.warranty-document-column-full .warranty-document-list li:nth-child(8) { margin-top: calc(-1 * var(--mk-space-3)); }
-.warranty-document-note { display: grid; grid-template-columns: var(--mk-space-5) minmax(0, 1fr); align-items: start; gap: var(--mk-space-1); margin: var(--mk-space-6) 0 0; color: var(--mk-red); font-family: var(--mk-font-body); font-size: var(--mk-type-body-size); font-weight: var(--mk-weight-medium); line-height: var(--mk-type-body-line); }
-.warranty-document-note::before { content: ""; display: block; width: var(--mk-space-5); height: var(--mk-space-5); background: url("assets/figma/pages/warranty-note.svg") center / contain no-repeat; }
+.warranty-document-column-full .warranty-document-list li:nth-child(8) { margin-top: calc(-1 * var(--mk-space-12)); }
 
-.warranty-content > .warranty-documents,
-.warranty-content > .warranty-banner { margin-top: calc(-1 * var(--mk-space-10)); }
-.warranty-banner { margin-bottom: var(--mk-warranty-section-end-space); }
-.warranty-benefit-layout-negative .warranty-benefit-panel { padding-top: 0; padding-bottom: var(--mk-warranty-negative-panel-end-space); }
+.warranty-content > .warranty-documents { margin-top: var(--mk-space-48); }
+.warranty-banner { margin-bottom: var(--mk-space-48); }
+.warranty-benefit-layout-negative .warranty-benefit-panel { padding-top: 0; }
 
 .warranty-faq { margin-top: 0; }
-.warranty-faq-label { padding-top: var(--mk-space-6); }
-
-@media (min-width: 761px) and (max-width: 1300px) {
-  .warranty-page { grid-template-columns: var(--mk-warranty-content-columns); }
-  .warranty-sidebar { padding-inline: var(--mk-page); }
-  .warranty-tags { width: fit-content; }
-  .warranty-card,
-  .warranty-appeal,
-  .warranty-documents,
-  .warranty-banner,
-  .warranty-faq { width: 100%; margin-left: 0; }
-  .warranty-benefit-layout,
-  .warranty-faq-layout { grid-template-columns: var(--mk-warranty-benefit-columns); gap: var(--mk-space-6); }
+.warranty-faq-label { padding-top: var(--mk-space-24); }
+.warranty-faq .warranty-faq-layout { display: block; }
+.warranty-faq .warranty-faq-label { margin: var(--mk-space-0) 0 var(--mk-space-24); padding: var(--mk-space-0); }
+.warranty-faq .warranty-faq-list { width: 100%; }
+.warranty-faq-list .mk-details > summary {
+  display: grid;
+  grid-template-columns: var(--mk-icon-small) minmax(0, 1fr);
+  grid-template-areas: "icon label";
+  justify-content: initial;
+  gap: var(--mk-space-12);
+  min-height: var(--mk-control-height-mobile);
+  padding: var(--mk-space-12) 0;
+}
+.warranty-faq-list .mk-details > summary::after { content: none; display: none; }
+.warranty-benefit-list .mk-details > summary::after { content: none; display: none; }
+.warranty-faq-list .mk-details > summary > span:last-child { grid-area: label; min-width: var(--mk-space-0); }
+.warranty-faq-icon { grid-area: icon; }
+.warranty-faq-list .mk-details > .mk-disclosure-panel > p {
+  max-width: none;
+  padding: 0 0 var(--mk-space-16) calc(var(--mk-icon-small) + var(--mk-space-12));
 }
 
-@media (max-width: 760px) {
-  .warranty-page-shell .hero-image { height: 17.5rem; min-height: 17.5rem; }
+html body.warranty-page-shell .warranty-section-heading {
+  font-family: var(--mk-font-display);
+  font-size: var(--mk-type-heading-2-size);
+  font-weight: var(--mk-weight-medium);
+  line-height: var(--mk-type-heading-2-line);
+}
+
+html body.warranty-page-shell .warranty-sidebar .warranty-section-heading {
+  font-size: var(--mk-type-heading-3-size);
+  line-height: var(--mk-type-heading-3-line);
+}
+
+.warranty-benefit-list .mk-details:first-child,
+.warranty-faq-list .mk-details:first-child {
+  border-top: var(--mk-border-none);
+}
+
+/* The warranty groups are separated by spacing and labels; the shared card
+   layout rule must not add a second, unrelated top divider. */
+html body.warranty-page-shell .warranty-benefit-layout,
+html body.warranty-page-shell .warranty-faq .warranty-faq-layout {
+  border-top: var(--mk-border-none);
+}
+
+html body.warranty-page-shell > .warranty-banner {
+  position: static;
+  inset-block-end: auto;
+  z-index: auto;
+  width: 100vw;
+  margin-inline-start: 0;
+  margin-top: var(--mk-space-0);
+  margin-bottom: var(--mk-space-0);
+}
+
+/* Desktop warranty composition: the page navigation owns the left rail while
+   the editorial content stays concentrated in the right four columns. */
+.warranty-appeal-tab { display: none; }
+
+@media (min-width: 1024px) {
+  .warranty-page-shell .hero-image {
+    height: calc(var(--mk-header-height) + var(--mk-page-hero-height));
+    min-height: calc(var(--mk-header-height) + var(--mk-page-hero-height));
+    grid-template-rows: var(--mk-header-height) minmax(0, 1fr);
+  }
+
+  .warranty-page-shell .hero-title-wrap .page-title {
+    width: 100%;
+  }
+
+  .warranty-page {
+    grid-template-columns: var(--mk-grid-columns);
+  }
+
+  .warranty-page-tags {
+    position: static;
+    z-index: auto;
+    grid-column: auto;
+    align-self: start;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--mk-space-4);
+    min-width: 0;
+  }
+
+  .warranty-page-tags .mk-tag {
+    max-width: 100%;
+  }
+
+  .warranty-sidebar .warranty-page-tags {
+    padding-top: var(--mk-space-0);
+  }
+
+  .warranty-sidebar {
+    position: sticky;
+    top: var(--mk-space-24);
+    z-index: 2;
+    grid-column: 1 / span 2;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - var(--mk-space-24));
+    min-width: 0;
+  }
+
+  .warranty-sidebar .warranty-appeal {
+    margin-top: auto;
+    width: 100vw;
+    max-width: 100vw;
+    margin-inline-start: calc(-1 * var(--mk-page-gutter));
+    padding: var(--mk-space-24);
+  }
+
+  .warranty-sidebar .warranty-step-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--mk-space-24);
+  }
+
+  .warranty-sidebar .warranty-appeal .warranty-section-heading {
+    margin-bottom: var(--mk-space-24);
+  }
+
+  .warranty-sidebar .warranty-step {
+    padding-right: var(--mk-space-0);
+  }
+
+  .warranty-sidebar .warranty-step-number {
+    font-size: var(--mk-type-label-size);
+    line-height: var(--mk-type-label-line);
+  }
+
+  .warranty-sidebar .warranty-step .mk-step__copy {
+    margin-top: var(--mk-space-8);
+  }
+
+  .warranty-content {
+    grid-column: 4 / -1;
+    width: 100%;
+  }
+
+  .warranty-terms-heading,
+  .warranty-table,
+  .warranty-appeal {
+    padding-inline: var(--mk-space-0);
+  }
+
+  .warranty-lead {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    row-gap: var(--mk-space-16);
+  }
+
+  .warranty-table {
+    padding-inline-start: var(--mk-space-0);
+  }
+
+  .warranty-row > * {
+    padding-right: var(--mk-space-0);
+  }
+
+  .warranty-step-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .warranty-step {
+    width: 100%;
+    min-width: 0;
+    padding-right: var(--mk-space-0);
+  }
+
+  .warranty-faq-list .mk-details > summary {
+    grid-template-columns: var(--mk-icon-small) minmax(0, 1fr);
+    grid-template-areas: "icon label";
+    gap: var(--mk-space-12);
+  }
+
+  .warranty-faq-icon {
+    position: static;
+    grid-area: icon;
+    width: var(--mk-icon-small);
+    min-width: var(--mk-icon-small);
+    height: var(--mk-icon-small);
+    translate: none;
+  }
+
+  .warranty-faq-list .mk-details > summary > span:last-child {
+    grid-area: label;
+  }
+
+  .warranty-faq-list .mk-details > .mk-disclosure-panel > p {
+    padding-inline-start: calc(var(--mk-icon-small) + var(--mk-space-12));
+  }
+}
+
+@media (min-width: 1301px) {
+  /* Keep the three-column content rail, while letting the white card surface
+     continue through the page gutter to the viewport edge. */
+  html body.warranty-page-shell .warranty-card {
+    width: calc(100% + var(--mk-space-48));
+  }
+}
+
+/* Compact disclosure titles use the label contract, never the display face. */
+.warranty-benefit-list .mk-details--compact > summary,
+.warranty-faq-list .mk-details--compact > summary {
+  font-family: var(--mk-font-body);
+  font-size: var(--mk-type-label-size);
+  font-weight: var(--mk-weight-medium);
+  line-height: var(--mk-type-label-line);
+}
+
+.warranty-faq-list .mk-details > summary {
+  font-family: var(--mk-font-body);
+  font-size: var(--mk-type-label-size);
+  font-weight: var(--mk-weight-medium);
+  line-height: var(--mk-type-label-line);
+}
+
+@media (max-width: 650px) {
+  .warranty-page {
+    position: relative;
+    z-index: 2;
+    margin-top: calc(-1 * var(--mk-space-80));
+  }
+
+  .warranty-page-tags {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--mk-space-4);
+    width: 100%;
+    padding: var(--mk-space-16) var(--mk-page);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .warranty-page-tags::-webkit-scrollbar { display: none; }
+
+  .warranty-content {
+    margin-top: var(--mk-space-64);
+  }
+}
+
+@media (min-width: 651px) {
+  html body.warranty-page-shell .warranty-content > .warranty-terms {
+    width: calc(100% + var(--mk-page-gutter));
+  }
+
+  html body.warranty-page-shell .warranty-content > #case {
+    width: calc(100% + (var(--mk-page-gutter) * 2));
+    margin-inline-start: calc(-1 * var(--mk-page-gutter));
+  }
+
+  html body.warranty-page-shell .warranty-content > #case > .warranty-card {
+    width: 100%;
+    margin-inline-start: 0;
+  }
+
+  html body.warranty-page-shell .warranty-content > #faq {
+    width: calc(100% + (var(--mk-page-gutter) * 2));
+    margin-inline-start: calc(-1 * var(--mk-page-gutter));
+  }
+
+  .warranty-appeal,
+  .warranty-document-column { padding-inline-start: 0; }
+  .warranty-appeal { padding-inline-end: 0; }
+  .warranty-appeal { padding-top: var(--mk-space-24); }
+  .warranty-appeal .warranty-section-heading { margin-bottom: var(--mk-space-48); }
+  .warranty-banner { margin-bottom: 0; }
+}
+
+@media (min-width: 651px) and (max-width: 1300px) {
+  .warranty-page { grid-template-columns: var(--mk-grid-columns); }
+  .warranty-appeal,
+  .warranty-documents {
+    width: 100%;
+    margin-left: var(--mk-space-0);
+  }
+  .warranty-card,
+  .warranty-banner,
+  .warranty-faq {
+    width: calc(100% + var(--mk-space-24));
+    margin-left: calc(-1 * var(--mk-space-24));
+  }
+  .warranty-benefit-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--mk-space-32);
+    row-gap: var(--mk-space-24);
+  }
+}
+
+@media (min-width: 651px) and (max-width: 1023px) {
+  .warranty-appeal-tab { display: inline-flex; }
+
+  .warranty-page { grid-template-columns: var(--mk-grid-columns-tablet); }
+  .warranty-sidebar {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  .warranty-sidebar .warranty-appeal {
+    width: calc(100% + (var(--mk-page-gutter) * 2));
+    max-width: calc(100% + (var(--mk-page-gutter) * 2));
+    margin-inline-start: calc(-1 * var(--mk-page-gutter));
+    padding: var(--mk-space-24);
+  }
+  .warranty-page-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--mk-space-4);
+    width: 100%;
+  }
+  .warranty-step-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--mk-space-24);
+  }
+  .warranty-content {
+    grid-column: 1 / -1;
+  }
+  .warranty-content > .warranty-appeal {
+    width: calc(100% + (var(--mk-page-gutter) * 2));
+    margin-inline-start: calc(-1 * var(--mk-page-gutter));
+    padding-block: var(--mk-space-64);
+    padding-inline: var(--mk-space-24);
+  }
+  .warranty-content > .warranty-terms > .warranty-note {
+    align-items: center;
+  }
+  .warranty-table {
+    padding-inline-start: var(--mk-space-0);
+  }
+  .warranty-lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .warranty-card,
+  .warranty-banner,
+  .warranty-faq {
+    width: 100%;
+    margin-inline-start: var(--mk-space-0);
+  }
+}
+
+@media (min-width: 651px) {
+  html body.warranty-page-shell > .warranty-banner {
+    width: 100vw;
+    margin-inline-start: 0;
+  }
+
+  .warranty-benefit-panel-list li {
+    padding-inline-start: 0;
+  }
+
+  .warranty-benefit-panel-list li::before {
+    inset-inline-start: calc(-1 * (var(--mk-icon-small) + var(--mk-space-12)));
+  }
+}
+
+@media (max-width: 650px) {
+  .warranty-page-shell .hero-image {
+    height: var(--mk-page-hero-height-mobile);
+    min-height: var(--mk-page-hero-height-mobile);
+    grid-template-rows: var(--mk-header-height-mobile) minmax(0, 1fr);
+    padding: var(--mk-space-16);
+  }
+
+  html body.warranty-page-shell .hero-title-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    height: 100%;
+    min-height: 0;
+    gap: var(--mk-space-16);
+    padding-top: var(--mk-space-16);
+  }
   .warranty-page-shell .hero-title-wrap .page-title { width: 100%; }
-  .warranty-page { display: block; padding: var(--mk-space-8) 0 var(--mk-space-16); }
-  .warranty-sidebar { padding: 0 var(--mk-page); }
-  .warranty-tags { grid-template-columns: none; grid-template-rows: max-content; grid-auto-flow: column; grid-auto-columns: max-content; width: 100%; overflow-x: auto; padding-bottom: var(--mk-space-2); scrollbar-width: none; }
-  .warranty-tags::-webkit-scrollbar { display: none; }
-  .warranty-content { gap: var(--mk-space-10); margin-top: var(--mk-space-10); }
+  .warranty-hero-tags { width: 100%; }
+  body.warranty-page-shell:not(.accordion-page) > main.warranty-page {
+    display: block;
+    padding: var(--mk-space-0);
+  }
+  .warranty-content { gap: var(--mk-space-48); margin-top: var(--mk-space-48); }
   .warranty-terms,
   .warranty-appeal,
   .warranty-documents { padding-inline: var(--mk-page); }
+  .warranty-terms > .warranty-note { margin-inline: var(--mk-space-0); }
   .warranty-terms-heading,
-  .warranty-table { padding-inline: 0; }
-  .warranty-appeal { padding-block: var(--mk-space-12); }
-  .warranty-terms { gap: var(--mk-space-6); }
-  .warranty-section-heading { font-size: var(--mk-warranty-heading-size); }
+  .warranty-table { padding-inline: var(--mk-space-0); }
+  .warranty-terms-heading { gap: var(--mk-space-16); }
+  .warranty-appeal { padding-block: var(--mk-space-64); }
+  .warranty-terms { gap: var(--mk-space-24); }
   .warranty-lead,
   .warranty-row,
   .warranty-benefit-layout,
   .warranty-faq-layout { display: block; }
-  .warranty-lead-copy { margin-bottom: var(--mk-space-6); }
+  .warranty-lead-copy { margin-bottom: var(--mk-space-24); }
   .warranty-lead p,
   .warranty-row > * { padding-right: 0; }
-  .warranty-table { gap: var(--mk-space-8); }
-  .warranty-row { padding-bottom: var(--mk-space-4); border-bottom: var(--mk-border-light); }
-  .warranty-term { margin-bottom: var(--mk-space-2); white-space: normal; }
+  .warranty-table { gap: var(--mk-space-32); }
+  .warranty-row { padding-bottom: var(--mk-space-16); border-bottom: var(--mk-border-light); }
+  .warranty-term { margin-bottom: var(--mk-space-8); white-space: normal; }
   .warranty-card,
-  .warranty-faq { padding: var(--mk-space-8) var(--mk-page); }
+  .warranty-faq { padding: var(--mk-space-32) var(--mk-page); }
   .warranty-benefit-label,
-  .warranty-faq-label { padding: 0 0 var(--mk-space-4); }
-  .warranty-step-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--mk-space-8); }
-  .warranty-step { min-height: var(--mk-warranty-step-min-block-size); padding-right: var(--mk-space-4); }
+  .warranty-faq-label { padding: var(--mk-space-0) 0 var(--mk-space-16); }
+  .warranty-step-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--mk-space-32); }
+  .warranty-step { padding-right: var(--mk-space-16); }
   .warranty-banner { padding-inline: var(--mk-page); }
-  .warranty-content > .warranty-documents,
-  .warranty-content > .warranty-banner { margin-top: 0; }
+  .warranty-content > .warranty-documents { margin-top: 0; }
+  html body.warranty-page-shell > .warranty-banner { margin-top: 0; }
   .warranty-banner { margin-bottom: 0; }
-  .warranty-document-grid { padding-inline: 0; }
-  .warranty-document-column { padding-inline: 0; }
+  .warranty-document-grid { padding-inline: var(--mk-space-0); }
+  .warranty-document-column { padding-inline: var(--mk-space-0); }
   .warranty-document-column-short,
-  .warranty-document-column-full { padding-bottom: var(--mk-space-6); }
-  .warranty-document-list { gap: var(--mk-space-2); padding-left: 0; }
-  .warranty-document-list li { padding-left: 0; }
+  .warranty-document-column-full { padding-bottom: var(--mk-space-24); }
+  .warranty-document-list { gap: var(--mk-space-8); padding-left: var(--mk-space-0); }
+  .warranty-document-list li { padding-left: var(--mk-space-0); }
   .warranty-document-column-full .warranty-document-list li:nth-child(4),
   .warranty-document-column-full .warranty-document-list li:nth-child(6),
   .warranty-document-column-full .warranty-document-list li:nth-child(8) { margin-top: 0; }
-  .warranty-document-note { align-items: flex-start; margin-top: var(--mk-space-6); font-size: var(--mk-type-body-size); }
-  .warranty-document-note::before { font-size: var(--mk-type-heading-3-size); line-height: var(--mk-space-6); }
+  .warranty-document-note { align-items: flex-start; margin-top: var(--mk-space-24); }
+  .warranty-document-note::before { font-size: var(--mk-type-heading-3-size); line-height: var(--mk-space-24); }
 }
 
 @media (max-width: 480px) {
   .warranty-step-grid { grid-template-columns: 1fr; }
-  .warranty-benefit-trigger,
-  .warranty-faq-trigger { font-size: var(--mk-type-body-size); }
-  .warranty-document-list { padding-left: 0; }
+  .warranty-document-list { padding-left: var(--mk-space-0); }
+}
+
+/* Mobile warranty composition: keep the shared header controls in separate
+   touch zones and preserve the desktop information relationships. */
+@media (max-width: 650px) {
+  .warranty-appeal-tab { display: inline-flex; }
+
+  html body.warranty-page-shell > .mk-topbar {
+    position: absolute;
+    inset: var(--mk-space-0) var(--mk-space-0) auto;
+    background: var(--mk-color-transparent);
+    color: var(--mk-white);
+  }
+
+  html body.warranty-page-shell .warranty-page-tags > .mk-tag:first-child.mk-tag--active {
+    background: var(--mk-ink);
+    color: var(--mk-white);
+  }
+
+  html body.warranty-page-shell .hero-image {
+    padding-top: var(--mk-space-0);
+    row-gap: var(--mk-space-0);
+  }
+
+  .warranty-terms {
+    row-gap: var(--mk-space-0);
+  }
+
+  .warranty-terms-heading,
+  .warranty-lead {
+    display: contents;
+  }
+
+  .warranty-section-heading {
+    order: 1;
+    margin-bottom: var(--mk-space-48);
+  }
+
+  .warranty-terms .warranty-section-heading {
+    margin-bottom: var(--mk-space-16);
+  }
+
+  .warranty-lead > .warranty-lead-copy {
+    order: 2;
+    margin-bottom: var(--mk-space-16);
+    font-family: var(--mk-font-body);
+    font-size: var(--mk-type-body-size);
+    font-weight: var(--mk-weight-body);
+    line-height: var(--mk-type-body-line);
+  }
+
+  .warranty-table {
+    order: 3;
+    gap: var(--mk-space-0);
+    padding-block: var(--mk-space-0);
+  }
+
+  .warranty-terms > .warranty-note {
+    order: 4;
+    align-items: center;
+    margin-top: var(--mk-space-16);
+  }
+
+  .warranty-card {
+    padding-top: var(--mk-space-48);
+  }
+
+  html body.warranty-page-shell .warranty-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--mk-grid-gap);
+    row-gap: var(--mk-space-0);
+    padding-block: var(--mk-space-16);
+  }
+
+  .warranty-row > * { padding-right: var(--mk-space-0); }
+  .warranty-term { margin-bottom: var(--mk-space-0); }
+
+  .warranty-term {
+    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: var(--mk-space-4);
+    row-gap: var(--mk-space-0);
+    align-content: start;
+    white-space: normal;
+  }
+
+  .warranty-term > span:first-child {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .warranty-term .warranty-term-slash {
+    display: inline;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .warranty-term > span:last-child {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .warranty-benefit-list .mk-details > summary,
+  .warranty-faq-list .mk-details > summary {
+    grid-template-columns: minmax(0, 1fr) var(--mk-icon-small);
+    grid-template-areas: "label icon";
+    align-items: center;
+    font-size: var(--mk-type-body-size);
+    line-height: var(--mk-type-body-line);
+  }
+
+  .warranty-benefit-list .mk-details > summary > span:last-child,
+  .warranty-faq-list .mk-details > summary > span:last-child {
+    grid-area: label;
+    align-self: center;
+  }
+
+  .warranty-benefit-icon,
+  .warranty-faq-icon {
+    grid-area: icon;
+    align-self: center;
+    justify-self: end;
+    margin-top: var(--mk-space-0);
+    translate: var(--mk-space-0) calc(-1 * var(--mk-space-1));
+  }
+
+  .warranty-benefit-panel,
+  .warranty-faq-list .mk-details > .mk-disclosure-panel > p {
+    padding-inline-start: var(--mk-space-0);
+  }
+
+  .warranty-benefit-label {
+    padding: var(--mk-space-32) var(--mk-space-0) var(--mk-space-16);
+    color: var(--mk-muted);
+  }
+
+  .warranty-benefit-layout-negative {
+    padding-top: var(--mk-space-0);
+  }
+  .warranty-benefit-layout-negative .warranty-benefit-panel { padding-top: var(--mk-space-8); }
+
+  .warranty-appeal .warranty-section-heading { margin-bottom: var(--mk-space-24); }
+  .warranty-step-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--mk-space-16);
+  }
+
+  .warranty-step {
+    display: grid;
+    grid-template-columns: var(--mk-space-20) minmax(0, 1fr);
+    column-gap: var(--mk-space-8);
+    align-items: start;
+    width: 100%;
+    padding-right: var(--mk-space-0);
+  }
+
+  .warranty-step br { display: none; }
+
+  .warranty-step-number {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    font-size: var(--mk-type-body-sm-size);
+    line-height: var(--mk-type-body-sm-line);
+  }
+  .warranty-step .mk-step__title,
+  .warranty-step .mk-step__copy {
+    grid-column: 2;
+    width: 100%;
+    margin-top: var(--mk-space-0);
+  }
+  .warranty-step .mk-step__copy { margin-top: var(--mk-space-8); }
+
+  html body.warranty-page-shell {
+    --mk-warranty-docs-measure: 100%;
+  }
+
+  html body.warranty-page-shell .warranty-document-column,
+  html body.warranty-page-shell .warranty-document-column .mk-document-group__title,
+  html body.warranty-page-shell .warranty-document-column .warranty-document-list,
+  html body.warranty-page-shell .warranty-document-column .warranty-document-list li,
+  html body.warranty-page-shell .warranty-document-column .warranty-document-list li > div,
+  html body.warranty-page-shell .warranty-document-column .warranty-document-list li > p {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .warranty-faq .warranty-faq-layout {
+    border-top: var(--mk-border-none);
+  }
+
+  html body.warranty-page-shell .warranty-faq .warranty-faq-label {
+    font-family: var(--mk-font-display);
+    font-size: var(--mk-type-heading-2-size);
+    font-weight: var(--mk-weight-medium);
+    line-height: var(--mk-type-heading-1-line);
+  }
+
+  .warranty-faq-list .mk-details:first-child { border-top: var(--mk-border-none); }
+
+  .warranty-benefit-list .mk-details:first-child {
+    border-top: var(--mk-border-light);
+  }
 }

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="900" viewBox="0 0 1440 900">
+  <image xlink:href="../../../visual-qa/runs/2026-11-12T01-52-49-209Z/warranty-desktop.png" x="0" y="-2160" width="1440" height="3842"/>
+  <g font-family="Arial, sans-serif" font-size="15" font-weight="700">
+    <rect x="18" y="18" width="486" height="94" rx="8" fill="#171717" fill-opacity=".96" stroke="#19b36a" stroke-width="3"/>
+    <text x="38" y="45" fill="#fff">TOKEN COVERAGE · 04 / DOCUMENTS</text>
+    <text x="38" y="70" fill="#fff">✓ --mk-warranty-docs-*-measure · --mk-type-heading-3-*</text>
+    <text x="38" y="94" fill="#fff">✓ --mk-color-muted-40 · --mk-warranty-note-icon</text>
+    <rect x="842" y="778" width="578" height="68" rx="8" fill="#171717" fill-opacity=".96" stroke="#e3ad19" stroke-width="3"/>
+    <text x="862" y="805" fill="#fff">P2 · yellow: responsive breakpoints are local page geometry;</text>
+    <text x="862" y="829" fill="#fff">do not add token aliases merely to raise coverage</text>
+  </g>
+</svg>

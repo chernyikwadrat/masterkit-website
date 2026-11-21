@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="835" height="1884" viewBox="0 0 835 1884">
+  <image href="search-result-row-components-open.png" width="835" height="1884"/>
+  <g fill="none" stroke="#0a9f22" stroke-width="3">
+    <rect x="0" y="0" width="835" height="56"/><rect x="0" y="150" width="835" height="50"/>
+    <rect x="12" y="200" width="810" height="30"/><rect x="0" y="234" width="835" height="62"/>
+    <rect x="4" y="301" width="828" height="184"/><rect x="8" y="307" width="192" height="39"/>
+    <rect x="205" y="302" width="416" height="178"/><rect x="625" y="302" width="205" height="178"/>
+    <rect x="12" y="308" width="27" height="27"/><rect x="42" y="306" width="151" height="40"/>
+    <rect x="213" y="313" width="390" height="49"/><rect x="213" y="370" width="390" height="70"/>
+    <rect x="632" y="308" width="186" height="100"/>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#fff">
+    <g><rect x="8" y="4" width="142" height="22" rx="4" fill="#0a9f22"/><text x="16" y="20">mk-topbar</text></g>
+    <g><rect x="8" y="126" width="164" height="22" rx="4" fill="#0a9f22"/><text x="16" y="142">mk-search L</text></g>
+    <g><rect x="12" y="177" width="182" height="22" rx="4" fill="#0a9f22"/><text x="20" y="193">mk-tag group</text></g>
+    <g><rect x="8" y="210" width="175" height="22" rx="4" fill="#0a9f22"/><text x="16" y="226">catalog tabs</text></g>
+    <g><rect x="8" y="274" width="206" height="22" rx="4" fill="#0a9f22"/><text x="16" y="290">mk-catalog-result</text></g>
+    <g><rect x="12" y="281" width="180" height="22" rx="4" fill="#0a9f22"/><text x="20" y="297">trigger / row state</text></g>
+    <g><rect x="209" y="280" width="122" height="22" rx="4" fill="#0a9f22"/><text x="217" y="296">media + label</text></g>
+    <g><rect x="335" y="280" width="78" height="22" rx="4" fill="#0a9f22"/><text x="343" y="296">sku</text></g>
+    <g><rect x="420" y="280" width="109" height="22" rx="4" fill="#0a9f22"/><text x="428" y="296">summary</text></g>
+    <g><rect x="534" y="280" width="125" height="22" rx="4" fill="#0a9f22"/><text x="542" y="296">details-shell</text></g>
+    <g><rect x="665" y="280" width="83" height="22" rx="4" fill="#0a9f22"/><text x="673" y="296">details</text></g>
+    <g><rect x="755" y="280" width="72" height="22" rx="4" fill="#0a9f22"/><text x="763" y="296">specs</text></g>
+  </g>
+  <rect x="8" y="520" width="819" height="72" rx="6" fill="#fff" stroke="#d99a00" stroke-width="3"/>
+  <text x="20" y="547" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#8a6200">Повторяющиеся закрытые строки ниже</text>
+  <text x="20" y="570" font-family="Arial,sans-serif" font-size="13" fill="#8a6200">используют тот же mk-catalog-result contract и состояния.</text>
+</svg>

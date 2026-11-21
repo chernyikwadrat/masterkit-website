@@ -1,6 +1,6 @@
 /* Optional catalog layout editor. Loaded on the page, but rendered only in dev mode. */
 body.catalog-dev-mode {
-  --mk-catalog-dev-panel-space:var(--mk-space-4);
+  --mk-catalog-dev-panel-space:var(--mk-space-16);
 }
 
 .mk-grid-dev-launcher,
@@ -11,10 +11,10 @@ body.catalog-dev-mode {
 }
 
 .mk-grid-dev-launcher {
-  right:var(--mk-space-4);
-  bottom:var(--mk-space-4);
+  right:var(--mk-space-16);
+  bottom:var(--mk-space-16);
   min-height:var(--mk-dev-control-height);
-  padding:var(--mk-space-3) var(--mk-space-4);
+  padding:var(--mk-space-12) var(--mk-space-16);
   border:var(--mk-border-thin);
   border-radius:var(--mk-radius-pill);
   background:var(--mk-color-ink);
@@ -30,7 +30,7 @@ body.catalog-dev-mode {
   bottom:var(--mk-catalog-dev-panel-space);
   display:flex;
   flex-direction:column;
-  width:min(var(--mk-dev-panel-width),calc(100vw - var(--mk-space-8)));
+  width:min(var(--mk-dev-panel-width),calc(100vw - var(--mk-space-32)));
   overflow:hidden;
   border:var(--mk-border-thin);
   border-radius:var(--mk-radius-none);
@@ -48,8 +48,8 @@ body.catalog-dev-mode {
   display:flex;
   align-items:flex-start;
   justify-content:space-between;
-  gap:var(--mk-space-3);
-  padding:var(--mk-space-5) var(--mk-space-5) var(--mk-space-4);
+  gap:var(--mk-space-12);
+  padding:var(--mk-space-20) var(--mk-space-20) var(--mk-space-16);
   border-bottom:var(--mk-border-thin);
 }
 
@@ -59,7 +59,7 @@ body.catalog-dev-mode {
 .mk-grid-dev-card-meta {
   margin:0;
   color:var(--mk-color-muted-strong);
-  font:var(--mk-weight-medium) var(--mk-type-meta-size)/var(--mk-type-meta-line) var(--mk-font-body);
+  font:var(--mk-weight-medium) var(--mk-type-label-size)/var(--mk-type-label-line) var(--mk-font-body);
 }
 
 .mk-grid-dev-kicker {
@@ -69,7 +69,7 @@ body.catalog-dev-mode {
 }
 
 .mk-grid-dev-title {
-  margin:var(--mk-space-2) 0 0;
+  margin:var(--mk-space-8) 0 0;
   font:var(--mk-weight-medium) var(--mk-type-label-size)/var(--mk-type-label-line) var(--mk-font-display);
 }
 
@@ -99,8 +99,8 @@ body.catalog-dev-mode {
 .mk-grid-dev-toolbar,
 .mk-grid-dev-footer {
   display:flex;
-  gap:var(--mk-space-2);
-  padding:var(--mk-space-4) var(--mk-space-5);
+  gap:var(--mk-space-8);
+  padding:var(--mk-space-16) var(--mk-space-20);
 }
 
 .mk-grid-dev-toolbar {
@@ -118,14 +118,14 @@ body.catalog-dev-mode {
 .mk-grid-dev-add {
   display:flex;
   flex-direction:column;
-  gap:var(--mk-space-1);
+  gap:var(--mk-space-4);
   min-width:0;
 }
 
 .mk-grid-dev-field label,
 .mk-grid-dev-add label {
   color:var(--mk-color-muted-strong);
-  font:var(--mk-weight-medium) var(--mk-type-meta-size)/var(--mk-type-meta-line) var(--mk-font-body);
+  font:var(--mk-weight-medium) var(--mk-type-label-size)/var(--mk-type-label-line) var(--mk-font-body);
 }
 
 .mk-grid-dev-select,
@@ -133,7 +133,7 @@ body.catalog-dev-mode {
   width:100%;
   min-height:var(--mk-dev-control-height);
   min-width:0;
-  padding:var(--mk-space-2) var(--mk-space-3);
+  padding:var(--mk-space-8) var(--mk-space-12);
   border:var(--mk-border-thin);
   border-radius:var(--mk-radius-none);
   background:var(--mk-color-white);
@@ -157,7 +157,7 @@ body.catalog-dev-mode {
 
 .mk-grid-dev-button {
   min-height:var(--mk-dev-control-height);
-  padding:var(--mk-space-2) var(--mk-space-3);
+  padding:var(--mk-space-8) var(--mk-space-12);
   border:var(--mk-border-thin);
   border-radius:var(--mk-radius-none);
   background:var(--mk-color-ink);
@@ -186,18 +186,18 @@ body.catalog-dev-mode {
   display:flex;
   flex:1 1 auto;
   flex-direction:column;
-  gap:var(--mk-space-2);
+  gap:var(--mk-space-8);
   min-height:0;
   overflow:auto;
-  padding:var(--mk-space-4) var(--mk-space-5);
+  padding:var(--mk-space-16) var(--mk-space-20);
 }
 
 .mk-grid-dev-card {
   display:grid;
   grid-template-columns:auto minmax(0,1fr) auto;
-  gap:var(--mk-space-2);
+  gap:var(--mk-space-8);
   align-items:center;
-  padding:var(--mk-space-2);
+  padding:var(--mk-space-8);
   border:var(--mk-border-thin);
   background:var(--mk-color-white);
   cursor:grab;
@@ -234,7 +234,7 @@ body.catalog-dev-mode {
 .mk-grid-dev-card-controls {
   display:grid;
   grid-template-columns:var(--mk-dev-control-height) var(--mk-dev-control-height) minmax(0,1fr);
-  gap:var(--mk-space-1);
+  gap:var(--mk-space-4);
   grid-column:2 / -1;
 }
 
@@ -264,12 +264,12 @@ body.catalog-dev-mode {
 }
 
 .mk-grid-dev-help {
-  padding:0 var(--mk-space-5) var(--mk-space-4);
+  padding:0 var(--mk-space-20) var(--mk-space-16);
 }
 
 .mk-grid-dev-page-highlight .tile {
   outline:var(--mk-focus-width) solid var(--mk-color-red);
-  outline-offset:var(--mk-space-1);
+  outline-offset:var(--mk-space-4);
 }
 
 body.catalog-dev-mode .catalog-section .mosaic .tile {
@@ -302,33 +302,33 @@ body.catalog-dev-mode .catalog-section .mosaic .tile--space .tile-visual {
 
 .mk-grid-dev-dnd-target {
   outline:var(--mk-focus-width) solid var(--mk-color-red);
-  outline-offset:var(--mk-space-1);
+  outline-offset:var(--mk-space-4);
 }
 
 body.catalog-dev-mode .mk-grid-dev-tile-size {
   position:absolute;
-  top:var(--mk-space-2);
-  left:var(--mk-space-2);
+  top:var(--mk-space-8);
+  left:var(--mk-space-8);
   z-index:var(--mk-dev-z-index);
   display:flex;
-  gap:var(--mk-space-1);
+  gap:var(--mk-space-4);
 }
 
 .mk-grid-dev-size-control {
   display:flex;
-  gap:var(--mk-space-1);
+  gap:var(--mk-space-4);
   grid-column:1 / -1;
 }
 
 .mk-grid-dev-size-button {
-  min-width:var(--mk-space-6);
-  min-height:var(--mk-space-6);
-  padding:var(--mk-space-1) var(--mk-space-2);
+  min-width:var(--mk-space-24);
+  min-height:var(--mk-space-24);
+  padding:var(--mk-space-4) var(--mk-space-8);
   border:var(--mk-border-thin);
   border-radius:var(--mk-radius-none);
   background:var(--mk-color-paper);
   color:var(--mk-color-ink);
-  font:var(--mk-weight-medium) var(--mk-type-meta-size)/var(--mk-type-meta-line) var(--mk-font-body);
+  font:var(--mk-weight-medium) var(--mk-type-label-size)/var(--mk-type-label-line) var(--mk-font-body);
   cursor:pointer;
 }
 
@@ -339,7 +339,7 @@ body.catalog-dev-mode .mk-grid-dev-tile-size {
   color:var(--mk-color-white);
 }
 
-@media (max-width:700px) {
+@media (max-width:650px) {
   .mk-grid-dev-panel {
     top:auto;
     right:0;
@@ -350,7 +350,7 @@ body.catalog-dev-mode .mk-grid-dev-tile-size {
   }
 
   .mk-grid-dev-launcher {
-    right:var(--mk-space-3);
-    bottom:var(--mk-space-3);
+    right:var(--mk-space-12);
+    bottom:var(--mk-space-12);
   }
 }

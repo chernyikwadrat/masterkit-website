@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="900" viewBox="0 0 1440 900">
+  <image xlink:href="../../../visual-qa/runs/2026-11-12T01-52-49-209Z/warranty-desktop.png" x="0" y="-1440" width="1440" height="3842"/>
+  <g font-family="Arial, sans-serif" font-size="15" font-weight="700">
+    <rect x="18" y="18" width="450" height="94" rx="8" fill="#171717" fill-opacity=".96" stroke="#19b36a" stroke-width="3"/>
+    <text x="38" y="45" fill="#fff">TOKEN COVERAGE · 03 / CASE + STEPS</text>
+    <text x="38" y="70" fill="#fff">✓ --mk-control-height-mobile · --mk-icon-small · --mk-red</text>
+    <text x="38" y="94" fill="#fff">✓ --mk-warranty-step-min-block-size · --mk-space-24</text>
+    <rect x="1018" y="18" width="402" height="58" rx="8" fill="#171717" fill-opacity=".96" stroke="#e3ad19" stroke-width="3"/>
+    <text x="1038" y="43" fill="#fff">yellow · grid/fr/percentage are utilities,</text>
+    <text x="1038" y="65" fill="#fff">not design-token candidates</text>
+  </g>
+</svg>

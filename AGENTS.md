@@ -3,6 +3,7 @@
 ## Project workflow
 
 - Reuse existing project elements and blocks instead of recreating them approximately.
+- Scope rule: do not modify, refactor, roll back, or cache-bust the homepage (`masterkit-home.html` and its homepage styles/scripts) unless the user explicitly asks for a homepage change. When working on another page, keep homepage files out of the change set and verify the diff before handoff.
 - Before implementing a UI change, locate the existing source component/page and copy its markup, styles, interaction logic, and responsive behavior.
 - When moving a component to another page, keep the implementation identical wherever possible; change only the data source and the smallest required integration points.
 - Do not replace an existing component with a visually similar custom version unless the user explicitly asks for a redesign.
@@ -21,10 +22,12 @@
 - Before handoff, perform a source-contract check: every changed selector must point to an existing component or documented variant, every changed typography declaration must match the canonical source, and every screenshot-only style must be removed rather than preserved as a local exception.
 - The catalog has one shared search component with two size variants: L for the main catalog search and M for the vehicle search inside the popup. Reuse the same markup, states, focus/line behavior, suggestions, keyboard logic, and interactions; only the documented size tokens may differ.
 - Before editing either search, compare both L and M variants with the canonical implementation and keep their shared behavior synchronized. Do not create a separate approximate search implementation for the popup or another page.
+- Component identity is strict: two elements may share one component name only when their markup structure, visual contract (typography, spacing, color, border/radius), states, motion, interaction, responsive behavior, and semantics are the same. A shared base class or similar appearance is not enough. If any of these differ materially, register separate components; use a variant only when that modifier is explicitly part of the canonical component contract and audit it as `Component + Variant`.
 
 ## Consistency check
 
 - Every new UI element must be attached to an existing component class or a documented variant; do not introduce parallel typography, spacing or state rules for the same role.
+- During audits, identify the canonical source component first and compare the complete contract, not just the class name. Report the exact component/variant and mark mismatches as unbound or variant-mismatch instead of silently attaching them to the nearest-looking component.
 - Before handoff, run `node masterkit-consistency-check.mjs` and resolve any missing local references, unbound component classes or broken shared-search bindings.
 
 ## UI change execution gate
@@ -48,6 +51,15 @@
 
 ## Implementation self-check
 
+### Repeated table blocks: spacing and divider rules
+
+- Treat each repeated table block as one layout unit. Define its top/bottom padding, inter-block gap, and divider ownership at the block level before tuning individual rows.
+- Use exactly one divider source at every boundary: either the previous block's bottom edge or the next block's top edge. Never combine cell borders, row pseudo-elements, tbody shadows, and block pseudo-elements for the same visual line.
+- Keep the closed-state and expanded-state spacing contracts separate. A 4px closed-row inset must not override the canonical top alignment of the first expanded row; expanded rows must retain their established vertical rhythm.
+- When a block contains a rowspan brand/model cell, do not add a border to that cell as a workaround for a missing row divider. Use one full-width block divider so the rowspan cannot create a partial duplicate line.
+- For transitions between blocks, verify the complete sequence `expanded group → collapsed following model → next brand`. Check both the static result and the intermediate motion frames for duplicate, missing, or shifted lines.
+- Before handoff, inspect computed `border-top`, `border-bottom`, pseudo-element, shadow, and padding values for the first and last rows of every block at both closed and expanded states. Capture a screenshot of the exact boundary under review.
+
 - Do not change the typography, spacing, color, or interaction style of a neighboring element when the request targets one element. If a shared rule must change, identify every affected consumer before editing and report the scope.
 - Do not stack local CSS overrides to compensate for a weak layout model. When an element jumps, flashes, changes columns, or loses its scroll position, inspect the DOM hierarchy, containing block, state transition, and existing media rules before adjusting timing or offsets.
 - For interactive components, define the state model before tuning animation values. Keep loading, empty, populated, focused, selected, scrolled, and reverse-scrolled states explicit and make transitions deterministic.
@@ -58,3 +70,8 @@
 - Verify the actual target page after every meaningful UI change, including at least one desktop and one narrow viewport plus the relevant interaction path. Do not claim completion based only on source inspection or a static screenshot.
 - Run syntax and project consistency checks before handoff, distinguish pre-existing failures from regressions, and never hide a known limitation in the completion report.
 - When the implementation becomes more complex than the requested behavior, step back and propose simplifying the state model rather than continuing to add exceptions.
+
+## Shared art-direction audit rules
+
+- For any visual or art-direction audit, read [`.design/masterkit/ART-DIRECTION-RULES.md`](.design/masterkit/ART-DIRECTION-RULES.md) before starting. This file is the project-wide source of truth for the audit scope, screenshot annotations, six-column grid, consistency checks, spacing, icons, alignment, clipping, responsive behavior, severity levels, and report format.
+- Treat the annotated screenshots as primary evidence. Keep the audit focused on frontend/layout and distinguish confirmed problems (red), confirmed good solutions (green), and open design questions (yellow).

@@ -4,230 +4,104 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MasterKit — О компании</title>
-  <style>
-    @font-face{font-family:Stapel;src:url('assets/fonts/Stapel_Medium.ttf') format('truetype');font-style:normal;font-weight:500;font-display:swap}
-    @font-face{font-family:'Stapel Semi Expanded';src:url('assets/fonts/Stapel_Semi-Expanded-Medium.ttf') format('truetype');font-style:normal;font-weight:500;font-display:swap}
-    :root{--red:#cc0d0d;--ink:#1c1c1f;--muted:#818183;--page-gutter:24px;--grid-gutter:4px;--grid-columns:repeat(6,minmax(0,1fr));--section-space:64px}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:#f2f2f2;color:var(--ink);font-family:Stapel,Arial,sans-serif;font-weight:500;-webkit-font-smoothing:antialiased}
-    img{display:block;max-width:100%}
-    a{color:inherit;text-decoration:none}
-    button,input,textarea{font:inherit}
-    .site-header{height:400px;padding:var(--page-gutter);background:#fff;display:flex;flex-direction:column;justify-content:space-between}
-    .site-header-top{display:grid;grid-template-columns:220px minmax(0,1fr) 170px;align-items:start;gap:16px;min-height:18px}
-    .site-brand{display:flex;align-items:flex-start;gap:16px;white-space:nowrap}
-    .brand-mark{position:relative;display:block;flex:0 0 170px;width:170px;height:16px}
-    .brand-mark .brand-word{width:168.2px;height:16px}
-    .brand-mark .brand-dot{position:absolute;right:0;bottom:0;width:4px;height:4px}
-    .site-language{display:inline-flex;align-items:center;gap:4px;color:var(--red);font-size:14px;line-height:18px}
-    .site-language img,.site-nav img{width:12px;height:12px;transform:rotate(90deg)}
-    .site-nav{display:flex;justify-content:center;align-items:center;gap:24px;min-width:0;font-size:14px;line-height:18px;white-space:nowrap}
-    .site-nav a{display:inline-flex;align-items:center;gap:4px}
-    .site-nav a:hover,.site-search:hover{color:var(--red)}
-    .site-search{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;color:var(--red);font-size:14px;line-height:18px;white-space:nowrap}
-    .site-search img{width:14px;height:14px}
-    .page-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
-    .page-hero h1{margin:0;width:100%;font-family:'Stapel Semi Expanded',Stapel,Arial,sans-serif;font-size:clamp(48px,5vw,72px);font-weight:500;line-height:.85;letter-spacing:0}
-    .section-tags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--grid-gutter);width:100%;max-width:none}
-    .mk-tag:hover{background:var(--ink);color:#fff}
-
-    .split-section{display:grid;grid-template-columns:var(--grid-columns);gap:var(--grid-gutter);padding:var(--section-space) var(--page-gutter)}
-    .media-column{grid-column:span 2;padding:24px 0;display:flex;flex-direction:column;gap:4px;align-self:stretch}
-    .media-column img{width:calc((100% - var(--grid-gutter))/2);aspect-ratio:3/2;object-fit:cover}
-    .content-column{grid-column:3 / span 4;min-width:0}
-    .intro-top{padding:24px;display:flex;flex-direction:column;gap:72px}
-    .display-title{margin:0;font-family:'Stapel Semi Expanded',Stapel,Arial,sans-serif;font-size:clamp(34px,3.95vw,56.8px);font-weight:500;line-height:.9;letter-spacing:0}
-    .intro-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gutter)}
-    .intro-columns > *{min-width:0;padding-right:24px}
-    .eyebrow{margin:0;font-size:14px;font-weight:500;line-height:.9}
-    .body-copy{margin:0;color:var(--muted);font-size:14px;line-height:18px}
-    .body-copy + .body-copy{margin-top:8px}
-    .facts-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gutter);padding:48px 24px 0;border-top:1px solid rgba(0,0,0,.2)}
-    .big-stat{min-width:0;padding-right:24px}
-    .big-stat strong{display:block;font-family:'Stapel Semi Expanded',Stapel,Arial,sans-serif;font-size:clamp(64px,6.55vw,94px);font-weight:500;line-height:.89;letter-spacing:0}
-    .big-stat span{display:block;margin-top:8px;font-size:14px;line-height:.9}
-    .fact-list{display:flex;flex-direction:column;gap:24px;padding-right:24px}
-    .fact-list h3{margin:0 0 8px;font-size:18px;font-weight:500;line-height:.9}
-    .fact-list p{margin:0;color:var(--muted);font-size:14px;line-height:1.3}
-
-    .philosophy{position:relative;min-height:720px;padding:24px;display:flex;align-items:flex-end;justify-content:flex-end;overflow:hidden;background:#111}
-    .philosophy::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.48),rgba(0,0,0,0) 58%);z-index:1}
-    .philosophy-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-    .philosophy-copy{position:relative;z-index:2;width:min(66.666%,960px);display:flex;flex-direction:column;gap:16px}
-    .philosophy-mark{width:143px;height:64px;object-fit:contain;object-position:left center;filter:brightness(0) invert(1)}
-    .philosophy-card{min-height:310px;padding:24px;background:var(--red);color:#fff;display:flex;flex-direction:column;justify-content:space-between}
-    .philosophy-card .display-title{color:#fff}
-
-    .quality-heading{grid-column:3 / span 1;padding:24px;align-self:start}
-    .quality-heading h2{margin:0;font-size:18px;font-weight:500;line-height:.95;white-space:pre-line}
-    .accordion{grid-column:4 / span 3;min-width:0}
-    details{border-top:1px solid rgba(0,0,0,.1)}
-    details:last-child{border-bottom:1px solid rgba(0,0,0,.1)}
-    summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0;cursor:pointer;list-style:none;font-size:clamp(24px,2.75vw,40px);font-weight:500;line-height:1}
-    summary::-webkit-details-marker{display:none}
-    summary::after{content:"+";font-family:Stapel,Arial,sans-serif;font-size:28px;font-weight:500;line-height:1}
-    details[open] summary::after{content:"−"}
-    details p{box-sizing:border-box;max-width:590px;margin:0;padding:0 0 24px;color:var(--muted);font-size:14px;line-height:18px}
-
-    .partner-section{display:grid;grid-template-columns:var(--grid-columns);gap:var(--grid-gutter);padding:var(--section-space) var(--page-gutter)}
-    .partner-label{grid-column:span 2;padding:0 24px}
-    .partner-content{grid-column:3 / span 4;min-width:0}
-    .partner-content > .display-title{padding:0 24px}
-    .region-tag{display:inline-flex;margin:64px 24px 16px;padding:8px 16px;border-radius:1000px;background:rgba(28,28,31,.1);font-size:13px;line-height:16px}
-    .partner-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gutter)}
-    .partner-card{min-height:280px;padding:24px;background:rgba(255,255,255,.6);display:flex;flex-direction:column;justify-content:space-between}
-    .partner-card strong{font-size:24px;font-weight:500;line-height:1}
-    .partner-card p{margin:0;color:rgba(28,28,31,.4);font-size:14px;line-height:20px}
-    .logo-strip{display:flex;gap:var(--grid-gutter);height:75px;margin-top:48px;overflow:hidden;opacity:.2}
-    .logo-card{flex:1 0 calc(33.333% - 3px);min-width:0;border:1px solid #f0f0f0;background:#fff;display:grid;place-items:center;padding:8px}
-    .logo-card img{max-width:100%;max-height:59px;object-fit:contain}
-
-    .numbers-label{grid-column:span 2;padding:0 24px}
-    .numbers-label h2{margin:0;font-size:18px;font-weight:500;line-height:1;white-space:pre-line}
-    .numbers-list{grid-column:3 / span 4;display:flex;flex-direction:column;gap:48px;padding:0 24px}
-    .numbers-list strong{display:block;font-family:'Stapel Semi Expanded',Stapel,Arial,sans-serif;font-size:clamp(64px,6.55vw,94px);font-weight:500;line-height:.89}
-    .numbers-list span{display:block;margin-top:8px;font-size:14px;line-height:.9}
-
-    .contact-section{display:grid;grid-template-columns:var(--grid-columns);gap:var(--grid-gutter);padding:var(--section-space) var(--page-gutter) 64px}
-    .contact-brand{grid-column:span 2;padding:24px}
-    .contact-brand img{width:143px;height:64px;object-fit:contain;object-position:left center}
-    .contact-content{grid-column:3 / span 4;min-width:0;padding:24px}
-    .contact-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px;margin-top:48px}
-    .field{min-height:47px;border-bottom:1px solid rgba(0,0,0,.1);display:flex;align-items:center;color:rgba(28,28,31,.4);font-size:14px}
-    .field-wide{grid-column:1 / -1;min-height:120px;align-items:flex-start;padding-top:16px}
-    .submit-wrap{grid-column:1 / -1}
-    .submit{width:100%;padding:12px 24px;border:0;background:var(--red);color:#fff;font-size:14px;line-height:1.2;cursor:pointer}
-    .consent{margin:16px 0 0;color:rgba(28,28,31,.4);font-size:12px;line-height:16px}
-    .contact-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gutter);margin-top:48px}
-    .contact-card{min-height:400px;padding:24px;background:#fff;display:flex;flex-direction:column;justify-content:space-between}
-    .contact-card h3{margin:0;font-size:18px;font-weight:500;line-height:1.2}
-    .contact-card p{margin:8px 0 0;color:rgba(28,28,31,.6);font-size:14px;line-height:18px}
-    .contact-info{font-family:'Stapel Semi Expanded',Stapel,Arial,sans-serif;font-size:18px;font-weight:500;line-height:1.2}
-    .contact-info p{margin:2px 0;color:var(--ink);font:inherit}
-
-    @media(max-width:900px){
-      .site-header{height:320px}
-      .site-header-top{grid-template-columns:1fr auto;row-gap:20px}
-      .site-nav{grid-column:1 / -1;grid-row:2;justify-content:flex-start;overflow:auto;order:3}
-      .site-search{grid-column:2;grid-row:1}
-      .page-hero h1{font-size:clamp(42px,8vw,64px)}
-      .philosophy-copy{width:83.333%}
-      .partner-cards,.contact-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
-    }
-    @media(max-width:650px){
-      :root{--page-gutter:16px;--section-space:40px}
-      .site-header{height:260px;padding:16px}
-      .site-header-top{grid-template-columns:1fr auto;gap:14px}
-      .site-brand{gap:10px}.brand-mark{flex-basis:144px;width:144px;height:14px}.brand-mark .brand-word{width:142px;height:14px}.brand-mark .brand-dot{width:4px;height:4px}
-      .site-language{font-size:12px}.site-nav{gap:16px;font-size:12px}.site-search{font-size:12px}
-      .page-hero{display:block}.page-hero h1{width:auto;font-size:48px}.section-tags{justify-content:flex-start;max-width:none;margin-top:24px;overflow:auto;flex-wrap:nowrap;padding-bottom:2px}
-      .split-section,.partner-section,.contact-section{display:block;padding-left:var(--page-gutter);padding-right:var(--page-gutter)}
-      .media-column{padding:0;margin-bottom:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.media-column img{aspect-ratio:1/1}
-      .content-column,.quality-heading,.accordion,.partner-label,.partner-content,.numbers-label,.numbers-list,.contact-brand,.contact-content{display:block;width:auto;padding-left:0;padding-right:0}
-      .intro-top{padding:0;gap:40px}.display-title{font-size:36px}.intro-columns,.facts-row,.partner-cards,.contact-cards{grid-template-columns:1fr;gap:24px}.intro-columns > *, .big-stat{padding-right:0}.facts-row{padding:32px 0 0}.fact-list{padding:0}.big-stat strong,.numbers-list strong{font-size:72px}
-      .philosophy{min-height:620px;margin:0;padding:16px}.philosophy-copy{width:100%}.philosophy-card{min-height:250px;padding:20px}.philosophy-mark{width:120px;height:52px}
-      .quality-heading{margin-bottom:24px;padding:0}.accordion{margin-bottom:0}.partner-label,.numbers-label{margin-bottom:24px;padding:0}.partner-content > .display-title{padding:0}.region-tag{margin:32px 0 16px}.logo-strip{margin-left:-16px;margin-right:-16px}.contact-brand{padding:0 0 24px}.contact-content{padding:0}.contact-form{grid-template-columns:1fr;gap:14px}.field-wide,.submit-wrap{grid-column:auto}.contact-cards{margin-top:32px}
-      summary{font-size:30px}.contact-card{min-height:240px}
-    }
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  </style>
-  <link rel="stylesheet" href="masterkit-tokens.css">
-  <link rel="stylesheet" href="masterkit-components.css?v=accordion-motion-2">
+  <link rel="stylesheet" href="masterkit-tokens.css?v=tablet-hero-1">
+  <link rel="stylesheet" href="masterkit-components.css?v=shared-catalog-cta-2">
   <link rel="stylesheet" href="masterkit-layout.css">
-  <link rel="stylesheet" href="masterkit-typography.css">
-  <link rel="stylesheet" href="masterkit-pages-system.css">
-  <link rel="stylesheet" href="masterkit-responsive.css">
+  <link rel="stylesheet" href="masterkit-typography.css?v=body-tight-2">
+  <link rel="stylesheet" href="masterkit-pages-system.css?v=header-compact-1">
+  <link rel="stylesheet" href="masterkit-responsive.css?v=breakpoints-651-1">
   <link rel="stylesheet" href="masterkit-grid-system.css">
-  <link rel="stylesheet" href="masterkit-header.css?v=canonical-2">
-  <link rel="stylesheet" href="masterkit-home.css">
+
+  <link rel="stylesheet" href="masterkit-home.css?v=sticky-nav-hover-2">
+  <link rel="stylesheet" href="masterkit-header.css?v=canonical-10">
+  <link rel="stylesheet" href="masterkit-about.css?v=about-hero-bottom-1">
 </head>
-<body>
-  <header class="site-header" aria-label="Шапка MasterKit">
-    <div class="site-header-top">
-      <div class="site-brand">
-        <a class="brand-mark" href="masterkit-home.html" aria-label="MasterKit"><img class="brand-word" src="assets/figma/logo-main.svg" alt="MasterKit"><img class="brand-dot" src="assets/figma/logo-dot.svg" alt=""></a>
-        <span class="site-language">RU <img src="assets/figma/chevron-red.svg" alt=""></span>
+<body class="about-page">
+  <header class="mk-topbar on-light" aria-label="Шапка MasterKit">
+      <div class="mk-brand">
+        <a class="mk-logo" href="masterkit-home.html" aria-label="MasterKit"><img src="assets/figma/logo-main.svg" alt="MasterKit"><img src="assets/figma/logo-dot.svg" alt=""></a>
+        <span class="mk-lang">RU <img src="assets/figma/chevron-red.svg" alt=""></span>
       </div>
-      <nav class="site-nav" aria-label="Основная навигация">
-        <a href="#about" aria-current="page">О компании <img src="assets/figma/chevron.svg" alt=""></a>
-        <a href="catalog-groups.third.html">Продукция <img src="assets/figma/chevron.svg" alt=""></a>
+      <nav class="mk-nav" aria-label="Основная навигация">
+        <a href="#about" aria-current="page">О компании</a>
+        <a href="catalog-groups.third.html">Продукция</a>
         <a href="masterkit-dealers.html">Где купить</a>
         <a href="masterkit-warranty.html">Гарантия</a>
       </nav>
-      <a class="site-search" href="catalog-groups.third.html#catalog-search"><img src="assets/figma/search.svg" alt="">Поиск по каталогу</a>
-    </div>
-    <div class="page-hero" id="about">
-      <h1>О компании</h1>
-      <nav class="section-tags" aria-label="Разделы страницы">
-        <a class="mk-tag" href="#about-brand">О бренде</a><a class="mk-tag" href="#philosophy">Философия</a><a class="mk-tag" href="#quality">Качество</a><a class="mk-tag" href="#partners">Партнёры</a><a class="mk-tag" href="#contact">Контакты</a>
-      </nav>
-    </div>
+      <a class="mk-search" href="catalog-search.html"><img src="assets/figma/search.svg" alt="">Поиск по каталогу</a>
   </header>
+  <div class="mk-page-header page-hero" id="about">
+      <div class="about-page-heading"><h1 class="heading-1">О компании</h1></div>
+      <nav class="section-tags" aria-label="Разделы страницы">
+        <a class="mk-tag" href="#about-brand"><span class="mk-tag__label">О бренде</span></a><a class="mk-tag" href="#philosophy"><span class="mk-tag__label">Философия</span></a><a class="mk-tag" href="#quality"><span class="mk-tag__label">Качество</span></a><a class="mk-tag" href="#partners"><span class="mk-tag__label">Партнёры</span></a><a class="mk-tag" href="#contact"><span class="mk-tag__label">Контакты</span></a>
+      </nav>
+  </div>
 
   <main id="main-content">
+    <div class="about-overlap-stage">
     <section class="split-section" id="about-brand">
-      <div class="media-column"><img src="assets/figma/about/video-thumbnail.png" alt="Производство автозапчастей"><img src="assets/figma/about/video-thumbnail.png" alt="Детали MasterKit"></div>
+      <div class="media-column home-about-media"><img src="assets/figma/about/video-thumbnail.png" alt="Производство автозапчастей"><img src="assets/figma/about/image-125.png" alt="Контроль качества MasterKit"></div>
       <div class="content-column">
         <div class="intro-top">
-          <h2 class="display-title">Разработка и поставка автозапчастей для легковых автомобилей из Италии</h2>
-          <div class="intro-columns">
-            <p class="eyebrow">О бренде</p>
-            <p class="body-copy">MasterKit развивает и поставляет автозапчасти для легковых автомобилей. Продукция выпускается на 47 заводах с применением современных технологий и проходит контроль качества на каждом этапе производства.</p>
-            <p class="body-copy">Сайт помогает автолюбителям, автосервисам и магазинам запчастей подобрать деталь, проверить совместимость и найти дистрибьютора.</p>
+          <div class="intro-columns mk-copy-block mk-copy-block--intro">
+            <p class="label stat-label">О бренде</p>
+            <div class="mk-copy-block"><p class="body">MasterKit развивает и поставляет автозапчасти для легковых автомобилей. Продукция выпускается на 47 заводах с применением современных технологий и проходит контроль качества на каждом этапе производства.</p><p class="body">В ассортименте собраны решения для регулярного обслуживания, ремонта и восстановления ключевых систем автомобиля. Мы объединяем проверенных производителей, поддерживаем стабильное качество поставок и следим за тем, чтобы детали соответствовали требованиям современных автомобилей.</p><p class="body">Такой подход помогает формировать понятный ассортимент для разных задач — от планового технического обслуживания до сложного ремонта. Каждая позиция проходит проверку перед тем, как попасть в каталог.</p></div>
+            <div class="mk-copy-block"><p class="body">Сайт помогает автолюбителям, автосервисам и магазинам запчастей подобрать деталь, проверить совместимость и найти дистрибьютора. Здесь можно быстро сопоставить артикулы и уточнить применяемость к конкретной модели.</p><p class="body">Подбор построен так, чтобы сократить время поиска и снизить риск ошибки при заказе. Пользователь получает понятный следующий шаг: выбрать подходящую деталь, проверить доступность и обратиться к удобному поставщику.</p><p class="body">Информация собрана в одном месте и подходит как для самостоятельного поиска, так и для работы специалистов. Это помогает быстрее согласовать заказ, объяснить клиенту выбор и перейти к покупке.</p></div>
           </div>
         </div>
         <div class="facts-row">
-          <div class="big-stat"><strong>47</strong><span>О компании</span></div>
-          <div class="fact-list"><div><h3>Полная компенсация</h3><p>Компенсируем стоимость товара, работ и расходных материалов в соответствии с условиями гарантии.</p></div><div><h3>Полная компенсация</h3><p>Поддерживаем партнёров на всех этапах обращения и проверки деталей.</p></div></div>
-          <div class="fact-list"><div><h3>Проверка совместимости</h3><p>Показываем автомобили, для которых подходит выбранная деталь.</p></div><div><h3>Где купить</h3><p>Следующий шаг после подбора — найти дистрибьютора или точку продаж.</p></div></div>
+          <div class="mk-stat mk-stat--feature big-stat"><strong class="mk-stat__number stat-number">47</strong><span class="mk-stat__label label stat-label">О компании</span></div>
+          <div class="fact-list mk-copy-block mk-copy-block--facts"><div><h3 class="label stat-label">Полная компенсация</h3><p class="body">Компенсируем стоимость товара, работ и расходных материалов в соответствии с условиями гарантии.</p></div><div><h3 class="label stat-label">Полная компенсация</h3><p class="body">Поддерживаем партнёров на всех этапах обращения и проверки деталей.</p></div></div>
+          <div class="fact-list mk-copy-block mk-copy-block--facts"><div><h3 class="label stat-label">Проверка совместимости</h3><p class="body">Показываем автомобили, для которых подходит выбранная деталь.</p></div><div><h3 class="label stat-label">Где купить</h3><p class="body">Следующий шаг после подбора — найти дистрибьютора или точку продаж.</p></div></div>
         </div>
       </div>
     </section>
 
     <section class="philosophy" id="philosophy">
       <img class="philosophy-image" src="assets/figma/about/image-126.jpg" alt="Производство MasterKit">
-      <div class="philosophy-copy"><img class="philosophy-mark" src="assets/figma/about/image-110.svg" alt="MasterKit"><div class="philosophy-card"><p class="eyebrow">Философия</p><h2 class="display-title">Разработка и поставка автозапчастей для легковых автомобилей из Италии</h2></div></div>
+      <div class="philosophy-copy"><img class="philosophy-mark" src="assets/figma/about/image-110.svg" alt="MasterKit"><div class="philosophy-card"><p class="label stat-label">Философия</p><h2 class="heading-2 display-title">Разработка и поставка автозапчастей для легковых автомобилей из Италии</h2></div></div>
     </section>
 
     <section class="split-section" id="quality">
       <div class="media-column"><img src="assets/figma/about/video-thumbnail.png" alt="Контроль качества"></div>
-      <div class="quality-heading"><h2>Качество<br>и производство</h2></div>
       <div class="accordion">
-        <details open><summary>Производство</summary><p>Комплекты и наборы помогают собрать все необходимые детали в одном решении.<br><br>Каждая деталь разрабатывается с оглядкой на оригинал — не только по форме, но и по ресурсу, чтобы клиент получил совместимое решение для автомобиля.</p></details>
-        <details><summary>Стандарты качества</summary><p>Каждая партия проходит строгий контроль размеров, материалов и рабочих характеристик перед отправкой клиенту.</p></details>
-        <details><summary>Гарантия</summary><p>Поддерживаем клиентов на всех этапах подбора и эксплуатации деталей MasterKit.</p></details>
+        <details class="mk-details" open><summary>Производство</summary><div class="mk-disclosure-panel"><p class="body">Комплекты и наборы помогают собрать все необходимые детали в одном решении. Мы формируем ассортимент так, чтобы основные задачи по обслуживанию автомобиля можно было закрыть без лишних поисков и компромиссов.</p><p class="body">Каждая деталь разрабатывается с оглядкой на оригинал — не только по форме, но и по ресурсу, чтобы клиент получил совместимое решение для автомобиля. Производственные площадки работают по согласованным требованиям, а характеристики материалов и геометрия деталей проверяются на разных этапах выпуска.</p><p class="body">Такой подход позволяет поддерживать стабильное качество серийных поставок и сохранять предсказуемый результат для автосервисов, магазинов и конечных владельцев автомобилей.</p></div></details>
+        <details class="mk-details"><summary>Стандарты качества</summary><div class="mk-disclosure-panel"><p class="body">Каждая партия проходит строгий контроль размеров, материалов и рабочих характеристик перед отправкой клиенту. Мы проверяем соответствие деталей техническим требованиям, контролируем внешний вид и оцениваем точность посадки в типовых сценариях установки.</p><p class="body">Контроль начинается с проверки входящих материалов и продолжается на производстве и упаковке. Это помогает вовремя выявлять отклонения, не допускать нестабильные изделия в поставку и поддерживать единый уровень качества у разных партий.</p><p class="body">Документация и результаты проверок используются для обратной связи с производителями и постоянного улучшения ассортимента.</p></div></details>
+        <details class="mk-details"><summary>Гарантия</summary><div class="mk-disclosure-panel"><p class="body">Поддерживаем клиентов на всех этапах подбора и эксплуатации деталей MasterKit. Если возникает вопрос по совместимости, установке или характеристикам товара, команда помогает разобраться в ситуации и выбрать корректное решение.</p><p class="body">При подтверждённом гарантийном случае компенсируем стоимость товара, работ и необходимых расходных материалов в соответствии с условиями гарантии. Для рассмотрения обращения важно сохранить документы о покупке и предоставить информацию об установке и эксплуатации детали.</p><p class="body">Мы сопровождаем обращение до завершения проверки и предлагаем понятный следующий шаг, чтобы клиент мог быстро вернуться к ремонту или обслуживанию автомобиля.</p></div></details>
       </div>
+    </section>
+
+    </div>
+
+    <section class="split-section numbers-section" aria-labelledby="numbers-title">
+      <div class="numbers-label"><h2 id="numbers-title" class="label stat-label">О компании<br>в цифрах</h2></div>
+      <div class="numbers-list"><div class="mk-stat mk-stat--stacked"><strong class="mk-stat__number stat-number">4720</strong><span class="mk-stat__label label stat-label">О компании</span></div><div class="mk-stat mk-stat--stacked"><strong class="mk-stat__number stat-number">4720</strong><span class="mk-stat__label label stat-label">О компании</span></div><div class="mk-stat mk-stat--stacked"><strong class="mk-stat__number stat-number">4720</strong><span class="mk-stat__label label stat-label">О компании</span></div></div>
     </section>
 
     <section class="partner-section" id="partners">
-      <div class="partner-label"><span class="mk-tag">Все партнёры</span></div>
       <div class="partner-content">
-        <h2 class="display-title">Разработка и поставка автозапчастей для легковых автомобилей из Италии</h2>
-        <span class="region-tag">Оптовые</span>
-        <div class="partner-cards">
-          <article class="partner-card"><strong>AD MIKADO</strong><p>Контактные данные будут добавлены после подтверждения.</p></article>
-          <article class="partner-card"><strong>АВТОРУСЬ ЛОГИСТИКА</strong><p>Регион и точки продаж уточняются.</p></article>
-          <article class="partner-card"><strong>АвтоСпутник</strong><p>Регион и точки продаж уточняются.</p></article>
+        <h2 class="heading-2 display-title"><span class="about-copy-desktop">Разработка и поставка автозапчастей для легковых автомобилей из Италии</span><span class="about-copy-mobile">Поставка автозапчастей для легковых автомобилей</span></h2>
+        <div class="region-tags" role="group" aria-label="Тип партнёров"><button class="mk-tag mk-tag--active region-tag" type="button" data-partner-type="wholesale" aria-pressed="true">Оптовые</button><button class="mk-tag region-tag" type="button" data-partner-type="retail" aria-pressed="false">Розничные</button><button class="mk-tag region-tag" type="button" data-partner-type="marketplaces" aria-pressed="false">Маркетплейсы</button></div>
+        <div class="partner-cards mk-card-carousel" id="partner-cards" aria-label="Партнёры">
+          <article class="mk-card partner-card"><strong class="heading-3">AD MIKADO</strong><p class="body body--tight">Контактные данные будут добавлены после подтверждения.</p></article>
+          <article class="mk-card partner-card"><strong class="heading-3">АВТОРУСЬ ЛОГИСТИКА</strong><p class="body body--tight">Регион и точки продаж уточняются.</p></article>
+          <article class="mk-card partner-card"><strong class="heading-3">АвтоСпутник</strong><p class="body body--tight">Регион и точки продаж уточняются.</p></article>
         </div>
+        <div class="partner-slider-control mk-card-carousel__indicator" role="progressbar" aria-label="Положение в списке партнёров" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="mk-card-carousel__thumb"></span></div>
       </div>
-    </section>
-
-    <section class="split-section" aria-labelledby="numbers-title">
-      <div class="numbers-label"><h2 id="numbers-title">О компании<br>в цифрах</h2></div>
-      <div class="numbers-list"><div><strong>4720</strong><span>О компании</span></div><div><strong>4720</strong><span>О компании</span></div><div><strong>4720</strong><span>О компании</span></div></div>
     </section>
 
     <section class="contact-section" id="contact">
       <div class="contact-brand"><img src="assets/figma/about/image-110.svg" alt="MasterKit"></div>
       <div class="contact-content">
-        <h2 class="display-title">Разработка и поставка автозапчастей для легковых автомобилей из Италии</h2>
-        <form class="contact-form" action="mailto:info@masterkit.it" method="post" enctype="text/plain"><label class="field"><span>ФИО</span><input name="name" type="text" autocomplete="name" required></label><label class="field"><span>Компания</span><input name="company" type="text" autocomplete="organization"></label><label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label><label class="field"><span>Телефон</span><input name="phone" type="tel" autocomplete="tel"></label><label class="field field-wide"><span>Ваше сообщение</span><textarea name="message" rows="4" required></textarea></label><div class="submit-wrap"><button class="submit" type="submit">Отправить</button><p class="consent">Нажимая кнопку «Отправить» я даю согласие на обработку персональных данных в соответствии с политикой конфиденциальности</p></div></form>
-        <div class="contact-cards"><article class="contact-card"><div><h3>Общие вопросы и сотрудничество</h3><p>Информация о компании и продукции MasterKit</p></div><div class="contact-info"><p>info@masterkit.it</p><p>+7 (800) 505 08 19</p></div></article><article class="contact-card"><div><h3>Поддержка и гарантия</h3><p>Вопросы о подборе деталей и условиях гарантии</p></div><div class="contact-info"><p>warranty@masterkit.it</p><p>+7 (800) 505 08 19</p></div></article></div>
+        <h2 class="heading-2 display-title"><span class="about-copy-desktop">Разработка и поставка автозапчастей для легковых автомобилей из Италии</span><span class="about-copy-mobile">Свяжитесь с MasterKit</span></h2>
+        <form class="contact-form" action="mailto:info@masterkit.it" method="post" enctype="text/plain"><label class="field"><span class="body field-label" aria-hidden="true">ФИО</span><input class="body" name="name" type="text" placeholder="ФИО" aria-label="ФИО" autocomplete="name" required></label><label class="field"><span class="body field-label" aria-hidden="true">Компания</span><input class="body" name="company" type="text" placeholder="Компания" aria-label="Компания" autocomplete="organization"></label><label class="field"><span class="body field-label" aria-hidden="true">Email</span><input class="body" name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required></label><label class="field"><span class="body field-label" aria-hidden="true">Телефон</span><input class="body" name="phone" type="tel" placeholder="Телефон" aria-label="Телефон" autocomplete="tel"></label><label class="field field-wide"><span class="body field-label" aria-hidden="true">Ваше сообщение</span><textarea class="body" name="message" rows="4" placeholder="Ваше сообщение" aria-label="Ваше сообщение" required></textarea></label><div class="submit-wrap"><p class="consent body">Нажимая кнопку «Отправить» я даю согласие на обработку персональных данных в соответствии с политикой конфиденциальности</p><button class="mk-button mk-button--dark home-catalog-link submit" type="submit"><span class="home-catalog-link__label">Отправить</span><span class="home-arrow" aria-hidden="true"><span class="home-arrow__track"><span>→</span><span>→</span></span></span></button></div></form>
       </div>
+      <div class="contact-cards"><article class="mk-card contact-card"><div><h3 class="label stat-label">Общие вопросы и сотрудничество</h3><p class="body">Информация о компании и продукции MasterKit</p></div><div class="heading-3 contact-info"><p>info@masterkit.it</p><p>+7 (800) 505 08 19</p></div></article><article class="mk-card contact-card"><div><h3 class="label stat-label">Поддержка и гарантия</h3><p class="body">Вопросы о подборе деталей и условиях гарантии</p></div><div class="heading-3 contact-info"><p>warranty@masterkit.it</p><p>+7 (800) 505 08 19</p></div></article></div>
     </section>
   </main>
-  <footer class="home-footer about-footer"><div class="home-footer-brand"><img src="assets/figma/logo-main.svg" alt="MasterKit"><p>Будьте в курсе новостей и акций MasterKit</p><p class="muted">Ваш Email&nbsp;&nbsp; →</p></div><div class="home-footer-col"><strong>Контакты</strong><a href="mailto:info@masterkit.it">info@masterkit.it</a><a href="tel:+78005050819">+7 (800) 505 08 19</a><strong>О компании</strong><a href="masterkit-about.html">История бренда</a><a href="masterkit-about.html#philosophy">Философия</a></div><div class="home-footer-col"><strong>Продукция</strong><a href="catalog-groups.third.html">Автозапчасти для групп</a><a href="catalog-groups.third.html">Каталог деталей</a><a href="masterkit-warranty.html">Гарантия</a><a href="catalog-groups.third.html#catalog-search">Поиск по каталогу</a></div><div class="home-footer-col"><strong>Партнёрам</strong><a href="masterkit-dealers.html">Где купить</a><a href="masterkit-dealers.html">Дистрибьюторы</a><a href="masterkit-news.html">Новости</a></div><div class="home-footer-bottom"><span>© 2012–2026 MasterKit</span><span>Политика конфиденциальности&nbsp;&nbsp; Пользовательское соглашение</span></div></footer>
-<script src="masterkit-components.js?v=accordion-motion-4"></script><script src="masterkit-links.js"></script>
+  <footer class="about-footer-placeholder" aria-hidden="true"></footer>
+<script src="masterkit-components.js?v=accordion-motion-6"></script><script src="masterkit-links.js?v=no-page-transition-1"></script><script src="masterkit-header.js?v=shared-scroll-1"></script><script src="masterkit-about.js?v=motion-11"></script>
+<script src="masterkit-dev.js?v=1"></script>
 </body>
 </html>

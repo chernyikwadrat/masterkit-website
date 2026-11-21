@@ -5,58 +5,71 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MasterKit — Гарантия</title>
   <link rel="stylesheet" href="masterkit-tokens.css">
-  <link rel="stylesheet" href="masterkit-components.css?v=accordion-motion-2">
+  <link rel="stylesheet" href="masterkit-components.css?v=tag-fill-solid-1">
   <link rel="stylesheet" href="masterkit-pages.css">
   <link rel="stylesheet" href="masterkit-layout.css">
   <link rel="stylesheet" href="masterkit-typography.css">
-  <link rel="stylesheet" href="masterkit-pages-system.css">
-  <link rel="stylesheet" href="masterkit-warranty.css?v=qa-grid-6">
-  <link rel="stylesheet" href="masterkit-responsive.css">
+  <link rel="stylesheet" href="masterkit-pages-system.css?v=page-header-image-1">
+  <link rel="stylesheet" href="masterkit-responsive.css?v=breakpoints-651-1">
   <link rel="stylesheet" href="masterkit-grid-system.css">
+  <link rel="stylesheet" href="masterkit-warranty.css?v=desktop-rail-audit-5">
+  <link rel="stylesheet" href="masterkit-header.css?v=canonical-10">
+
 </head>
 <body class="warranty-page-shell">
-  <header class="hero-image">
-    <img src="assets/figma/pages/warranty-hero.jpeg" alt="Турбокомпрессор MasterKit">
-    <div class="mk-topbar on-dark">
-      <div class="mk-brand">
-        <a class="mk-logo" href="masterkit-home.html" aria-label="MasterKit"><img src="assets/figma/logo-main.svg" alt="MasterKit"><img src="assets/figma/logo-dot.svg" alt=""></a>
-        <span class="mk-lang">RU <img src="assets/figma/chevron.svg" alt=""></span>
-      </div>
-      <nav class="mk-nav" aria-label="Основная навигация">
-        <a href="masterkit-about.html">О компании <img src="assets/figma/chevron.svg" alt=""></a>
-        <a href="catalog-groups.third.html">Продукция <img src="assets/figma/chevron.svg" alt=""></a>
-        <a href="masterkit-dealers.html">Где купить</a>
-        <a href="masterkit-warranty.html" aria-current="page">Гарантия</a>
-      </nav>
-      <a class="mk-search" href="catalog-groups.third.html#catalog-search"><img src="assets/figma/search.svg" alt="">Поиск по каталогу</a>
+  <div class="mk-topbar on-dark" aria-label="Шапка MasterKit">
+    <div class="mk-brand">
+      <a class="mk-logo" href="masterkit-home.html" aria-label="MasterKit"><img src="assets/figma/logo-main.svg" alt="MasterKit"><img src="assets/figma/logo-dot.svg" alt=""></a>
+      <span class="mk-lang">RU <img src="assets/figma/chevron.svg" alt=""></span>
     </div>
-    <div class="hero-title-wrap"><h1 class="page-title">Гарантия</h1></div>
+    <nav class="mk-nav" aria-label="Основная навигация">
+      <a href="masterkit-about.html">О компании</a>
+      <a href="catalog-groups.third.html">Продукция</a>
+      <a href="masterkit-dealers.html">Где купить</a>
+      <a href="masterkit-warranty.html" aria-current="page">Гарантия</a>
+    </nav>
+    <a class="mk-search" href="catalog-search.html"><img src="assets/figma/search.svg" alt="">Поиск по каталогу</a>
+  </div>
+
+  <header class="mk-page-header mk-page-header--on-image hero-image">
+    <img src="assets/figma/pages/warranty-hero.jpeg" alt="Турбокомпрессор MasterKit">
+    <div class="hero-title-wrap">
+      <h1 class="page-title heading-1">Гарантия</h1>
+    </div>
   </header>
 
   <main class="warranty-page" id="main-content">
     <aside class="warranty-sidebar">
-      <nav class="warranty-tags" aria-label="Разделы страницы гарантии">
+      <nav class="warranty-page-tags" aria-label="Разделы страницы гарантии">
         <a class="mk-tag mk-tag--active" href="#terms">Сроки гарантии</a>
         <a class="mk-tag" href="#case">Гарантийный случай</a>
-        <a class="mk-tag" href="#appeal">Как подать обращение</a>
+        <a class="mk-tag warranty-appeal-tab" href="#appeal">Как подать обращение</a>
         <a class="mk-tag" href="#documents">Документы</a>
         <a class="mk-tag" href="#faq">FAQ</a>
-        <a class="mk-tag" href="#question">Задать вопрос</a>
       </nav>
-    </aside>
 
+      <section class="warranty-section warranty-appeal" id="appeal">
+        <h3 class="heading-3 display-title warranty-section-heading">Как подать обращение</h3>
+        <div class="warranty-step-grid">
+          <article class="mk-step warranty-step"><b class="mk-step__number warranty-step-number">01</b><h3 class="mk-step__title">Свяжитесь с дистрибьютором</h3><p class="mk-step__copy">Обратитесь туда, где купили изделие, и опишите проблему</p></article>
+          <article class="mk-step warranty-step"><b class="mk-step__number warranty-step-number">02</b><h3 class="mk-step__title">Дистрибьютор оценит ситуацию</h3><p class="mk-step__copy">Определит, нужен ли специалист MasterKit и нужно ли направить изделие в техцентр.</p></article>
+          <article class="mk-step warranty-step"><b class="mk-step__number warranty-step-number">03</b><h3 class="mk-step__title">Проверка в техцентре MasterKit</h3><p class="mk-step__copy">Мы проверяем изделие и определяем, обосновано ли обращение</p></article>
+          <article class="mk-step warranty-step"><b class="mk-step__number warranty-step-number">04</b><h3 class="mk-step__title">Компенсация в упрощённом или полном порядке</h3><p class="mk-step__copy">Вид компенсации зависит от комплекта документов.</p></article>
+        </div>
+      </section>
+
+    </aside>
     <div class="warranty-content">
       <section class="warranty-section warranty-terms" id="terms">
         <div class="warranty-terms-heading">
-          <h2 class="warranty-section-heading">Сроки</h2>
+          <h2 class="heading-2 display-title warranty-section-heading">Сроки</h2>
           <div class="warranty-lead">
-            <p class="warranty-lead-copy">Срок гарантии отсчитывается<br>с момента установки детали</p>
-            <p class="warranty-note"><span class="warranty-note-mark" aria-hidden="true"><img src="assets/figma/pages/warranty-star.svg" alt=""></span><span>Действует показатель, который наступит раньше: срок или пробег.</span></p>
+            <p class="heading-3 warranty-lead-copy">Срок гарантии отсчитывается с момента установки детали</p>
           </div>
         </div>
         <div class="warranty-table">
           <div class="warranty-row">
-            <div class="warranty-term"><span>2 года</span><span class="warranty-term-slash">/</span><span>60 000 км пробега</span></div>
+            <div class="body warranty-term"><span>2 года</span><span class="warranty-term-slash">/</span><span>60 000 км пробега</span></div>
             <div class="body warranty-term-products">
               <div><span>Цепи</span><span>Натяжители</span><span>Успокоители</span><span>Направляющие</span><span>Шестерни</span></div>
               <span>Механизмы изменения фаз газораспределения (фазорегуляторы)</span>
@@ -67,61 +80,53 @@
             </div>
           </div>
           <div class="warranty-row">
-            <div class="warranty-term"><span>6 мес</span><span class="warranty-term-slash">/</span><span>15 000 км пробега</span></div>
+            <div class="body warranty-term"><span>6 мес</span><span class="warranty-term-slash">/</span><span>15 000 км пробега</span></div>
             <div class="body">Ремонтные комплекты гидравлической системы тормозов (ремкомплекты суппортов)</div>
           </div>
           <div class="warranty-row">
-            <div class="warranty-term"><span>1 год</span><span class="warranty-term-slash">/</span><span>30 000 км пробега</span></div>
+            <div class="body warranty-term"><span>1 год</span><span class="warranty-term-slash">/</span><span>30 000 км пробега</span></div>
             <div class="body">Остальная продукция</div>
           </div>
         </div>
+        <p class="mk-document-note mk-document-note--warranty warranty-note">Действует показатель, который наступит раньше: срок или пробег.</p>
       </section>
 
       <section class="warranty-section" id="case">
-        <div class="warranty-card">
-          <h2 class="warranty-section-heading warranty-card-title">Гарантийный случай</h2>
+        <div class="mk-card warranty-card">
+          <h2 class="heading-2 display-title warranty-section-heading warranty-card-title">Гарантийный случай</h2>
           <div class="warranty-benefit-layout">
-            <p class="warranty-benefit-label">Гарантия действует, если</p>
-            <div class="warranty-benefit-list" data-warranty-benefits>
-              <article class="warranty-benefit"><button class="warranty-benefit-trigger" type="button" aria-expanded="false"><span>Квалифицированная установка</span><span class="warranty-benefit-icon" aria-hidden="true">+</span></button><div class="warranty-benefit-panel" hidden>Установка выполнена квалифицированно и с соблюдением требований производителя.</div></article>
-              <article class="warranty-benefit"><button class="warranty-benefit-trigger" type="button" aria-expanded="false"><span>Срок гарантии не истёк</span><span class="warranty-benefit-icon" aria-hidden="true">+</span></button><div class="warranty-benefit-panel" hidden>Обращение подано в пределах установленного гарантийного срока.</div></article>
-              <article class="warranty-benefit is-open"><button class="warranty-benefit-trigger" type="button" aria-expanded="true"><span>Соблюдение инструкций и техобслуживания</span><span class="warranty-benefit-icon is-open" aria-hidden="true">−</span></button><div class="warranty-benefit-panel">Выполнены инструкции по установке и условия обслуживания оригинальных изделий и продукции MasterKit, а автомобиль обслуживался квалифицированно.</div></article>
-              <article class="warranty-benefit"><button class="warranty-benefit-trigger" type="button" aria-expanded="false"><span>Правильный подбор и полный комплект деталей</span><span class="warranty-benefit-icon" aria-hidden="true">+</span></button><div class="warranty-benefit-panel" hidden>Подобраны совместимые детали, а комплект поставлен полностью.</div></article>
+            <p class="body warranty-benefit-label">Гарантия действует, если</p>
+            <div class="accordion warranty-benefit-list">
+              <details class="mk-details mk-details--compact" open><summary><span class="mk-disclosure-icon warranty-benefit-icon" aria-hidden="true">+</span><span>Квалифицированная установка</span></summary><div class="mk-disclosure-panel warranty-benefit-panel"><p class="body">Установка выполнена квалифицированно и с соблюдением требований производителя.</p></div></details>
+              <details class="mk-details mk-details--compact"><summary><span class="mk-disclosure-icon warranty-benefit-icon" aria-hidden="true">+</span><span>Срок гарантии не истёк</span></summary><div class="mk-disclosure-panel warranty-benefit-panel"><p class="body">Обращение подано в пределах установленного гарантийного срока.</p></div></details>
+              <details class="mk-details mk-details--compact"><summary><span class="mk-disclosure-icon warranty-benefit-icon" aria-hidden="true">+</span><span>Соблюдение инструкций и техобслуживания</span></summary><div class="mk-disclosure-panel warranty-benefit-panel"><p class="body">Выполнены инструкции по установке и условия обслуживания оригинальных изделий и продукции MasterKit, а автомобиль обслуживался квалифицированно.</p></div></details>
+              <details class="mk-details mk-details--compact"><summary><span class="mk-disclosure-icon warranty-benefit-icon" aria-hidden="true">+</span><span>Правильный подбор и полный комплект деталей</span></summary><div class="mk-disclosure-panel warranty-benefit-panel"><p class="body">Подобраны совместимые детали, а комплект поставлен полностью.</p></div></details>
             </div>
           </div>
           <div class="warranty-benefit-layout warranty-benefit-layout-negative">
-            <p class="warranty-benefit-label">Гарантия не действует, если</p>
-            <div class="warranty-benefit-list" data-warranty-benefits>
-              <article class="warranty-benefit"><button class="warranty-benefit-trigger" type="button" aria-expanded="false"><span>Состояние изделия</span><span class="warranty-benefit-icon" aria-hidden="true">+</span></button><div class="warranty-benefit-panel" hidden>Изделие имеет повреждения или признаки ненадлежащего использования.</div></article>
-              <article class="warranty-benefit is-open"><button class="warranty-benefit-trigger" type="button" aria-expanded="true"><span>Нарушены условия эксплуатации и хранения</span><span class="warranty-benefit-icon is-open" aria-hidden="true">−</span></button><div class="warranty-benefit-panel warranty-benefit-panel-list">
+            <p class="body warranty-benefit-label">Гарантия не действует, если</p>
+            <div class="accordion warranty-benefit-list">
+              <details class="mk-details mk-details--compact"><summary><span class="mk-disclosure-icon warranty-benefit-icon" aria-hidden="true">+</span><span>Состояние изделия</span></summary><div class="mk-disclosure-panel warranty-benefit-panel"><p class="body">Изделие имеет повреждения или признаки ненадлежащего использования.</p></div></details>
+              <details class="mk-details mk-details--compact"><summary><span class="mk-disclosure-icon warranty-benefit-icon" aria-hidden="true">+</span><span>Нарушены условия эксплуатации и хранения</span></summary><div class="mk-disclosure-panel warranty-benefit-panel warranty-benefit-panel-list">
                 <ul>
-                  <li>Нарушены условия транспортировки и хранения</li>
-                  <li>Ненадлежащие условия эксплуатации: изменение конструкции автомобиля, спортивные мероприятия, боевые действия и т. п.</li>
-                  <li>Загрязнение инородными предметами, включениями, материалами, агрессивными жидкостями</li>
-                  <li>Авария, стихийное бедствие, действия третьих лиц и другие форс-мажорные обстоятельства</li>
+                  <li class="body">Нарушены условия транспортировки и хранения</li>
+                  <li class="body">Ненадлежащие условия эксплуатации: изменение конструкции автомобиля, спортивные мероприятия, боевые действия и т. п.</li>
+                  <li class="body">Загрязнение инородными предметами, включениями, материалами, агрессивными жидкостями</li>
+                  <li class="body">Авария, стихийное бедствие, действия третьих лиц и другие форс-мажорные обстоятельства</li>
                 </ul>
-              </div></article>
-              <article class="warranty-benefit"><button class="warranty-benefit-trigger" type="button" aria-expanded="false"><span>Использованы сторонние детали и материалы</span><span class="warranty-benefit-icon" aria-hidden="true">+</span></button><div class="warranty-benefit-panel" hidden>Использование сторонних деталей и материалов исключает гарантийное обслуживание.</div></article>
+              </div></details>
+              <details class="mk-details mk-details--compact"><summary><span class="mk-disclosure-icon warranty-benefit-icon" aria-hidden="true">+</span><span>Использованы сторонние детали и материалы</span></summary><div class="mk-disclosure-panel warranty-benefit-panel"><p class="body">Использование сторонних деталей и материалов исключает гарантийное обслуживание.</p></div></details>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section class="warranty-section warranty-appeal" id="appeal">
-        <h2 class="warranty-section-heading">Как подать обращение</h2>
-        <div class="warranty-step-grid">
-          <article class="warranty-step"><b class="warranty-step-number">01</b><h3>Свяжитесь<br>с дистрибьютором</h3><p>Обратитесь туда,<br>где купили изделие,<br>и опишите проблему</p></article>
-          <article class="warranty-step"><b class="warranty-step-number">02</b><h3>Дистрибьютор оценит ситуацию</h3><p>Определит, нужен ли специалист MasterKit и нужно ли направить изделие в техцентр.</p></article>
-          <article class="warranty-step"><b class="warranty-step-number">03</b><h3>Проверка в техцентре<br>MasterKit</h3><p>Мы проверяем изделие<br>и определяем, обосновано ли обращение</p></article>
-          <article class="warranty-step"><b class="warranty-step-number">04</b><h3>Компенсация в упрощённом<br>или полном порядке</h3><p>Вид компенсации зависит от комплекта документов.</p></article>
         </div>
       </section>
 
       <section class="warranty-section warranty-documents" id="documents">
+        <h2 class="heading-2 display-title warranty-section-heading">Документы</h2>
         <div class="warranty-document-grid">
-          <div class="warranty-document-column warranty-document-column-short">
-            <h2>Необходимые документы<br>для компенсации стоимости товара</h2>
-            <ol class="warranty-document-list">
+          <div class="mk-document-group warranty-document-column warranty-document-column-short">
+            <h2 class="mk-document-group__title">Необходимые документы<br>для компенсации стоимости товара</h2>
+            <ol class="mk-document-list warranty-document-list">
               <li>
                 <div>Акт дефектовки <span class="warranty-document-download" aria-label="Файл будет добавлен после подготовки документов">(Файл будет добавлен)</span></div>
                 <p>Можно использовать форму из открытых источников, если в ней есть все пункты акта MasterKit</p>
@@ -130,9 +135,9 @@
             </ol>
           </div>
 
-          <div class="warranty-document-column warranty-document-column-full">
-            <h2>Необходимые документы для полной компенсации: стоимость товара, работ и расходных материалов</h2>
-            <ol class="warranty-document-list">
+          <div class="mk-document-group warranty-document-column warranty-document-column-full">
+            <h2 class="mk-document-group__title">Необходимые документы для полной компенсации: стоимость товара, работ и расходных материалов</h2>
+            <ol class="mk-document-list warranty-document-list">
               <li>
                 <div>Акт дефектовки <span class="warranty-document-download" aria-label="Файл будет добавлен после подготовки документов">(Файл будет добавлен)</span></div>
                 <p>В акте должно быть описание дефекта/заказ-наряд с таким же описанием, заверенный печатью СТО</p>
@@ -151,29 +156,32 @@
                 <p>В гарантийный заказ-наряд не должны входить работы и материалы, не связанные с ремонтом</p>
               </li>
             </ol>
-            <p class="warranty-document-note">Если какого-то документа нет или он заполнен частично,<br>обращение рассматривается в упрощённом порядке</p>
+            <p class="mk-document-note mk-document-note--warranty warranty-document-note">Если какого-то документа нет или он заполнен частично,<br>обращение рассматривается в упрощённом порядке</p>
           </div>
         </div>
       </section>
 
-      <div class="warranty-banner" id="question">С вопросами <a href="mailto:warranty@masterkit.it">warranty@masterkit.it</a></div>
-
-      <section class="warranty-section warranty-faq" id="faq">
+      <section class="mk-card warranty-section warranty-faq" id="faq">
         <div class="warranty-faq-layout">
-          <p class="warranty-faq-label">FAQ</p>
-          <div class="warranty-faq-list" data-warranty-faq>
-            <article class="warranty-faq-item"><button class="warranty-faq-trigger" type="button" aria-expanded="false"><span>Квалифицированная установка</span><span class="warranty-faq-icon" aria-hidden="true">+</span></button><div class="warranty-faq-panel" hidden>Установка выполнена квалифицированно и с соблюдением требований производителя.</div></article>
-            <article class="warranty-faq-item"><button class="warranty-faq-trigger" type="button" aria-expanded="false"><span>Срок замены не истёк</span><span class="warranty-faq-icon" aria-hidden="true">+</span></button><div class="warranty-faq-panel" hidden>Обращение подано в пределах установленного гарантийного срока.</div></article>
-            <article class="warranty-faq-item is-open"><button class="warranty-faq-trigger" type="button" aria-expanded="true"><span>Соблюдение инструкций и техобслуживания</span><span class="warranty-faq-icon is-open" aria-hidden="true">−</span></button><div class="warranty-faq-panel">Выполнены инструкции по установке и условия обслуживания оригинальных изделий и продукции MasterKit, а автомобиль обслуживался квалифицированно.</div></article>
-            <article class="warranty-faq-item"><button class="warranty-faq-trigger" type="button" aria-expanded="false"><span>Правильный подбор и полный комплект деталей</span><span class="warranty-faq-icon" aria-hidden="true">+</span></button><div class="warranty-faq-panel" hidden>Подобраны совместимые детали, а комплект поставлен полностью.</div></article>
+          <h2 class="heading-2 display-title warranty-section-heading warranty-faq-label">FAQ</h2>
+          <div class="warranty-faq-list accordion">
+            <details class="mk-details"><summary><span class="mk-disclosure-icon warranty-faq-icon" aria-hidden="true">+</span><span>Квалифицированная установка</span></summary><div class="mk-disclosure-panel"><p class="body">Установка выполнена квалифицированно и с соблюдением требований производителя.</p></div></details>
+            <details class="mk-details"><summary><span class="mk-disclosure-icon warranty-faq-icon" aria-hidden="true">+</span><span>Срок замены не истёк</span></summary><div class="mk-disclosure-panel"><p class="body">Обращение подано в пределах установленного гарантийного срока.</p></div></details>
+            <details class="mk-details"><summary><span class="mk-disclosure-icon warranty-faq-icon" aria-hidden="true">+</span><span>Соблюдение инструкций и техобслуживания</span></summary><div class="mk-disclosure-panel"><p class="body">Выполнены инструкции по установке и условия обслуживания оригинальных изделий и продукции MasterKit, а автомобиль обслуживался квалифицированно.</p></div></details>
+            <details class="mk-details"><summary><span class="mk-disclosure-icon warranty-faq-icon" aria-hidden="true">+</span><span>Правильный подбор и полный комплект деталей</span></summary><div class="mk-disclosure-panel"><p class="body">Подобраны совместимые детали, а комплект поставлен полностью.</p></div></details>
           </div>
         </div>
       </section>
+
     </div>
   </main>
 
+  <div class="mk-banner warranty-banner" id="question">С вопросами <a href="mailto:warranty@masterkit.it">warranty@masterkit.it</a></div>
+
   <script src="masterkit-components.js?v=accordion-motion-4"></script>
-  <script src="masterkit-warranty.js"></script>
-  <script src="masterkit-links.js"></script>
+  <script src="masterkit-warranty.js?v=responsive-appeal-1"></script>
+  <script src="masterkit-links.js?v=no-page-transition-1"></script>
+  <script src="masterkit-header.js?v=shared-scroll-1"></script>
+<script src="masterkit-dev.js?v=1"></script>
 </body>
 </html>

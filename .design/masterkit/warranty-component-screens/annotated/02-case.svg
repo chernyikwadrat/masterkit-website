@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <image href="../02-case.jpg" width="1280" height="720"/>
+  <g fill="none" stroke-width="3">
+    <rect x="18" y="18" width="360" height="112" rx="5" stroke="#00a820"/>
+    <rect x="410" y="3" width="846" height="713" rx="5" stroke="#00a820"/>
+    <rect x="430" y="164" width="810" height="548" rx="5" stroke="#ef1b24"/>
+    <rect x="842" y="188" width="392" height="524" rx="5" stroke="#00a820"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff">
+    <g><rect x="28" y="132" width="70" height="26" rx="5" fill="#00a820"/><text x="38" y="150">mk-tag</text></g>
+    <g><rect x="420" y="12" width="82" height="26" rx="5" fill="#00a820"/><text x="430" y="30">mk-card</text></g>
+    <g><rect x="440" y="138" width="286" height="26" rx="5" fill="#ef1b24"/><text x="450" y="156">WARRANTY / benefit-layout</text></g>
+    <g><rect x="852" y="162" width="92" height="26" rx="5" fill="#00a820"/><text x="862" y="180">mk-details</text></g>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="13" font-weight="700">
+    <rect x="20" y="174" width="358" height="72" rx="9" fill="#fff" fill-opacity=".94" stroke="#a0a0a0"/>
+    <rect x="34" y="188" width="42" height="18" rx="4" fill="none" stroke="#ef1b24" stroke-width="2"/><text x="88" y="202" fill="#ef1b24">RED = page-specific composition</text>
+    <rect x="34" y="216" width="42" height="18" rx="4" fill="none" stroke="#00a820" stroke-width="2"/><text x="88" y="230" fill="#00a820">GREEN = canonical component</text>
+  </g>
+</svg>

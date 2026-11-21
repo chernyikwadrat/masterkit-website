@@ -3,6 +3,10 @@
  * fixed-height/header rules used by the older catalog experiments.
  */
 
+html {
+  --catalog-header-offset: var(--mk-space-0);
+}
+
 body.catalog-page-shell {
   overflow-x: clip;
 }
@@ -31,7 +35,8 @@ body.catalog-page-shell .section-brand.is-visible + .section-color-bar {
 }
 
 body.catalog-page-shell .section-brand {
-  width: var(--mk-catalog-section-brand-width);
+  display:none;
+  width: var(--mk-section-brand-width);
   z-index: var(--mk-dev-z-index);
   opacity: 0;
   visibility: hidden;
@@ -52,48 +57,21 @@ body.catalog-page-shell main#catalog {
   scroll-margin-top:var(--catalog-tabs-height,0px)
 }
 
-body.catalog-page-shell .catalog-site-header {
-  height:72px;
-  min-height:72px;
-  padding:var(--mk-page-gutter);
-  justify-content:flex-start;
-  background:transparent
-}
-
-body.catalog-page-shell .catalog-site-header .site-header-top {
-  min-height:0;
-  height:auto;
-  padding:0
-}
-
 body.catalog-page-shell .catalog-site-header a {
   text-decoration:none
 }
 
-body.catalog-page-shell .catalog-search-stage {
-  width:100%;
-  margin:0;
-  padding:120px var(--mk-page-gutter) 0;
-  background:transparent
+/* The first screen is one continuous paper surface. The shared header only
+ * receives its white surface after it becomes the fixed scrolled header. */
+body.catalog-page-shell > .catalog-site-header:not(.is-shared-header-stuck) {
+  background: var(--mk-color-transparent);
 }
 
-body.catalog-page-shell .catalog-search-stage .search-content {
-  display:flex;
-  flex-direction:column;
-  gap:var(--mk-space-4);
-  width:100%
-}
-
-body.catalog-page-shell .catalog-search-eyebrow {
-  display:block;
-  margin:0;
-  font-size:var(--mk-type-body-sm-size);
-  line-height:var(--mk-type-body-sm-line)
+body.catalog-page-shell > .catalog-site-header.is-shared-header-stuck.is-shared-header-hiding {
+  background: var(--mk-color-transparent);
 }
 
 body.catalog-page-shell .tabs {
-  flex-wrap: nowrap;
-  overflow-x: auto;
   scrollbar-width: none;
   padding-top: 24px;
 }
@@ -106,84 +84,21 @@ body.catalog-page-shell .tab {
   flex: 0 0 auto;
 }
 
-body.catalog-page-shell main#catalog {
-  padding-top: 0;
-}
-
-body.catalog-page-shell .section-label {
-  padding-top: 0;
-}
-
 /* Keep the catalog on the same component contracts as the search/results pages. */
 body.catalog-page-shell {
   --grid-columns:var(--mk-catalog-grid-columns);
   background:var(--mk-color-paper);
   color:var(--mk-color-ink);
-  font-family:var(--mk-font-body);
-  font-weight:var(--mk-weight-medium);
   -webkit-font-smoothing:antialiased
 }
 
-body.catalog-page-shell .catalog-site-header .site-language,
-body.catalog-page-shell .catalog-site-header .site-nav,
-body.catalog-page-shell .catalog-site-header .site-search {
-  font:var(--mk-weight-medium) var(--mk-type-body-size)/var(--mk-type-body-line) var(--mk-font-body)
-}
-
-body.catalog-page-shell .tab {
-  min-height:var(--mk-tag-height);
-  padding:var(--mk-tag-padding-block) var(--mk-tag-padding-inline);
-  border-radius:var(--mk-radius-pill);
-  background:var(--mk-color-surface-control);
-  color:var(--mk-color-muted-strong);
-  font:var(--mk-weight-medium) var(--mk-type-body-sm-size)/var(--mk-type-body-sm-line) var(--mk-font-body);
-  transition:none
-}
-
-body.catalog-page-shell .tab:not(.active):hover {
-  background:var(--mk-color-surface-hover);
-  transform:scale(var(--mk-tag-hover-scale));
-  transition:background-color var(--mk-motion-fast) ease,transform var(--mk-motion-fast) ease
-}
-
-body.catalog-page-shell .tab.active {
-  background:var(--mk-color-ink);
-  color:var(--mk-color-white);
-  transform:scale(var(--mk-tag-active-scale))
-}
-
-body.catalog-page-shell .catalog-sticky-tabs .tab:not(.active) {
-  background:var(--mk-color-line-light);
-  color:var(--mk-color-ink);
-  -webkit-backdrop-filter:blur(var(--mk-tag-backdrop-blur));
-  backdrop-filter:blur(var(--mk-tag-backdrop-blur))
-}
-
-body.catalog-page-shell .catalog-sticky-tabs .tab:not(.active):hover,
-body.catalog-page-shell .catalog-sticky-tabs .tab:not(.active):focus-visible {
-  background:var(--mk-color-line-light);
-  color:var(--mk-color-ink)
-}
-
 body.catalog-page-shell .section-label a {
-  grid-column:1 / span 3;
+  grid-column:1 / -1;
   color:var(--mk-color-ink);
-  font:var(--mk-weight-medium) var(--mk-type-heading-1-size)/var(--mk-type-heading-1-line) var(--mk-font-display);
-  letter-spacing:0
 }
 
 body.catalog-page-shell .section-label {
-  padding-bottom:var(--mk-space-8)
-}
-
-body.catalog-page-shell .section-description,
-body.catalog-page-shell .catalog-search-eyebrow {
-  font:var(--mk-weight-medium) var(--mk-type-body-size)/var(--mk-type-body-line) var(--mk-font-body)
-}
-
-body.catalog-page-shell .tile-name,
-body.catalog-page-shell .tile-actions button {
-  font:var(--mk-weight-medium) var(--mk-type-body-sm-size)/var(--mk-type-body-tight-line) var(--mk-font-body)
+  padding-bottom:var(--mk-space-32)
 }
 
 body.catalog-page-shell .tile-actions {
@@ -228,8 +143,8 @@ body.catalog-page-shell .tile-description-panel {
   color:var(--mk-color-white);
   pointer-events:none;
   transform:translateY(100%);
-  opacity:1;
-  transition:transform var(--mk-motion-accordion) ease
+  opacity:0;
+  transition:transform var(--mk-motion-accordion) ease,opacity var(--mk-motion-accordion) ease;
 }
 
 body.catalog-page-shell .tile-description-toggle {
@@ -253,6 +168,7 @@ body.catalog-page-shell .tile-description-toggle {
 body.catalog-page-shell .tile-cursor-search {
   --mk-cursor-x:0px;
   --mk-cursor-y:0px;
+  background:var(--mk-color-surface-tag-hover);
   position:fixed;
   z-index:var(--mk-dev-z-index);
   left:0;
@@ -279,16 +195,14 @@ body.catalog-page-shell .tile-cursor-search.is-repositioning {
 body.catalog-page-shell .tile-description-panel h2 {
   margin:0 0 var(--mk-catalog-description-gap);
   max-width:100%;
-  color:var(--mk-color-white);
-  font:var(--mk-weight-medium) var(--mk-type-heading-2-size)/var(--mk-type-heading-2-line) var(--mk-font-body)
+  color:var(--mk-color-white)
 }
 
 body.catalog-page-shell .tile-description-panel p {
   margin:0;
-  max-width:calc(100% - var(--mk-space-16));
+  max-width:calc(100% - var(--mk-space-64));
   color:var(--mk-color-white);
-  text-align:left;
-  font:var(--mk-weight-medium) var(--mk-type-body-sm-size)/var(--mk-type-catalog-description-line) var(--mk-font-body)
+  text-align:left
 }
 
 body.catalog-page-shell .tile--m-square .tile-description-panel p,
@@ -302,8 +216,7 @@ body.catalog-page-shell .tile--m-square .tile-description-panel h2,
 body.catalog-page-shell .tile--m-horizontal .tile-description-panel h2,
 body.catalog-page-shell .tile--m-wide .tile-description-panel h2 {
   width:100%;
-  max-width:100%;
-  font:var(--mk-weight-medium) var(--mk-type-heading-3-size)/var(--mk-type-heading-3-line) var(--mk-font-body)
+  max-width:100%
 }
 
 body.catalog-page-shell .tile--l .tile-description-panel p,
@@ -320,12 +233,19 @@ body.catalog-page-shell.catalog-reveal-ready .mosaic .tile:not(.tile--space) {
 
 body.catalog-page-shell.catalog-reveal-ready .mosaic .tile:not(.tile--space):not(.is-revealed) {
   opacity:0;
-  transform:translateY(var(--mk-space-3))
+  transform:translateY(var(--mk-space-12))
 }
 
 body.catalog-page-shell.catalog-reveal-ready .mosaic .tile:not(.tile--space).is-revealed {
   opacity:1;
   transform:none
+}
+
+/* During reverse scrolling, cards entering the viewport must not replay the
+   staggered reveal and create a visible lag in collapsed mosaics. */
+body.catalog-page-shell.catalog-reveal-ready.catalog-scrolling-up .mosaic .tile:not(.tile--space) {
+  transition-duration:0s;
+  transition-delay:0s;
 }
 
 body.catalog-page-shell .tile-visual {
@@ -357,8 +277,8 @@ body.catalog-page-shell .tile-name {
 
   body.catalog-page-shell .tile:not(.tile--space):has(.tile-actions):hover .tile-name,
   body.catalog-page-shell .tile:not(.tile--space):has(.tile-actions):focus-visible .tile-name {
-    -webkit-mask-image:linear-gradient(to right,var(--mk-ink) 0,var(--mk-ink) calc(100% - var(--mk-space-40)),transparent calc(100% - var(--mk-space-24)),transparent 100%);
-    mask-image:linear-gradient(to right,var(--mk-ink) 0,var(--mk-ink) calc(100% - var(--mk-space-40)),transparent calc(100% - var(--mk-space-24)),transparent 100%)
+    -webkit-mask-image:linear-gradient(to right,var(--mk-ink) 0,var(--mk-ink) calc(100% - var(--mk-space-160)),transparent calc(100% - var(--mk-space-96)),transparent 100%);
+    mask-image:linear-gradient(to right,var(--mk-ink) 0,var(--mk-ink) calc(100% - var(--mk-space-160)),transparent calc(100% - var(--mk-space-96)),transparent 100%)
   }
 
 }
@@ -388,7 +308,7 @@ body.catalog-page-shell .tile.is-description-open .tile-description-toggle {
   }
 }
 
-@media (hover:none), (max-width:700px) {
+@media (hover:none), (max-width:650px) {
   body.catalog-page-shell .tile:not(.tile--space) .tile-actions {
     opacity:1;
     pointer-events:auto
@@ -424,95 +344,134 @@ body.catalog-page-shell .mosaic .tile--generator .tile-visual img {
   height:var(--mk-catalog-generator-image-size)
 }
 
+body.catalog-page-shell .mosaic .tile--m-horizontal.tile--generator .tile-visual img {
+  width:var(--mk-catalog-generator-compact-image-size);
+  height:var(--mk-catalog-generator-compact-image-size)
+}
+
+body.catalog-page-shell .mosaic .tile--electric-steering-rack .tile-visual img {
+  width:var(--mk-catalog-electric-steering-rack-image-size);
+  height:var(--mk-catalog-electric-steering-rack-image-size);
+  max-width:none;
+  max-height:none
+}
+
+body.catalog-page-shell .mosaic .tile--timing-belt-kit .tile-visual img {
+  position:static;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  object-fit:contain
+}
+
+body.catalog-page-shell .mosaic .tile--timing-chain-kit .tile-visual img {
+  position:static;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  object-fit:contain
+}
+
+body.catalog-page-shell .mosaic .tile--timing-chain-kit .tile-image-stage img {
+  width:var(--mk-catalog-timing-chain-kit-safe-size);
+  height:var(--mk-catalog-timing-chain-kit-safe-size);
+  max-width:none;
+  max-height:none;
+  transform:none
+}
+
 body.catalog-page-shell .mosaic .tile--brake-drum .tile-visual img {
   width:var(--mk-catalog-brake-drum-image-size);
   height:var(--mk-catalog-brake-drum-image-size);
   max-width:none;
-  max-height:none;
-  top:0;
-  transform:translateY(var(--mk-catalog-brake-drum-image-shift))
+  max-height:none
 }
 
 body.catalog-page-shell .mosaic .tile--m-wide.tile--brake-disc .tile-visual img {
-  width:72%;
-  height:72%;
+  width:var(--mk-catalog-brake-disc-image-size);
+  height:var(--mk-catalog-brake-disc-image-size);
   max-width:none;
-  max-height:none;
-  top:0;
-  transform:translateY(var(--mk-catalog-brake-disc-image-shift))
+  max-height:none
 }
 
-body.catalog-page-shell .catalog-table,
-body.catalog-page-shell .table-row,
-body.catalog-page-shell .table-values {
-  font:var(--mk-weight-medium) var(--mk-type-body-size)/var(--mk-type-body-line) var(--mk-font-body)
+body.catalog-page-shell .mosaic .tile--brake-disc .tile-image-stage img {
+  transform:none
+}
+
+body.catalog-page-shell .mosaic .tile--brake-dust-shield .tile-image-stage img {
+  width:var(--mk-catalog-brake-dust-shield-image-size);
+  height:var(--mk-catalog-brake-dust-shield-image-size);
+  max-width:none;
+  max-height:none;
+  transform:none
+}
+
+body.catalog-page-shell .mosaic .tile--brake-repair-kit .tile-image-stage img {
+  width:var(--mk-catalog-brake-repair-kit-image-size);
+  height:var(--mk-catalog-brake-repair-kit-image-size);
+  max-width:none;
+  max-height:none
+}
+
+body.catalog-page-shell .mosaic .tile--l.tile--brake-disc .tile-image-stage img {
+  width:var(--mk-catalog-large-brake-disc-image-size);
+  height:var(--mk-catalog-large-brake-disc-image-size);
+  max-width:none;
+  max-height:none;
+  transform:none
+}
+
+body.catalog-page-shell .mosaic .tile--l.tile--cooling-fan .tile-image-stage img {
+  width:var(--mk-catalog-cooling-fan-image-size);
+  height:var(--mk-catalog-cooling-fan-image-size);
+  max-width:none;
+  max-height:none;
+  transform:none
+}
+
+body.catalog-page-shell .mosaic .tile--fuel-pump .tile-image-stage img {
+  width:var(--mk-catalog-fuel-pump-image-size);
+  height:var(--mk-catalog-fuel-pump-image-size);
+  max-width:none;
+  max-height:none;
+  transform:none
+}
+
+body.catalog-page-shell .mosaic .tile--cylinder-head .tile-image-stage img {
+  width:var(--mk-catalog-cylinder-head-image-size);
+  height:var(--mk-catalog-cylinder-head-image-size);
+  max-width:none;
+  max-height:none
+}
+
+body.catalog-page-shell .mosaic .tile--l.tile--turbocharger .tile-image-stage img {
+  width:var(--mk-catalog-turbocharger-image-size);
+  height:var(--mk-catalog-turbocharger-image-size);
+  max-width:none;
+  max-height:none;
+  transform:none
+}
+
+body.catalog-page-shell .mosaic .tile--engine-wide-safe .tile-image-stage img {
+  width:var(--mk-catalog-engine-wide-image-size);
+  height:var(--mk-catalog-engine-wide-image-size);
+  max-width:none;
+  max-height:none;
+  transform:none
+}
+
+body.catalog-page-shell .catalog-table {
+  display:none;
+  margin-top:var(--mk-space-24);
+  margin-inline-start:var(--mk-catalog-table-indent);
+  padding-inline:var(--mk-page-gutter)
 }
 
 body.catalog-page-shell .section-content > div:first-child {
   width:100%;
   min-width:0
-}
-
-@media (min-width:761px) {
-  body.catalog-page-shell .mosaic {
-    grid-template-columns:var(--grid-columns);
-    column-gap:var(--mk-grid-gap)
-  }
-
-}
-
-@media (min-width:901px) and (max-width:1200px) {
-  body.catalog-page-shell {
-    --grid-columns:var(--mk-catalog-grid-columns-compact)
-  }
-
-  body.catalog-page-shell .mosaic .tile--space {
-    display:none !important
-  }
-
-  body.catalog-page-shell .mosaic .tile {
-    grid-column:auto !important;
-    grid-row:auto !important
-  }
-
-  body.catalog-page-shell .mosaic .tile--m-square,
-  body.catalog-page-shell .mosaic .tile--m-horizontal,
-  body.catalog-page-shell .mosaic .tile--m-wide {
-    grid-column:span 2 !important
-  }
-
-  body.catalog-page-shell .mosaic .tile--l {
-    grid-column:span 3 !important
-  }
-
-  body.catalog-page-shell .mosaic.has-multiple-rows .tile--l {
-    grid-column:span 4 !important
-  }
-}
-
-@media (min-width:701px) and (max-width:900px) {
-  body.catalog-page-shell {
-    --grid-columns:var(--mk-grid-columns-tablet)
-  }
-
-  body.catalog-page-shell .mosaic .tile--space {
-    display:none !important
-  }
-
-  body.catalog-page-shell .mosaic .tile {
-    grid-column:auto !important;
-    grid-row:auto !important
-  }
-
-  body.catalog-page-shell .mosaic .tile--m-square,
-  body.catalog-page-shell .mosaic .tile--m-horizontal,
-  body.catalog-page-shell .mosaic .tile--m-wide {
-    grid-column:span 2 !important
-  }
-
-  body.catalog-page-shell .mosaic .tile--l {
-    grid-column:span 4 !important
-  }
 }
 
 body.catalog-page-shell .section-content > div:first-child > .section-description {
@@ -521,13 +480,13 @@ body.catalog-page-shell .section-content > div:first-child > .section-descriptio
   grid-row:auto;
   width:100%;
   max-width:none;
-  margin:var(--mk-space-4) 0 0;
+  margin:var(--mk-space-16) 0 0;
   padding:0;
   color:var(--mk-color-muted-strong)
 }
 
 body.catalog-page-shell .section-content > div:first-child > .section-description p {
-  margin:0 0 var(--mk-space-3)
+  margin:0 0 var(--mk-space-12)
 }
 
 body.catalog-page-shell .section-content > div:first-child > .section-description p:last-child {
@@ -574,38 +533,20 @@ body.catalog-page-shell .load-more {
 
 body.catalog-page-shell .load-more-button {
   align-self:flex-start;
-  padding:var(--mk-catalog-load-more-padding-block) var(--mk-catalog-load-more-padding-inline);
-  border:0;
-  border-radius:var(--mk-radius-pill);
-  background:var(--mk-color-surface-control);
-  color:var(--mk-color-ink);
-  font:var(--mk-weight-medium) var(--mk-type-body-sm-size)/var(--mk-type-body-sm-line) var(--mk-font-body);
-  white-space:nowrap;
-  cursor:pointer;
-  pointer-events:auto;
-  transition:background-color var(--mk-motion-fast) ease,color var(--mk-motion-fast) ease
-}
-
-body.catalog-page-shell .load-more-button:hover,
-body.catalog-page-shell .load-more-button:focus-visible {
-  background:var(--mk-color-surface-hover);
-  color:var(--mk-color-ink)
+  pointer-events:auto
 }
 
 body.catalog-page-shell .load-more[hidden] {
   display:none
 }
 
-@media (min-width: 761px) and (max-aspect-ratio: 4/3) {
-  body.catalog-page-shell .tabs,
-  body.catalog-page-shell .section-label,
-  body.catalog-page-shell .section-content,
+@media (max-width:650px) {
   body.catalog-page-shell .catalog-table {
-    padding-left: 24px;
-    padding-right: 24px;
+    margin-inline-start:var(--mk-space-0);
+    min-width:var(--mk-catalog-table-min-width);
+    overflow-x:auto
   }
 }
-
 
 /* Keep the search stage in normal flow and the category tabs sticky. */
 body.catalog-page-shell .catalog-search-region {
@@ -623,8 +564,8 @@ body.catalog-page-shell .catalog-search-region {
 body.catalog-page-shell .catalog-first-screen {
   display:flex;
   flex-direction:column;
-  min-height:100vh;
-  margin-bottom:calc(var(--mk-space-50) - var(--mk-space-6));
+  min-height:calc(100vh - var(--mk-header-height));
+  margin-bottom:calc(var(--mk-space-200) - var(--mk-space-24));
   transition:min-height var(--mk-motion-catalog-layout) cubic-bezier(.22,1,.36,1)
 }
 
@@ -639,7 +580,27 @@ body.catalog-page-shell .catalog-featured {
 
 /* Keep a long suggestion list out of the first viewport while it reveals. */
 body.catalog-page-shell .catalog-first-screen.is-search-expanded {
-  min-height:calc(100vh + var(--mk-space-50) + var(--mk-space-6));
+  min-height:calc(100vh - var(--mk-header-height) + var(--mk-space-200) + var(--mk-space-24));
+}
+
+@media (max-width:1023px) {
+  body.catalog-page-shell .catalog-first-screen {
+    min-height:calc(100vh - var(--mk-header-height-tablet));
+  }
+
+  body.catalog-page-shell .catalog-first-screen.is-search-expanded {
+    min-height:calc(100vh - var(--mk-header-height-tablet) + var(--mk-space-200) + var(--mk-space-24));
+  }
+}
+
+@media (max-width:650px) {
+  body.catalog-page-shell .catalog-first-screen {
+    min-height:calc(100vh - var(--mk-header-height-mobile));
+  }
+
+  body.catalog-page-shell .catalog-first-screen.is-search-expanded {
+    min-height:calc(100vh - var(--mk-header-height-mobile) + var(--mk-space-200) + var(--mk-space-24));
+  }
 }
 
 body.catalog-page-shell #search-suggestions {
@@ -648,7 +609,7 @@ body.catalog-page-shell #search-suggestions {
   margin-top:0;
   overflow:hidden;
   opacity:0;
-  transform:translateY(calc(var(--mk-space-2) * -1));
+  transform:translateY(calc(var(--mk-space-8) * -1));
   transition:max-height var(--mk-motion-search-suggestions) cubic-bezier(.22,1,.36,1),
     margin-top var(--mk-motion-search-suggestions) cubic-bezier(.22,1,.36,1),
     opacity var(--mk-motion-search-suggestions) ease,
@@ -657,7 +618,7 @@ body.catalog-page-shell #search-suggestions {
 
 body.catalog-page-shell #search-suggestions:not([hidden]) {
   max-height:var(--catalog-search-suggestions-height, 0px);
-  margin-top:var(--mk-space-6);
+  margin-top:var(--mk-space-24);
   opacity:1;
   transform:translateY(0);
 }
@@ -697,13 +658,13 @@ body.catalog-page-shell .catalog-sticky-tabs {
   width:100%;
   min-width:0;
   margin:0;
-  padding:var(--mk-space-3) var(--mk-page-gutter) 0;
+  padding:var(--mk-space-12) var(--mk-page-gutter) 0;
   background:transparent
 }
 
 body.catalog-page-shell .catalog-sticky-tabs-shell {
   position:fixed;
-  top:0;
+  top:var(--catalog-header-offset);
   right:0;
   left:0;
   z-index:40;
@@ -711,7 +672,7 @@ body.catalog-page-shell .catalog-sticky-tabs-shell {
   margin:0;
   transform:translateY(-100%);
   pointer-events:none;
-  transition:transform var(--mk-motion-tab) ease calc(var(--mk-motion-load-more-delay) / 2);
+  transition:transform var(--mk-motion-header) var(--mk-ease-page-transition);
   will-change:transform
 }
 
@@ -720,8 +681,65 @@ body.catalog-page-shell .catalog-sticky-tabs-shell.is-scroll-visible {
   pointer-events:auto
 }
 
+/* The shared header is fixed only in its desktop scrolled state. Keep the
+   catalog tabs in the same stack so they never render behind that header. */
+html:has(body.catalog-page-shell > .catalog-site-header.is-shared-header-stuck) {
+  --catalog-header-offset: var(--mk-header-height);
+}
+
+html:has(body.catalog-page-shell > .catalog-site-header.is-shared-header-stuck) body.catalog-page-shell .catalog-sticky-tabs-shell:not(.is-scroll-visible) {
+  transform:translateY(calc(-100% - var(--catalog-header-offset)));
+}
+
+/* The shared header leaves normal flow when it becomes fixed. Preserve the
+   initial document geometry so the first screen and its lower carousel do
+   not jump by the header height during scroll. */
+body.catalog-page-shell:has(> .catalog-site-header.is-shared-header-stuck) .catalog-first-screen {
+  margin-top: var(--catalog-header-offset);
+}
+
+@media (max-width: 1023px) {
+  html {
+    --catalog-header-offset: var(--mk-header-height-tablet);
+  }
+
+  html:has(body.catalog-page-shell > .catalog-site-header.is-shared-header-stuck) {
+    --catalog-header-offset: var(--mk-header-height-tablet);
+  }
+
+  body.catalog-page-shell .catalog-sticky-tabs {
+    overflow-x:auto;
+    overflow-y:hidden;
+    overscroll-behavior-inline:contain;
+    scrollbar-width:none;
+  }
+
+  body.catalog-page-shell .catalog-sticky-tabs::-webkit-scrollbar {
+    display:none;
+  }
+
+  body.catalog-page-shell .catalog-sticky-tabs .tab {
+    flex:0 0 auto;
+    white-space:nowrap;
+  }
+
+  body.catalog-page-shell .catalog-sticky-tabs-shell:not(.is-scroll-visible) {
+    transform:translateY(calc(-100% - var(--catalog-header-offset)));
+  }
+}
+
+@media (max-width: 650px) {
+  html {
+    --catalog-header-offset: var(--mk-header-height-mobile);
+  }
+
+  html:has(body.catalog-page-shell > .catalog-site-header.is-shared-header-stuck) {
+    --catalog-header-offset: var(--mk-header-height-mobile);
+  }
+}
+
 body.catalog-page-shell .catalog-section--novelties {
-  margin:var(--mk-space-6) 0
+  margin:var(--mk-space-24) 0
 }
 
 body.catalog-page-shell .catalog-section--novelties .section-content {
@@ -757,7 +775,7 @@ body.catalog-page-shell .mosaic--novelties-carousel .tile-visual {
 
 body.catalog-page-shell .novelties-slider-control {
   width:100%;
-  margin-top:var(--mk-space-4)
+  margin-top:var(--mk-space-16)
 }
 
 body.catalog-page-shell .novelties-slider-track {
@@ -768,10 +786,10 @@ body.catalog-page-shell .novelties-slider-track {
 
 body.catalog-page-shell .novelties-slider-thumb {
   position:absolute;
-  top:-1px;
+  top:calc(var(--mk-hairline-size) * -1);
   left:var(--novelties-thumb-offset,0%);
   display:block;
-  width:var(--novelties-thumb-width,25%);
+  width:var(--novelties-thumb-width,var(--mk-carousel-thumb-width));
   border-top:1px solid var(--mk-color-ink)
 }
 
@@ -792,7 +810,75 @@ body.catalog-page-shell .catalog-section {
   scroll-margin-top:var(--catalog-sticky-height,0px)
 }
 
-@media (max-width:700px) {
+@media (min-width:651px) and (max-width:1023px) {
+  body.catalog-page-shell .tile-image-stage {
+    padding:var(--mk-space-24);
+    box-sizing:border-box;
+  }
+
+  body.catalog-page-shell .mosaic--novelties-carousel .tile {
+    flex-basis:calc((100% - (var(--mk-grid-gap) * 2)) / 3);
+  }
+
+  body.catalog-page-shell .mosaic--novelties-carousel .tile-visual,
+  body.catalog-page-shell .mosaic--novelties-carousel:has(.tile--m-horizontal):not(:has(.tile--l)) .tile-visual {
+    aspect-ratio:1 / 1;
+  }
+
+  /* Cooling has three regular cards on tablet; keep the generated placement
+     classes from promoting the fan card to a full-width tile. */
+  body.catalog-page-shell #cooling .mosaic {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    align-items:start;
+  }
+
+  body.catalog-page-shell #cooling .mosaic .tile,
+  body.catalog-page-shell #cooling .mosaic .tile[class*="tile-placement-column-"] {
+    grid-column:span 1;
+    grid-row:auto;
+    aspect-ratio:3 / 4;
+    height:auto;
+  }
+
+  body.catalog-page-shell #cooling .mosaic .tile .tile-visual {
+    height:100%;
+    aspect-ratio:auto;
+  }
+
+  body.catalog-page-shell #steering .mosaic {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    align-items:start;
+  }
+
+  body.catalog-page-shell #steering .mosaic .tile,
+  body.catalog-page-shell #steering .mosaic .tile[class*="tile-placement-column-"] {
+    grid-column:span 1;
+    grid-row:auto;
+    aspect-ratio:3 / 4;
+    height:auto;
+  }
+
+  body.catalog-page-shell #steering .mosaic .tile .tile-visual {
+    height:100%;
+    aspect-ratio:auto;
+  }
+
+  body.catalog-page-shell #suspension .mosaic .tile--l {
+    grid-column:span 2;
+    grid-row:auto;
+    order:-1;
+  }
+
+  body.catalog-page-shell #body-interior .mosaic .tile--l .tile-visual {
+    aspect-ratio:3 / 2;
+  }
+
+  body.catalog-page-shell #suspension .mosaic .tile--l .tile-visual {
+    aspect-ratio:3 / 2;
+  }
+}
+
+@media (max-width:650px) {
   body.catalog-page-shell .catalog-search-form .search-large-icon {
     width:var(--mk-icon-search-m);
     height:var(--mk-icon-search-m);
@@ -800,7 +886,7 @@ body.catalog-page-shell .catalog-section {
   }
 
   body.catalog-page-shell .catalog-search-form .search-line {
-    gap:var(--mk-space-2);
+    gap:var(--mk-space-8);
   }
 
   /* Keep the shared search modes usable on narrow screens without changing
@@ -828,7 +914,7 @@ body.catalog-page-shell .catalog-section {
   /* Touch screens must keep the resting appearance after a tap; focus and
      selected states remain available for keyboard and assistive interaction. */
   body.catalog-page-shell .search-mode-tag:not(.is-active):hover {
-    background:var(--mk-color-line-light);
+    background:var(--mk-color-surface-tag-hover);
     color:var(--mk-color-ink);
   }
 
@@ -846,11 +932,6 @@ body.catalog-page-shell .catalog-section {
   }
 
   body.catalog-page-shell .tile:not(.tile--space):hover .tile-name {
-    color:var(--mk-color-ink);
-  }
-
-  body.catalog-page-shell .load-more-button:hover {
-    background:var(--mk-color-surface-control);
     color:var(--mk-color-ink);
   }
 
@@ -878,12 +959,12 @@ body.catalog-page-shell .catalog-section {
     margin-top:auto;
   }
 
-  body.catalog-page-shell .mosaic .tile[style*="--grid-column"] {
+  body.catalog-page-shell .mosaic .tile[class*="tile-placement-column-"] {
     grid-column:span 1;
     grid-row:auto
   }
 
-  body.catalog-page-shell #braking .tile[style*="--grid-column"] {
+  body.catalog-page-shell #braking .tile[class*="tile-placement-column-"] {
     grid-column:span 1;
     grid-row:auto
   }
@@ -918,78 +999,116 @@ body.catalog-page-shell .catalog-section {
     margin-top:auto;
   }
 
+  body.catalog-page-shell .catalog-section--novelties .mosaic--novelties-carousel {
+    width:calc(100% + var(--mk-page-gutter));
+    margin-right:calc(var(--mk-page-gutter) * -1);
+  }
+
+  body.catalog-page-shell .mosaic--novelties-carousel .tile-visual,
+  body.catalog-page-shell .mosaic--novelties-carousel:has(.tile--m-horizontal):not(:has(.tile--l)) .tile-visual {
+    aspect-ratio:3 / 4;
+  }
+
+  body.catalog-page-shell .mosaic--novelties-carousel .tile-image-stage img {
+    width:var(--mk-catalog-vertical-image-size);
+    height:var(--mk-catalog-vertical-image-size);
+    max-width:none;
+    max-height:none;
+  }
+
+  body.catalog-page-shell .mosaic--novelties-carousel .tile--generator .tile-image-stage img {
+    width:var(--mk-catalog-vertical-image-size);
+    height:var(--mk-catalog-vertical-image-size);
+  }
+
+  body.catalog-page-shell .mosaic .tile-actions {
+    display:none;
+  }
+
 }
 
-@media (max-width:680px) {
+@media (max-width:650px) {
   body.catalog-page-shell .catalog-search-stage {
-    padding:80px var(--mk-page-gutter) 0
+    padding:var(--mk-space-80) var(--mk-page-gutter) 0
   }
 
   body.catalog-page-shell .catalog-search-eyebrow {
-    margin-bottom:22px
+    margin-bottom:var(--mk-catalog-search-eyebrow-mobile-gap)
   }
 }
 
 @media (max-width:650px) {
   body.catalog-page-shell .catalog-site-header {
-    height:56px;
-    min-height:56px;
+    height:var(--mk-header-height-mobile);
+    min-height:var(--mk-header-height-mobile);
     padding:var(--mk-page-gutter)
+  }
+
+  body.catalog-page-shell .mosaic:not(.mosaic--novelties-carousel) .tile:not(.tile--space),
+  body.catalog-page-shell .mosaic--novelties-carousel .tile:not(.tile--space) {
+    aspect-ratio:3 / 4;
+    height:auto;
+  }
+
+  body.catalog-page-shell .mosaic:not(.mosaic--novelties-carousel) .tile:not(.tile--space) .tile-visual,
+  body.catalog-page-shell .mosaic--novelties-carousel .tile:not(.tile--space) .tile-visual {
+    height:100%;
+    aspect-ratio:auto;
+  }
+
+  body.catalog-page-shell .mosaic .tile:not(.tile--space) .tile-image-stage img {
+    box-sizing:border-box;
+    width:var(--mk-catalog-mobile-image-size);
+    height:var(--mk-catalog-mobile-image-size);
+    max-width:none;
+    max-height:none;
+    align-self:center;
+    justify-self:center;
+    object-fit:contain;
+    object-position:center;
+    transform:none;
   }
 }
 
-/* Four-column and mobile layouts reduce each card's visual weight together with the grid. */
-@media (max-width:900px) {
-  body.catalog-page-shell .mosaic .tile--l {
-    grid-column:span 2 !important
+/* Touch layouts can report a wider CSS viewport than the compact breakpoint
+ * while the shared header is already in its mobile mode. Keep catalog cards
+ * in the same two-column vertical contract on those devices. */
+@media (max-width:1023px) {
+  body.catalog-page-shell {
+    --grid-columns:var(--mk-grid-columns-mobile);
   }
 
-  body.catalog-page-shell .mosaic .tile--l .tile-visual {
-    aspect-ratio:3 / 2
+  body.catalog-page-shell .mosaic:not(.mosaic--novelties-carousel) {
+    grid-template-columns:repeat(2,minmax(0,1fr));
   }
 
-  body.catalog-page-shell .mosaic .tile--l .tile-visual img {
-    max-width:calc(100% - 96px);
-    max-height:calc(100% - 96px)
-  }
-
-  body.catalog-page-shell .mosaic .tile--l .tile-description-panel p,
-  body.catalog-page-shell .mosaic .tile--l .tile-description-panel h2 {
-    width:100%;
-    max-width:100%
-  }
-
-  body.catalog-page-shell .mosaic .tile--l .tile-description-panel h2 {
-    font:var(--mk-weight-medium) var(--mk-type-heading-3-size)/var(--mk-type-heading-3-line) var(--mk-font-body)
-  }
-
-  body.catalog-page-shell .mosaic .tile--m-square,
-  body.catalog-page-shell .mosaic .tile--m-horizontal,
-  body.catalog-page-shell .mosaic .tile--m-wide {
-    grid-column:span 1 !important;
-    height:auto !important
-  }
-
-  body.catalog-page-shell .mosaic .tile--m-square .tile-visual,
-  body.catalog-page-shell .mosaic .tile--m-horizontal .tile-visual,
-  body.catalog-page-shell .mosaic .tile--m-wide .tile-visual {
+  body.catalog-page-shell .mosaic:not(.mosaic--novelties-carousel) .tile:not(.tile--space) {
+    grid-column:span 1;
+    grid-row:auto;
     aspect-ratio:3 / 4;
-    height:auto !important
+    height:auto;
   }
 
-  body.catalog-page-shell .mosaic .tile--m-square .tile-visual img,
-  body.catalog-page-shell .mosaic .tile--m-horizontal .tile-visual img,
-  body.catalog-page-shell .mosaic .tile--m-wide .tile-visual img {
-    max-width:calc(100% - 48px);
-    max-height:calc(100% - 48px)
+  body.catalog-page-shell .mosaic:not(.mosaic--novelties-carousel) .tile:not(.tile--space) .tile-visual,
+  body.catalog-page-shell .mosaic--novelties-carousel .tile:not(.tile--space) .tile-visual {
+    height:100%;
+    aspect-ratio:auto;
   }
 
-  body.catalog-page-shell .mosaic .tile--m-square .tile-actions,
-  body.catalog-page-shell .mosaic .tile--m-horizontal .tile-actions,
-  body.catalog-page-shell .mosaic .tile--m-wide .tile-actions,
-  body.catalog-page-shell .mosaic .tile--m-square .tile-description-panel,
-  body.catalog-page-shell .mosaic .tile--m-horizontal .tile-description-panel,
-  body.catalog-page-shell .mosaic .tile--m-wide .tile-description-panel {
-    display:none
+  body.catalog-page-shell .mosaic--novelties-carousel .tile:not(.tile--space) {
+    aspect-ratio:3 / 4;
+    height:auto;
+  }
+
+  body.catalog-page-shell .mosaic .tile:not(.tile--space) .tile-image-stage img {
+    width:var(--mk-catalog-mobile-image-size);
+    height:var(--mk-catalog-mobile-image-size);
+    max-width:none;
+    max-height:none;
+    align-self:center;
+    justify-self:center;
+    object-fit:contain;
+    object-position:center;
+    transform:none;
   }
 }

@@ -1,0 +1,38 @@
+/* Temporary client-show state: preserve the established desktop experience and
+   keep unfinished mobile layouts out of the review link. */
+@media (max-width: 650px) {
+  html,
+  body {
+    overflow: hidden;
+    background: var(--mk-paper);
+  }
+
+  body::before,
+  body::after {
+    position: fixed;
+    inset: var(--mk-space-0);
+    pointer-events: auto;
+  }
+
+  body::before {
+    content: '';
+    z-index: calc(var(--mk-page-transition-z-index) + 1);
+    background: var(--mk-paper) url('assets/figma/logo-main.svg') center calc(50% - var(--mk-space-64)) / var(--mk-brand-width-mobile) auto no-repeat;
+  }
+
+  body::after {
+    content: 'Мобильная версия\A в разработке';
+    z-index: calc(var(--mk-page-transition-z-index) + 2);
+    display: grid;
+    place-content: center;
+    padding: var(--mk-page);
+    color: var(--mk-ink);
+    font-family: var(--mk-font-display);
+    font-size: var(--mk-type-heading-2-size);
+    font-weight: var(--mk-weight-medium);
+    line-height: var(--mk-type-heading-2-line);
+    text-align: center;
+    white-space: pre-line;
+    transform: translateY(var(--mk-space-48));
+  }
+}

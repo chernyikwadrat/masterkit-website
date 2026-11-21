@@ -9,32 +9,31 @@
   <link rel="preload" href="fonts/Stapel_VF.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="masterkit-catalog-results.css?v=results-layout-2" as="style">
   <link rel="stylesheet" href="masterkit-tokens.css?v=design-system-catalog-2">
-  <link rel="stylesheet" href="masterkit-components.css?v=design-system-catalog-2">
+  <link rel="stylesheet" href="masterkit-components.css?v=result-open-fix-8">
   <link rel="stylesheet" href="masterkit-layout.css">
   <link rel="stylesheet" href="masterkit-typography.css">
   <link rel="stylesheet" href="masterkit-pages-system.css">
-  <link rel="stylesheet" href="masterkit-responsive.css">
+  <link rel="stylesheet" href="masterkit-responsive.css?v=breakpoints-651-1">
   <link rel="stylesheet" href="masterkit-grid-system.css">
-  <link rel="stylesheet" href="catalog-search-popup-v2.css?v=popup-v2-groups-20">
-  <link rel="stylesheet" href="masterkit-header.css?v=canonical-3">
-  <link rel="stylesheet" href="masterkit-parts-results.css?v=results-search-78">
+
+
+  <link rel="stylesheet" href="masterkit-parts-results.css?v=results-search-189">
+  <link rel="stylesheet" href="masterkit-header.css?v=canonical-10">
 </head>
 <body class="search-page-shell">
   <a class="skip-link" href="#search-main">К поиску</a>
-  <header class="site-header search-page-header" aria-label="Шапка MasterKit">
-    <div class="site-header-top">
-      <div class="site-brand">
-        <a class="brand-mark" href="masterkit-home.html" aria-label="MasterKit"><img class="brand-word" src="assets/figma/logo-main.svg" alt="MasterKit"><img class="brand-dot" src="assets/figma/logo-dot.svg" alt=""></a>
-        <span class="site-language">RU <img src="assets/figma/chevron-red.svg" alt=""></span>
+  <header class="mk-topbar" aria-label="Шапка MasterKit">
+      <div class="mk-brand">
+        <a class="mk-logo" href="masterkit-home.html" aria-label="MasterKit"><img src="assets/figma/logo-main.svg" alt="MasterKit"><img src="assets/figma/logo-dot.svg" alt=""></a>
+        <span class="mk-lang">RU <img src="assets/figma/chevron-red.svg" alt=""></span>
       </div>
-      <nav class="site-nav" aria-label="Основная навигация">
-        <a href="masterkit-about.html">О компании <img src="assets/figma/chevron.svg" alt=""></a>
-        <a href="catalog-groups.third.html">Продукция <img src="assets/figma/chevron.svg" alt=""></a>
+      <nav class="mk-nav" aria-label="Основная навигация">
+        <a href="masterkit-about.html">О компании</a>
+        <a href="catalog-groups.third.html">Продукция</a>
         <a href="masterkit-dealers.html">Где купить</a>
         <a href="masterkit-warranty.html">Гарантия</a>
       </nav>
-      <a class="site-search" href="catalog-search.html" aria-current="page"><img src="assets/figma/search.svg" alt="">Поиск по каталогу</a>
-    </div>
+      <a class="mk-search" href="catalog-search.html" aria-current="page"><img src="assets/figma/search.svg" alt="">Поиск по каталогу</a>
   </header>
 
   <main id="search-main" class="search-page-main">
@@ -74,7 +73,7 @@
 
   <main class="catalog parts-results-catalog" id="parts-results-shell" hidden>
     <nav class="tabs" aria-label="Категории каталога"></nav>
-    <section class="right" aria-label="Каталог деталей"></section>
+    <section class="right mk-catalog-results" aria-label="Каталог деталей"></section>
     <div class="vehicle-bar" id="vehicle-bar"><span id="vehicle-label">Автомобиль не выбран</span><button id="reset-vehicle" type="button" hidden>Сбросить</button></div>
   </main>
 
@@ -83,19 +82,19 @@
       <div class="compat-top">
       <header class="compat-header compat-header--classic">
         <div class="compat-photo-frame"><img class="compat-photo" id="compat-photo" src="assets/catalog/product-10.png" alt=""></div>
-        <div class="compat-heading-copy"><h2 class="compat-title" id="compat-title"></h2><p class="compat-description" id="compat-description"></p></div>
+        <div class="compat-heading-copy"><h2 class="compat-title heading-2" id="compat-title"></h2><p class="compat-description body-sm" id="compat-description"></p></div>
       </header>
       <header class="compat-header compat-header--product" hidden>
         <div class="compat-header-main">
           <div class="compat-photo-frame"><img class="compat-photo" id="compat-product-photo" src="assets/catalog/product-10.png" alt=""></div>
           <div class="compat-product-copy">
-            <div class="compat-heading-copy"><h2 class="compat-title" id="compat-product-title"></h2><p class="compat-description" id="compat-product-description"></p></div>
+            <div class="compat-heading-copy"><h2 class="compat-title heading-2" id="compat-product-title"></h2><p class="compat-description body-sm" id="compat-product-description"></p></div>
             <div class="compat-product-tags" id="compat-product-tags" aria-label="Характеристики детали"></div>
           </div>
         </div>
         <aside class="compat-header-aside">
-          <p class="compat-header-note">Продукция выпускается на 47 заводах с применением современных технологий и проходит строгий контроль качества на каждом этапе производства</p>
-          <div class="compat-specs" id="compat-specs"></div>
+          <p class="compat-header-note meta">Продукция выпускается на 47 заводах с применением современных технологий и проходит строгий контроль качества на каждом этапе производства</p>
+          <div class="compat-specs meta" id="compat-specs"></div>
         </aside>
       </header>
       <div class="compat-header-switcher" role="group" aria-label="Вариант шапки">
@@ -115,14 +114,13 @@
             <input id="compat-query" class="search-input" type="search" placeholder="" aria-label="Поиск по машине" autocomplete="off" autocapitalize="off" spellcheck="false">
           </div>
         </div>
-        <button class="compat-view-toggle" id="compat-view-toggle" type="button" aria-controls="compat-table-wrap" aria-expanded="false">Развернуть</button>
+        <button class="compat-view-toggle body-sm" id="compat-view-toggle" type="button" aria-controls="compat-table-wrap" aria-expanded="false">Развернуть</button>
       </div>
       <div class="compat-results" id="compat-results">
-        <div class="compat-summary" id="compat-summary" aria-label="Марки, модели и модификации"></div>
+        <div class="compat-summary meta" id="compat-summary" aria-label="Марки, модели и модификации"></div>
         <div class="compat-table-wrap" id="compat-table-wrap" hidden>
           <div class="compat-hover-band" id="compat-hover-band" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-          <table class="compat-table" aria-label="Применимость детали на автомобилях">
-            <colgroup><col style="width:12.5%"><col style="width:25%"><col style="width:12.5%"><col style="width:12.5%"><col style="width:12.5%"><col style="width:7.5%"><col style="width:7.5%"><col style="width:10%"></colgroup>
+          <table class="compat-table mk-machine-row__table meta" aria-label="Применимость детали на автомобилях">
             <thead><tr><th>Марка</th><th>Модель</th><th>Модификация</th><th>Кузов</th><th>Годы</th><th colspan="2">Двигатель</th><th>Топливо</th></tr></thead>
             <tbody id="compat-table-body"></tbody>
           </table>
@@ -130,13 +128,15 @@
         <p class="compat-empty" id="compat-empty">Автомобили не найдены</p>
       </div>
     </div>
-    <button class="compat-close" type="button" aria-label="Закрыть список моделей">×</button>
+    <button class="compat-close heading-2" type="button" aria-label="Закрыть список моделей">×</button>
   </dialog>
 
   <script src="masterkit-components.js?v=design-system-catalog-2"></script>
-  <script src="masterkit-links.js?v=separate-search"></script>
+  <script src="masterkit-links.js?v=no-page-transition-1"></script>
+  <script src="masterkit-header.js?v=shared-scroll-1"></script>
   <script src="masterkit-catalog-data.js"></script>
   <script src="masterkit-applicability-data.js"></script>
-  <script src="catalog-search-popup-v2.js?v=popup-v2-groups-7"></script>
+  <script src="catalog-search-popup-v2.js?v=search-components-1"></script>
+<script src="masterkit-dev.js?v=1"></script>
 </body>
 </html>

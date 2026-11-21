@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="900" viewBox="0 0 1440 900">
+  <image xlink:href="../../../visual-qa/runs/2026-11-12T01-52-49-209Z/warranty-desktop.png" x="0" y="-720" width="1440" height="3842"/>
+  <g font-family="Arial, sans-serif" font-size="15" font-weight="700">
+    <rect x="18" y="18" width="432" height="94" rx="8" fill="#171717" fill-opacity=".96" stroke="#19b36a" stroke-width="3"/>
+    <text x="38" y="45" fill="#fff">TOKEN COVERAGE · 02 / TERMS + CASE</text>
+    <text x="38" y="70" fill="#fff">✓ --mk-grid-columns · --mk-grid-gap · --mk-border-light</text>
+    <text x="38" y="94" fill="#fff">✓ --mk-space-6/10/12 · --mk-color-muted-soft</text>
+    <rect x="860" y="742" width="560" height="78" rx="8" fill="#171717" fill-opacity=".96" stroke="#ef4444" stroke-width="3"/>
+    <text x="880" y="770" fill="#fff">P1 · red: warranty icon rules duplicate the shared</text>
+    <text x="880" y="794" fill="#fff">disclosure visual contract; candidate for one variant</text>
+  </g>
+</svg>

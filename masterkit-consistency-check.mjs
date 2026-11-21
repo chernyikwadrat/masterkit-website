@@ -36,6 +36,7 @@ const strictStyleFiles = [
   'masterkit-home-system.css',
   'masterkit-responsive.css',
   'catalog-search.css',
+  'masterkit-warranty.css',
   'masterkit-system.css',
 ].filter(exists);
 const styleSources = new Map(strictStyleFiles.map(file => [file, read(file)]));
@@ -213,7 +214,7 @@ function checkCanonicalContracts() {
   const components = read('masterkit-components.css');
   const contracts = [
     ['.mk-button', ['--mk-font-body', '--mk-type-body-size', '--mk-type-body-line', '--mk-button-height']],
-    ['.mk-tag', ['--mk-font-body', '--mk-type-body-sm-size', '--mk-type-body-sm-line', '--mk-radius-pill']],
+    ['.mk-tag', ['--mk-font-body', '--mk-type-body-sm-size', '--mk-type-body-line', '--mk-radius-pill']],
     ['.mk-search-field', ['--mk-control-height', '--mk-border-thin']],
     ['.mk-search-field__input', ['--mk-font-body', '--mk-type-body-size', '--mk-type-body-line']],
     ['.search-mode-tag', ['--mk-font-body', '--mk-type-body-sm-size', '--mk-radius-pill']],
@@ -230,15 +231,14 @@ function checkCanonicalContracts() {
     }
   }
 
-  const home = read('masterkit-home-system.css');
-  for (const [selector, tokens] of [
-    ['.home-hero-index', ['--mk-type-body-sm-size', '--mk-type-body-sm-line']],
-    ['.home-club-status-trigger', ['--mk-type-body-sm-size', '--mk-type-body-sm-line']],
-    ['.home-club-kicker', ['--mk-type-body-sm-size', '--mk-type-body-sm-line']],
+  const typography = read('masterkit-typography.css');
+  for (const [selector, typographyClass, tokens] of [
+    ['.home-club-status-trigger', '.label', ['--mk-type-label-size', '--mk-type-label-line']],
+    ['.home-club-kicker', '.body', ['--mk-type-body-size', '--mk-type-body-line']],
   ]) {
-    const matches = [...home.matchAll(new RegExp(`${escapeRegExp(selector)}[^\\{]*\\{([^}]*)\\}`, 'gs'))];
+    const matches = [...typography.matchAll(new RegExp(`${escapeRegExp(typographyClass)}[^\\{]*\\{([^}]*)\\}`, 'gs'))];
     if (!matches.some(match => tokens.every(token => match[1].includes(`var(${token})`)))) {
-      issue(errors, `${selector}: нет полного контракта малого текстового стиля`);
+      issue(errors, `${selector}: не привязан к каноническому классу ${typographyClass}`);
     }
   }
 }

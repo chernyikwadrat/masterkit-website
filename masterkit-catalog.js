@@ -51,14 +51,9 @@ const groupProductsByName = items => {
   });
   return [...groups.values()].flat();
 };
-const initialProductCount = 10;
+const initialProductCount = 6;
 const loadMoreCount = 20;
-const loadMoreLabel = count => {
-  const lastTwo = count % 100;
-  const last = count % 10;
-  const noun = lastTwo >= 11 && lastTwo <= 14 ? 'артикулов' : last === 1 ? 'артикул' : last >= 2 && last <= 4 ? 'артикула' : 'артикулов';
-  return `Загрузить ещё ${count} ${noun}`;
-};
+const loadMoreLabel = count => `Еще ${count}`;
 
 const summarySpecs = product => product.specs
   .flatMap(spec => spec.split(/ (?=(?:Внешний диаметр|Высота),)/))
@@ -98,8 +93,8 @@ const groupPhotoByName = {
 const productGroupName = product => comparableName((product.properties || []).find(([label]) => label === 'Товарная группа')?.[1]);
 const productImagePath = product => groupPhotoByName[productGroupName(product)] || product.localImage || 'demo-parts-photo.png';
 const productPhoto = product => `<img src="${escapeHtml(productImagePath(product))}" alt="" loading="lazy">`;
-const compact = (index, product) => `<button class="row-button" type="button" data-open="${index}" aria-controls="detail-${index}" aria-expanded="false" aria-label="${escapeHtml(product.description)} ${escapeHtml(product.sku)}"><span class="row-backdrop" aria-hidden="true"></span><span class="row-title"><span class="product-photo" aria-hidden="true">${productPhoto(product)}</span><span class="product-name">${escapeHtml(product.description)}</span></span><span class="sku-cell"><span class="sku-small">${escapeHtml(product.sku)}</span><span class="fit-status">${escapeHtml(fitStatus)}</span></span><span class="specs">${summarySpecs(product).map(spec => `<span>${escapeHtml(spec)}</span>`).join('')}</span><span class="mk-disclosure row-disclosure" aria-hidden="true"></span></button>`;
-const expanded = (index, product) => `<div class="expand-shell" id="detail-${index}" aria-hidden="true"><div class="expand-inner"><div class="details" role="group" aria-label="Детали ${escapeHtml(product.sku)}"><div class="detail-main"><p class="product-quality-note">${escapeHtml(productQualityNote)}</p><div class="fit-panel"><div class="fit-status fit-status-mobile" data-fit-status><span class="fit-status-mark" aria-hidden="true">*</span><span class="fit-status-copy">${escapeHtml(fitStatus)}</span></div><input class="fit-search" type="search" aria-label="Поиск по совместимым моделям" tabindex="-1"><div class="fit-list" aria-label="Совместимые модели"></div><div class="fit-empty">Модели не найдены</div></div></div><div class="detail-specs"><dl class="measurements">${displayProperties(product).map(([label, value]) => `<div${label === 'Размер упаковки' ? ' class="package-size"' : ''}><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl></div></div></div></div>`;
+const compact = (index, product) => `<button class="row-button mk-catalog-result__trigger" type="button" data-open="${index}" aria-controls="detail-${index}" aria-expanded="false" aria-label="${escapeHtml(product.description)} ${escapeHtml(product.sku)}"><span class="row-backdrop mk-catalog-result__backdrop" aria-hidden="true"></span><span class="row-title mk-catalog-result__title mk-catalog-cell mk-catalog-cell--title"><span class="product-photo mk-catalog-result__media mk-catalog-cell__media" aria-hidden="true">${productPhoto(product)}</span><span class="product-name mk-catalog-result__name mk-catalog-cell__label">${escapeHtml(product.description)}</span></span><span class="sku-cell mk-catalog-result__sku mk-catalog-cell mk-catalog-cell--sku"><span class="sku-small mk-catalog-cell__value">${escapeHtml(product.sku)}</span><span class="fit-status mk-catalog-cell__meta">${escapeHtml(fitStatus)}</span></span><span class="specs mk-catalog-result__summary mk-catalog-cell mk-catalog-cell--summary">${summarySpecs(product).map(spec => `<span class="mk-catalog-cell__value">${escapeHtml(spec)}</span>`).join('')}</span><span class="mk-disclosure row-disclosure" aria-hidden="true"></span></button>`;
+const expanded = (index, product) => `<div class="expand-shell mk-catalog-result__details-shell" id="detail-${index}" aria-hidden="true"><div class="expand-inner mk-catalog-result__details-inner"><div class="details mk-catalog-result__details" role="group" aria-label="Детали ${escapeHtml(product.sku)}"><div class="detail-main mk-catalog-result__main mk-catalog-cell mk-catalog-cell--details"><p class="product-quality-note mk-catalog-result__quality-note mk-catalog-cell__note">${escapeHtml(productQualityNote)}</p><div class="fit-panel mk-catalog-result__fit"><div class="fit-status fit-status-mobile mk-catalog-result__fit-status" data-fit-status><span class="fit-status-mark mk-catalog-result__fit-mark" aria-hidden="true">*</span><span class="fit-status-copy mk-catalog-result__fit-copy">${escapeHtml(fitStatus)}</span></div><input class="fit-search mk-catalog-result__fit-search" type="search" aria-label="Поиск по совместимым моделям" tabindex="-1"><div class="fit-list mk-catalog-result__fit-list" aria-label="Совместимые модели"></div><div class="fit-empty mk-catalog-result__fit-empty">Модели не найдены</div></div></div><div class="detail-specs mk-catalog-result__specs mk-catalog-cell mk-catalog-cell--specs"><dl class="measurements">${displayProperties(product).map(([label, value]) => `<div${label === 'Размер упаковки' ? ' class="package-size"' : ''}><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl></div></div></div></div>`;
 
 const sourceCategories = new Map(catalogData.groups.map(group => [group.id, group]));
 const sectionDefinitions = [
@@ -133,8 +128,8 @@ const availableSectionGroups = sectionGroups
   .filter(section => section.products.length > 0);
 const hasAllTab = availableSectionGroups.length > 1;
 const totalProductCount = availableSectionGroups.reduce((total, section) => total + section.products.length, 0);
-const allTab = hasAllTab ? [`<a class="search-mode-tag is-active" href="#category-all" aria-current="location">Все <span class="tab-count">${totalProductCount}</span></a>`] : [];
-tabNav.innerHTML = [...allTab, ...availableSectionGroups.map((section, index) => `<a class="search-mode-tag${!hasAllTab && index === 0 ? ' is-active' : ''}" href="#category-${section.id}"${!hasAllTab && index === 0 ? ' aria-current="location"' : ''}>${escapeHtml(section.name)} <span class="tab-count">${section.products.length}</span></a>`)].join('');
+const allTab = hasAllTab ? [`<a class="search-mode-tag is-active" href="#category-all" aria-current="location"><span class="mk-tag__label">Все</span> <span class="tab-count">${totalProductCount}</span></a>`] : [];
+tabNav.innerHTML = [...allTab, ...availableSectionGroups.map((section, index) => `<a class="search-mode-tag${!hasAllTab && index === 0 ? ' is-active' : ''}" href="#category-${section.id}"${!hasAllTab && index === 0 ? ' aria-current="location"' : ''}><span class="mk-tag__label">${escapeHtml(section.name)}</span> <span class="tab-count">${section.products.length}</span></a>`)].join('');
 catalog.innerHTML = availableSectionGroups.map(section => {
   const sectionProducts = section.products;
   const remaining = sectionProducts.length - initialProductCount;
@@ -142,9 +137,9 @@ catalog.innerHTML = availableSectionGroups.map(section => {
   const index = products.length;
   const nameChanged = position === 0 || comparableName(product.description) !== comparableName(sectionProducts[position - 1].description);
   products.push(product);
-  return `<article class="item${nameChanged ? ' has-name-divider' : ''}" data-index="${index}"${position >= initialProductCount ? ' hidden' : ''}>${compact(index, product)}${expanded(index, product)}</article>`;
+  return `<article class="item mk-catalog-result mk-catalog-result--closed${nameChanged ? ' has-name-divider' : ''}" data-index="${index}"${position >= initialProductCount ? ' hidden' : ''}>${compact(index, product)}${expanded(index, product)}</article>`;
   }).join('');
-  return `<section class="catalog-section${remaining > 0 ? ' has-more' : ''}" id="category-${section.id}" aria-label="${escapeHtml(section.name)}"><div class="products-shell"><div class="products">${items}</div></div>${remaining > 0 ? `<div class="load-more"><button class="load-more-button search-mode-tag" type="button" aria-controls="category-${section.id}">${loadMoreLabel(Math.min(remaining, loadMoreCount))}</button></div>` : ''}</section>`;
+  return `<section class="catalog-section${remaining > 0 ? ' has-more' : ''}" id="category-${section.id}" aria-label="${escapeHtml(section.name)}"><div class="products-shell"><div class="products">${items}</div></div>${remaining > 0 ? `<div class="load-more"><button class="load-more-button search-mode-tag" type="button" aria-controls="category-${section.id}"><span class="mk-tag__label">${loadMoreLabel(Math.min(remaining, loadMoreCount))}</span></button></div>` : ''}</section>`;
 }).join('');
 
 const rows = [...catalog.querySelectorAll('.item')];
@@ -162,7 +157,10 @@ const contentFadeDuration = Math.max(accordionDuration - accordionCloseLeadDurat
 const rowMotion = {
   open: {duration: accordionDuration, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both'},
   close: {duration: accordionCloseDuration, delay: accordionDuration, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both'},
-  closeBody: {duration: accordionCloseDuration, delay: 0, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both'}
+  // The row itself uses the same short timeline in both directions. The
+  // longer close token is reserved for coordinated page-level transitions;
+  // using it here made the result row feel stuck after the red band left.
+  closeBody: {duration: accordionDuration, delay: 0, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both'}
 };
 const applicabilityData = window.masterkitApplicabilityData;
 if (!applicabilityData) throw new Error('MasterKit applicability data is missing');
@@ -720,7 +718,7 @@ const renderFits = (item, query = '') => {
     return [brand, models];
   }).filter(([, models]) => models.length).slice(0, 8);
   const list = item.querySelector('.fit-list');
-  list.innerHTML = `${brands.map(([brand, models]) => `<button class="fit-entry mk-tag" type="button" data-view-all="${index}" aria-label="Все модели ${escapeHtml(brand)} для ${escapeHtml(product.sku)}"><span class="brand">${escapeHtml(brand)}</span><span class="chip-count">${models.length}</span></button>`).join('')}<div class="fit-actions"><button class="view-all mk-tag mk-tag--active" type="button" data-view-all="${index}">Проверить совместимость</button></div>`;
+  list.innerHTML = `${brands.map(([brand, models]) => `<button class="fit-entry mk-tag" type="button" data-view-all="${index}" aria-label="Все модели ${escapeHtml(brand)} для ${escapeHtml(product.sku)}"><span class="brand mk-tag__label">${escapeHtml(brand)}</span><span class="chip-count mk-tag__label">${models.length}</span></button>`).join('')}<div class="fit-actions"><button class="view-all mk-tag mk-tag--active" type="button" data-view-all="${index}"><span class="mk-tag__label">Проверить совместимость</span></button></div>`;
   list.classList.toggle('is-empty', brands.length === 0);
   const status = item.querySelector('[data-fit-status]');
   if (status) {
@@ -766,6 +764,11 @@ const refreshOpenHeights = () => openItems.forEach(index => {
   rowAnimations.delete(shell);
   shell.style.height = `${measureFullHeight(item)}px`;
 });
+const setResultState = (item, state) => {
+  item.classList.toggle('mk-catalog-result--closed', state === 'closed');
+  item.classList.toggle('mk-catalog-result--open', state === 'open');
+  item.classList.toggle('mk-catalog-result--closing', state === 'closing');
+};
 const updateRow = (index, isOpen) => {
   const item = rows[index];
   const shell = item.querySelector('.expand-shell');
@@ -806,6 +809,7 @@ const updateRow = (index, isOpen) => {
   const isClosing = !isOpen && item.classList.contains('is-closing');
   item.classList.toggle('is-open', isOpen || isClosing);
   item.classList.toggle('is-closing', !isOpen);
+  setResultState(item, isOpen ? 'open' : isClosing ? 'closing' : 'closed');
   shell.setAttribute('aria-hidden', String(!isOpen));
   button.setAttribute('aria-expanded', String(isOpen));
   // An open row is still the active close control: the red band and minus
@@ -814,13 +818,14 @@ const updateRow = (index, isOpen) => {
   button.tabIndex = isClosing ? -1 : 0;
 };
 const changeRows = changes => {
+  const isTabletResults = getComputedStyle(catalog).getPropertyValue('--mk-results-tablet').trim() === '1';
   // Capture both current heights before changing either row, so opening and
   // closing use the same reversible timeline.
   const states = changes.map(([index, isOpen]) => {
     const item = rows[index];
     const shell = rows[index].querySelector('.expand-shell');
     const button = rows[index].querySelector('.row-button');
-    const layoutNodes = isOpen
+    const layoutNodes = isOpen && !isTabletResults
       ? [item.querySelector('.row-title'), item.querySelector('.row-button .specs')].filter(Boolean)
       : [];
     const layoutFrom = new Map(layoutNodes.map(node => [node, node.getBoundingClientRect()]));
@@ -894,6 +899,7 @@ const changeRows = changes => {
       button.style.minHeight = '';
       if (!isOpen) {
         item.classList.remove('is-closing', 'is-open');
+        setResultState(item, 'closed');
         button.setAttribute('aria-disabled', 'false');
         button.tabIndex = 0;
       }
@@ -952,8 +958,11 @@ const closeRow = index => {
   const button = item.querySelector('.row-button');
   const details = item.querySelector('.details');
   const skuSmall = item.querySelector('.sku-small');
+  const isTabletResults = getComputedStyle(catalog).getPropertyValue('--mk-results-tablet').trim() === '1';
   if (!backdrop || backdrop.dataset.collapsed === 'true') return;
-  const layoutNodes = [item.querySelector('.row-title'), item.querySelector('.row-button .specs')].filter(Boolean);
+  const layoutNodes = isTabletResults
+    ? []
+    : [item.querySelector('.row-title'), item.querySelector('.row-button .specs')].filter(Boolean);
   const compactLayoutDeltas = new Map();
   const compactLayoutPaddings = new Map();
   if (layoutNodes.length) {
@@ -1009,8 +1018,8 @@ const closeRow = index => {
   button.style.height = `${buttonTo}px`;
   const compactDetailsBaseTop = shell.getBoundingClientRect().top;
   button.style.height = `${buttonFrom}px`;
-  const compactRowReturn = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mk-space-2')) || 0;
-  const contentLift = columnLift + compactRowReturn;
+  const compactRowReturn = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mk-space-8')) || 0;
+  const contentLift = isTabletResults ? 0 : columnLift + compactRowReturn;
   rowAnimations.get(shell)?.cancel();
   rowButtonAnimations.get(button)?.cancel();
   layoutNodes.forEach(node => {
@@ -1093,14 +1102,10 @@ const closeRow = index => {
     // class reset and leaves the compact row in the expanded coordinates.
     [shellAnimation, buttonAnimation, backdropAnimation, contentMaskAnimation, newContentAnimation, ...layoutAnimations]
       .forEach(animation => animation.cancel());
-    if (skuSmall) {
-      // Keep the SKU at the compact coordinate through the class reset. The
-      // first and third columns already animate to their compact offsets.
-      item.classList.remove('is-open', 'is-closing', 'is-sku-returning');
-      const compactSkuTransform = skuSmall ? getComputedStyle(skuSmall).transform : '';
-      item.classList.add('is-open', 'is-closing', 'is-sku-returning');
-      skuSmall.style.transform = compactSkuTransform;
-    }
+    // The compact CSS contract restores the SKU coordinate when the open
+    // state is removed. Do not briefly re-apply the expanded classes here:
+    // that forces the SKU back to the white expanded state and makes the
+    // article appear to disappear during the final animation frame.
     item.classList.remove('is-open', 'is-closing', 'is-sku-returning', 'is-layout-animating', 'is-collapsing');
     openItems.delete(index);
     shell.classList.remove('is-open-shell');
@@ -1144,7 +1149,7 @@ const closeRow = index => {
       backdrop.style.transform = 'none';
       backdrop.style.height = `${backdropTo}px`;
       backdrop.dataset.collapsed = 'true';
-      window.setTimeout(finalizeClosedRow, accordionDuration);
+      finalizeClosedRow();
     }
   };
   contentMaskAnimation.onfinish = contentMaskAnimation.oncancel = () => {

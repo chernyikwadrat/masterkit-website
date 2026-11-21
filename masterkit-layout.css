@@ -101,7 +101,7 @@ body { min-width: 320px; overflow-x: hidden; }
 
   .dealer-row {
     grid-template-columns: 1fr 1fr;
-    gap: var(--mk-space-2);
+    gap: var(--mk-space-8);
   }
 
   .dealer-row .city,

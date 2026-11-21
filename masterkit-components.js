@@ -1,14 +1,23 @@
 /* Shared behavior for reusable MasterKit components. */
 (function () {
-  var motionDuration = 360;
-  var motionEasing = 'cubic-bezier(0.4, 0, 0.2, 1)';
+  function tokenMilliseconds(name, fallback) {
+    var value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    var parsed = parseFloat(value);
+    if (!Number.isFinite(parsed)) return fallback;
+    return value.endsWith('ms') ? parsed : parsed * 1000;
+  }
+
+  function motionEasing(open) {
+    var token = '--mk-ease-accordion-close';
+    return getComputedStyle(document.documentElement).getPropertyValue(token).trim() || 'linear';
+  }
 
   function prefersReducedMotion() {
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
   function setDisclosureIcon(trigger, isOpen) {
-    var disclosure = trigger.querySelector('.mk-disclosure, .home-disclosure, .warranty-benefit-icon, .warranty-faq-icon');
+    var disclosure = trigger.querySelector('.mk-disclosure-icon, .mk-disclosure, .home-disclosure');
     if (!disclosure) return;
     disclosure.classList.add('mk-disclosure-icon');
     disclosure.textContent = '+';
@@ -26,11 +35,12 @@
     stopPanelTransition(panel);
     panel.style.transition = '';
     panel.style.overflow = '';
+    panel.style.minHeight = panel._mkPanelMinHeight || '';
     panel.style.height = open ? 'auto' : '0px';
     panel.hidden = !open;
   }
 
-  function setPanelState(panel, open, immediate) {
+  function setPanelState(panel, open, immediate, onStart) {
     if (!panel) return;
     panel.classList.add('mk-disclosure-panel');
     stopPanelTransition(panel);
@@ -43,6 +53,7 @@
         top: computed.paddingTop,
         bottom: computed.paddingBottom
       };
+      panel._mkPanelMinHeight = computed.minHeight;
     }
 
     if (!open && panel.hidden && panel.getBoundingClientRect().height === 0) {
@@ -54,36 +65,46 @@
     }
 
     var instant = immediate || prefersReducedMotion();
+    var noFade = panel.classList.contains('mk-disclosure-panel--no-fade');
+    var motionDuration = tokenMilliseconds('--mk-motion-accordion', 360);
+    var fastDuration = tokenMilliseconds('--mk-motion-fast', 200);
+    var easing = motionEasing(open);
+    var currentHeight = panel.getBoundingClientRect().height;
     panel.hidden = false;
     panel.style.overflow = 'hidden';
+    panel.style.minHeight = '0px';
     if (open) {
       panel.style.paddingTop = panel._mkPanelPadding.top;
       panel.style.paddingBottom = panel._mkPanelPadding.bottom;
     }
+    if (onStart) onStart();
 
     if (instant) {
       panel.style.transition = 'none';
+      panel.style.minHeight = panel._mkPanelMinHeight || '';
       panel.style.height = open ? 'auto' : '0px';
-      panel.style.opacity = open ? '1' : '0';
+      panel.style.opacity = noFade ? '1' : (open ? '1' : '0');
       panel.style.paddingTop = open ? panel._mkPanelPadding.top : '0px';
       panel.style.paddingBottom = open ? panel._mkPanelPadding.bottom : '0px';
       panel.hidden = !open;
       return;
     }
 
-    var currentHeight = panel.getBoundingClientRect().height;
-    var targetHeight = open ? panel.scrollHeight : 0;
+    var minimumHeight = parseFloat(panel._mkPanelMinHeight) || 0;
+    var targetHeight = open ? Math.max(panel.scrollHeight, minimumHeight) : 0;
     panel.style.transition = 'none';
     panel.style.height = currentHeight + 'px';
-    panel.style.opacity = open ? '0' : '1';
+    panel.style.opacity = noFade ? '1' : (open ? '0' : '1');
 
-    requestAnimationFrame(function () {
-      panel.style.transition = 'height ' + motionDuration + 'ms ' + motionEasing + ', padding ' + motionDuration + 'ms ' + motionEasing + ', opacity 220ms ease';
+    var startTransition = function () {
+      panel.style.transition = 'height ' + motionDuration + 'ms ' + easing + ', padding ' + motionDuration + 'ms ' + easing + (noFade ? '' : ', opacity ' + fastDuration + 'ms ease');
       panel.style.height = targetHeight + 'px';
       panel.style.paddingTop = open ? panel._mkPanelPadding.top : '0px';
       panel.style.paddingBottom = open ? panel._mkPanelPadding.bottom : '0px';
-      panel.style.opacity = open ? '1' : '0';
-    });
+      panel.style.opacity = noFade ? '1' : (open ? '1' : '0');
+    };
+    void panel.offsetHeight;
+    requestAnimationFrame(startTransition);
 
     panel._mkTransitionEnd = function (event) {
       if (event.propertyName !== 'height') return;
@@ -104,6 +125,7 @@
 
   function setNativeDetailsState(details, panel, open, immediate) {
     if (!details || !panel) return;
+    var motionDuration = tokenMilliseconds('--mk-motion-accordion', 360);
     if (details._mkCloseTimer) window.clearTimeout(details._mkCloseTimer);
     details._mkCloseTimer = null;
 
@@ -201,7 +223,7 @@
   function bindNativeDetails() {
     document.querySelectorAll('.accordion details').forEach(function (details, index) {
       var summary = details.querySelector(':scope > summary');
-      var panel = details.querySelector(':scope > p');
+      var panel = details.querySelector(':scope > .mk-disclosure-panel') || details.querySelector(':scope > p');
       if (!summary || !panel) return;
 
       details.classList.add('mk-details');
@@ -210,7 +232,8 @@
       summary.setAttribute('aria-expanded', String(details.open));
       details.classList.toggle('is-open', summary.getAttribute('aria-expanded') === 'true');
       setPanelState(panel, summary.getAttribute('aria-expanded') === 'true', true);
-      var immediate = details.parentElement && details.parentElement.hasAttribute('data-mk-accordion-immediate');
+      var group = details.parentElement;
+      var immediate = group && group.hasAttribute('data-mk-accordion-immediate');
 
       summary.addEventListener('click', function (event) {
         event.preventDefault();
@@ -220,7 +243,7 @@
         group.querySelectorAll(':scope > details').forEach(function (otherDetails) {
           if (otherDetails === details) return;
           var otherSummary = otherDetails.querySelector(':scope > summary');
-          var otherPanel = otherDetails.querySelector(':scope > p');
+          var otherPanel = otherDetails.querySelector(':scope > .mk-disclosure-panel') || otherDetails.querySelector(':scope > p');
           if (otherSummary && otherPanel) {
             otherSummary.setAttribute('aria-expanded', 'false');
             otherDetails.classList.remove('is-open');
@@ -256,7 +279,9 @@
     });
 
     document.querySelectorAll('.home-page .home-club-top.accordion').forEach(function (group) {
-      if (prefersReducedMotion()) return;
+      var desktopQuery = window.matchMedia('(min-width: 1024px)');
+      var initialTimer = null;
+      var intervalTimer = null;
       var interval = parseCssTime(window.getComputedStyle(group).getPropertyValue('--mk-motion-club-accordion-interval'));
       var details = Array.prototype.slice.call(group.querySelectorAll(':scope > details'));
       if (!interval || details.length < 2) return;
@@ -270,8 +295,28 @@
         if (nextSummary) nextSummary.click();
       }
 
-      window.setTimeout(rotateClubAccordion, 0);
-      group._mkClubAccordionTimer = window.setInterval(rotateClubAccordion, interval);
+      function stopClubAccordion() {
+        if (initialTimer) window.clearTimeout(initialTimer);
+        if (intervalTimer) window.clearInterval(intervalTimer);
+        initialTimer = null;
+        intervalTimer = null;
+        group._mkClubAccordionTimer = null;
+      }
+
+      function startClubAccordion() {
+        if (!desktopQuery.matches || prefersReducedMotion()) return;
+        initialTimer = window.setTimeout(rotateClubAccordion, 0);
+        intervalTimer = window.setInterval(rotateClubAccordion, interval);
+        group._mkClubAccordionTimer = intervalTimer;
+      }
+
+      function syncClubAccordion() {
+        stopClubAccordion();
+        startClubAccordion();
+      }
+
+      syncClubAccordion();
+      desktopQuery.addEventListener('change', syncClubAccordion);
     });
   }
 
@@ -281,9 +326,31 @@
     });
   }
 
+  function bindTagLabels(root) {
+    (root || document).querySelectorAll('.mk-tag, .search-mode-tag').forEach(function (tag) {
+      if (tag.querySelector(':scope > .mk-tag__label')) return;
+      var text = Array.from(tag.childNodes).filter(function (node) {
+        return node.nodeType === Node.TEXT_NODE && node.textContent.trim();
+      });
+      if (!text.length) return;
+      var label = document.createElement('span');
+      label.className = 'mk-tag__label';
+      text.forEach(function (node) { label.appendChild(node); });
+      tag.appendChild(label);
+    });
+  }
+
   addCompatibilityClass('.home-button, .home-catalog-link, .home-club-link, .cta-search button', 'mk-button');
   addCompatibilityClass('.tag', 'mk-tag');
-  addCompatibilityClass('.home-news-card, .news-feature, .news-tile, .related-card, .partner-card, .contact-card, .market-card, .map-card, .warranty-card, .promo-callout', 'mk-card');
+  bindTagLabels();
+  new MutationObserver(function (mutations) {
+    mutations.forEach(function (mutation) {
+      mutation.addedNodes.forEach(function (node) {
+        if (node.nodeType === Node.ELEMENT_NODE) bindTagLabels(node);
+      });
+    });
+  }).observe(document.body, { childList: true, subtree: true });
+  addCompatibilityClass('.home-news-card, .news-feature, .news-tile, .related-card, .partner-card, .contact-card, .market-card, .warranty-card, .promo-callout', 'mk-card');
 
   bindNativeDetails();
   bindDisclosureGroup({
@@ -296,6 +363,7 @@
 
   window.MasterKitComponents = {
     bindDisclosureGroup: bindDisclosureGroup,
+    bindNativeDetails: bindNativeDetails,
     setPanelState: setPanelState,
     addCompatibilityClass: addCompatibilityClass
   };

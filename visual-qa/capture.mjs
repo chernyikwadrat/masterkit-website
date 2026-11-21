@@ -160,15 +160,21 @@ async function waitForPageSettled(page) {
 
 const interactiveStates = {
   home: [
+    { name: 'header-about-open', selector: '.mk-nav a[href="masterkit-about.html"]', action: 'hover', desktopOnly: true, wait: 200 },
+    { name: 'header-about-panel-hover', selector: '.mk-mega-menu', action: 'hover', desktopOnly: true, wait: 200 },
+    { name: 'header-about-link-hover', selector: '.mk-menu-links a', action: 'hover', desktopOnly: true, wait: 100 },
+    { name: 'header-products-open', selector: '.mk-nav a[href="catalog-groups.third.html"]', action: 'hover', desktopOnly: true, wait: 200 },
     { name: 'accordion-open', selector: '.home-accordion:nth-child(2) .home-accordion-trigger', action: 'click' },
     { name: 'club-status-open', selector: '.home-club-status:nth-child(1) .home-club-status-trigger', action: 'click' },
+    { name: 'mobile-menu-open', selector: '.mk-menu-toggle', action: 'click' },
+    { name: 'mobile-menu-closed', selector: '.mk-menu-toggle', action: 'click' },
   ],
   about: [
     { name: 'quality-details-open', selector: '.accordion details:nth-child(2) summary', action: 'click' },
   ],
   warranty: [
     { name: 'benefit-open', selector: '.warranty-benefit:not(.is-open) .warranty-benefit-trigger', action: 'click' },
-    { name: 'faq-open', selector: '.warranty-faq-item:not(.is-open) .warranty-faq-trigger', action: 'click' },
+    { name: 'faq-open', selector: '.warranty-faq-list details:not([open]) summary', action: 'click' },
   ],
   dealers: [
     { name: 'search-filtered', selector: '#dealer-search-input', action: 'fill', value: 'Москва' },
@@ -181,11 +187,13 @@ const interactiveStates = {
 async function captureInteractiveStates(page, slug, viewport) {
   const captures = [];
   for (const state of interactiveStates[slug] || []) {
+    if (state.desktopOnly && viewport.width < 1024) continue;
     const locator = page.locator(state.selector).first();
-    if (await locator.count() === 0) continue;
+    if (await locator.count() === 0 || !await locator.isVisible()) continue;
     if (state.action === 'fill') await locator.fill(state.value);
+    else if (state.action === 'hover') await locator.hover();
     else await locator.click();
-    await page.waitForTimeout(150);
+    await page.waitForTimeout(state.wait || 150);
     const screenshotPath = path.join(outputDir, `${slug}-${viewport.name}-${state.name}.png`);
     await page.screenshot({ path: screenshotPath, fullPage: true });
     captures.push({ name: state.name, screenshotPath });

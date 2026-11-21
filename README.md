@@ -30,6 +30,8 @@ npx serve .
 - `masterkit-*.js`, `catalog-*.js` — клиентские сценарии;
 - `assets/`, `fonts/`, `group-part-images/`, `masterkit-parts-images/` — изображения и шрифты.
 
+Правила адаптации иерархических таблиц зафиксированы в [`.design/masterkit/TABLE-ADAPTATION-RULES.md`](.design/masterkit/TABLE-ADAPTATION-RULES.md).
+
 ## Публикация
 
 Vercel публикует репозиторий как статический сайт. `vercel.json` направляет корневой адрес на существующую главную страницу, поэтому разметка страниц не дублируется и не меняется.
