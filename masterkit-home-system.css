@@ -937,7 +937,7 @@ body.home-page .home-news-card .copy > .mk-card__meta {
   .home-page .home-hero-search-group { width: 100%; margin-top: auto; gap: var(--mk-search-content-gap); }
   .home-page .home-hero-search { margin-top: var(--mk-space-0); grid-template-columns: minmax(0, 1fr); }
   .home-page .home-hero-search .home-button { width: auto; min-width: var(--mk-space-0); height: var(--mk-control-height-mobile); padding-block: var(--mk-button-padding-block-mobile); padding-inline: var(--mk-space-16); font-size: var(--mk-type-body-size); }
-  .home-page .home-hero-filters { align-items: center; margin-top: var(--mk-space-0); flex-wrap: nowrap; overflow-x: auto; padding-bottom: var(--mk-scroll-padding-block-end); }
+  .home-page .home-hero-filters { align-items: center; gap: var(--mk-space-16); margin-top: var(--mk-space-0); flex-wrap: nowrap; overflow-x: auto; padding-bottom: var(--mk-scroll-padding-block-end); }
 
   .home-page .home-catalog,
   .home-page .home-about,

@@ -169,9 +169,9 @@
   }
 
   function getNativeDetailsSwitchDelay(group, immediate) {
-    if (immediate || prefersReducedMotion() || !group || !group.classList.contains('home-club-top')) return 0;
-    var styles = window.getComputedStyle(group);
-    return parseCssTime(styles.getPropertyValue('--mk-motion-accordion-close-lead'));
+    /* Native details groups share the same open/close path. The club accordion
+       must not wait for a page-specific lead before opening the next panel. */
+    return 0;
   }
 
   function clearNativeDetailsSwitchDelay(group) {

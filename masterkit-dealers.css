@@ -35,6 +35,62 @@
 .dealers-page main { row-gap: 0; }
 .dealer-directory { scroll-margin-top: calc(var(--mk-header-height) + var(--mk-space-16)); padding: 0 0 var(--mk-space-64); background: var(--mk-color-paper); }
 .dealers-page .dealer-list { padding: 0; }
+.dealers-page .dealer-table-wrap { max-height: none; overflow: visible; }
+.dealers-page .dealer-city-table-header > td {
+  padding: var(--mk-space-8) var(--mk-page-gutter);
+  border-top: var(--mk-border-thin);
+  background: var(--mk-color-paper);
+}
+.dealers-page .dealer-city-table__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mk-space-16);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--mk-color-muted-strong);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.dealers-page .dealer-city-table-header.is-open .dealer-city-table__trigger { color: var(--mk-ink); }
+.dealers-page .dealer-city-table__trigger--cell .compat-group-disclosure { display: none; }
+.dealers-page .dealer-city-table__trigger:not(.dealer-city-table__trigger--cell) .compat-group-disclosure {
+  display: grid;
+  opacity: 1;
+  transform: scale(1);
+}
+.dealers-page .dealer-table.mk-machine-row__table tr[data-showcase-group] > td,
+.dealers-page .dealer-table.mk-machine-row__table tr[data-showcase-group] > td.compat-group {
+  padding-block: var(--mk-space-8);
+  vertical-align: middle;
+}
+.dealers-page .dealer-table.mk-machine-row__table tr[data-showcase-group] > td.compat-group-0 {
+  vertical-align: top;
+}
+.dealers-page .dealer-table.mk-machine-row__table tr.brand-start[data-showcase-group] > td,
+.dealers-page .dealer-table.mk-machine-row__table tr.brand-start[data-showcase-group] > td.compat-group {
+  padding-top: var(--mk-space-8);
+  padding-bottom: var(--mk-space-8);
+}
+.dealers-page .dealer-table.mk-machine-row__table .compat-brand-block:first-of-type > tr:first-child.compat-group-collapsed[data-showcase-group] > td {
+  padding-top: var(--mk-space-8);
+  padding-bottom: var(--mk-space-8);
+}
+.dealers-page .dealer-city-table__trigger--cell { justify-content: flex-start; }
+.dealers-page .dealer-city-table__trigger--cell .compat-group-disclosure { margin-inline-start: auto; }
+.dealers-page .dealer-table tr > td,
+.dealers-page .dealer-table tr > td.compat-group { padding: var(--mk-space-8) var(--mk-page-gutter); vertical-align: middle; }
+.dealers-page .dealer-table tr > td.compat-data { vertical-align: middle; }
+.dealers-page .dealer-table td[data-col="5"] { position: relative; }
+.dealers-page .dealer-table .mk-machine-row__toggle { position: absolute; inset-inline-end: var(--mk-page-gutter); inset-block-start: 50%; transform: translateY(-50%); }
+.dealers-page .dealer-table .compat-group-open-row > td,
+.dealers-page .dealer-table .compat-group-open-row > td.compat-group { padding-block: var(--mk-space-8); background: transparent; }
+.dealers-page .dealer-table tr[data-dealer-group]:hover > td:not(.compat-group-0),
+.dealers-page .dealer-table tr[data-dealer-group]:focus-visible > td:not(.compat-group-0) { background: var(--mk-color-surface-hover); }
+.dealers-page .dealer-table-hover-band { display: none; }
 .dealer-empty { padding: var(--mk-space-48) 0; border-top: var(--mk-border-thin); }
 .dealer-empty h3 { margin: 0 0 var(--mk-space-12); }
 .dealer-empty > p:not(.dealer-empty-kicker) { max-width: 34rem; margin: 0; color: var(--mk-color-muted-strong); }

@@ -125,6 +125,10 @@
   --mk-search-skip-padding-x: 14px;
   --mk-search-icon-size: 24px;
   --mk-search-tag-gap: 4px;
+  --mk-search-mode-tab-height-mobile: var(--mk-control-height);
+  --mk-search-mode-tab-padding-inline-mobile: var(--mk-space-32);
+  --mk-search-mode-tab-font-size-mobile: var(--mk-type-heading-3-size);
+  --mk-search-mode-tab-line-mobile: var(--mk-type-heading-3-line);
   --mk-search-thumb-padding: 3px;
   --mk-search-suggestions-offset: 24px;
   --mk-search-suggestion-column: 40px;
@@ -215,7 +219,6 @@
   --mk-type-heading-1-line: .85;
   --mk-type-heading-1-mobile-size: var(--mk-type-display-tablet-size);
   --mk-type-heading-1-mobile-line: var(--mk-type-display-tablet-line);
-  --mk-type-home-hero-mobile-size: calc(var(--mk-type-heading-1-mobile-size) + var(--mk-space-8));
   --mk-type-heading-2-size: clamp(1.8rem, 3vw, 3rem);
   --mk-type-heading-2-line: .9;
   --mk-type-heading-2-mobile-size: calc(var(--mk-type-display-tablet-size) * .8);
@@ -350,6 +353,11 @@
   --mk-focus-width: 2px;
   --mk-focus-offset: 3px;
   --mk-motion-fast: .2s;
+  --mk-motion-page-loader: .28s;
+  --mk-motion-page-loader-spin: 1s;
+  --mk-page-loader-size: 24px;
+  --mk-page-loader-border-width: 1px;
+  --mk-page-loader-z-index: 10000;
   --mk-ease-accordion: cubic-bezier(.4, 0, .2, 1);
   --mk-ease-accordion-close: cubic-bezier(.42, 0, .58, 1);
   --mk-motion-none: 0s;
@@ -461,6 +469,9 @@
   --mk-header-chevron-size: var(--mk-space-12);
   --mk-header-search-icon-size: .875rem;
   --mk-header-mobile-logo-size: var(--mk-space-24);
+  --mk-header-mobile-logo-width: var(--mk-space-32);
+  --mk-header-mobile-logo-height: var(--mk-space-40);
+  --mk-header-mobile-search-icon-size: var(--mk-space-24);
   --mk-header-mobile-action-size: var(--mk-control-height-mobile);
   --mk-header-mobile-menu-offset: var(--mk-header-height-mobile);
   --mk-header-mobile-menu-padding: var(--mk-space-24);
@@ -510,6 +521,10 @@
   --mk-club-height: 100vh;
   --mk-card-min-height: clamp(20rem, 44.444vh, 30rem);
   --mk-home-news-card-min-height: clamp(24rem, 56vh, 36rem);
+  --mk-home-news-card-width-mobile: calc(100% - var(--mk-space-48));
+  --mk-home-news-card-height-mobile: 360px;
+  --mk-home-news-subscribe-top-gap-mobile: var(--mk-space-32);
+  --mk-home-news-subscribe-bottom-gap-mobile: var(--mk-space-16);
   --mk-news-card-image-height: clamp(5rem, 6.944vh, 6.25rem);
   --mk-news-card-hover-image-height: var(--mk-space-96);
   --mk-media-inline-size: clamp(12rem, 15.9vw, 14.3125rem);

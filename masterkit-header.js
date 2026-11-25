@@ -1,3 +1,44 @@
+/* Keep the first viewport visually stable while the shared fonts and visible
+   images settle. The timeout is a safety net for offline or slow assets. */
+(function () {
+  ['fonts/Stapel_VF.woff', 'assets/fonts/Stapel_Semi-Expanded-Medium.ttf'].forEach(href => {
+    if (document.querySelector(`link[rel="preload"][href="${href}"]`)) return;
+    const link = document.createElement('link');
+    link.rel = 'preload';
+    link.as = 'font';
+    link.type = href.endsWith('.woff') ? 'font/woff' : 'font/ttf';
+    link.crossOrigin = 'anonymous';
+    link.href = href;
+    document.head.append(link);
+  });
+
+  const loadImage = image => {
+    if (image.complete && image.naturalWidth > 0) return Promise.resolve();
+    return new Promise(resolve => {
+      image.addEventListener('load', resolve, { once: true });
+      image.addEventListener('error', resolve, { once: true });
+    });
+  };
+
+  const visibleImages = [...document.images].filter(image => {
+    const rect = image.getBoundingClientRect();
+    return rect.top < window.innerHeight * 1.25 && rect.bottom > -window.innerHeight * .1;
+  });
+  const fontReady = document.fonts
+    ? Promise.all([
+        document.fonts.load('500 1em "Stapel Variable"'),
+        document.fonts.load('500 1em "Stapel Semi Expanded"'),
+        document.fonts.ready
+      ])
+    : Promise.resolve();
+  const firstViewportReady = Promise.all([fontReady, ...visibleImages.map(loadImage)]);
+  const safetyTimeout = new Promise(resolve => window.setTimeout(resolve, 1800));
+
+  Promise.race([firstViewportReady, safetyTimeout]).then(() => {
+    document.body.classList.add('mk-fonts-ready');
+  });
+})();
+
 /* Shared responsive behavior for the canonical .mk-topbar. */
 (function () {
   const mobileBreakpoint = window.matchMedia('(max-width: 1023px)');

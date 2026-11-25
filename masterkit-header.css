@@ -1,3 +1,50 @@
+/* The shared shell stays covered until the first viewport fonts and images are ready. */
+body::before,
+body::after {
+  position: fixed;
+  z-index: var(--mk-page-loader-z-index);
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--mk-motion-page-loader) var(--mk-ease-page-transition), visibility 0s linear 0s;
+}
+
+body::before {
+  content: '';
+  inset: 0;
+  background: var(--mk-color-paper);
+}
+
+body::after {
+  content: '';
+  inset: 50% auto auto 50%;
+  width: var(--mk-page-loader-size);
+  height: var(--mk-page-loader-size);
+  border: var(--mk-page-loader-border-width) solid var(--mk-color-line);
+  border-top-color: var(--mk-color-red);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: mk-page-loader-spin var(--mk-motion-page-loader-spin) linear infinite;
+}
+
+body.mk-fonts-ready::before,
+body.mk-fonts-ready::after {
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition-delay: 0s, var(--mk-motion-page-loader);
+}
+
+@keyframes mk-page-loader-spin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after { transition-duration: var(--mk-motion-none); }
+  body::after { animation: none; }
+}
+
 /* Canonical closed header. The only visual modes are the white surface and
  * .on-dark when the same component sits over an image. */
 .mk-topbar {
@@ -556,12 +603,55 @@ body.mk-mobile-menu-open {
 }
 
 @media (max-width: 650px) {
+  html body:not(.home-page) .mk-topbar .mk-search img,
+  html body.home-page .mk-topbar .mk-search img {
+    width: var(--mk-header-mobile-search-icon-size);
+    height: var(--mk-header-mobile-search-icon-size);
+    transform: none;
+  }
+
+  html body:not(.home-page) .mk-topbar .mk-logo,
+  html body.home-page .mk-topbar .mk-logo {
+    flex-basis: var(--mk-header-mobile-logo-width);
+    width: var(--mk-header-mobile-logo-width);
+    height: var(--mk-header-mobile-logo-height);
+  }
+
+  html body:not(.home-page) .mk-topbar .mk-logo img,
+  html body.home-page .mk-topbar .mk-logo img {
+    display: none;
+  }
+
+  .mk-topbar .mk-logo::before {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: var(--mk-red);
+    content: "";
+    -webkit-mask-image: url("assets/figma/logo-mobile.svg");
+    mask-image: url("assets/figma/logo-mobile.svg");
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+  }
+
+  .mk-topbar.on-dark .mk-logo::before {
+    background-color: var(--mk-white);
+  }
+
   html body:not(.home-page) > .mk-topbar {
     background: var(--mk-white);
     color: var(--mk-ink);
     min-height: var(--mk-header-height-mobile);
     height: var(--mk-header-height-mobile);
-    padding: var(--mk-space-16) var(--mk-page-gutter);
+    padding: var(--mk-space-8) var(--mk-space-16);
+  }
+
+  html body.home-page .mk-topbar {
+    padding: var(--mk-space-8) var(--mk-space-16);
   }
 
   body:not(.home-page) > .mk-topbar {
