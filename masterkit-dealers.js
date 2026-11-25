@@ -104,19 +104,22 @@
   const demoDealers = baseDemoLocations.flatMap(([city, region, address, latitude, longitude], cityIndex) => {
     const brandCount = (cityIndex % networkDefinitions.length) + 1;
     return networkDefinitions.slice(0, brandCount).map((network, brandIndex) => {
-      const [latitudeOffset, longitudeOffset] = branchOffsets[(cityIndex + brandIndex) % branchOffsets.length];
-      return {
-        id: `dealer-${cityIndex + 1}-${brandIndex + 1}`,
-        name: network.name,
-        city,
-        region,
-        address: `${address}, точка продаж ${brandIndex + 1}`,
-        website: network.website,
-        type: brandIndex > 0 && brandIndex % 5 === 0 ? 'Розничные' : 'Оптовые',
-        coordinates: [latitude + latitudeOffset, longitude + longitudeOffset],
-        source: 'demo'
-      };
-    });
+      const storeCount = ((cityIndex + brandIndex) % 3) + 1;
+      return Array.from({ length: storeCount }, (_, storeIndex) => {
+        const [latitudeOffset, longitudeOffset] = branchOffsets[(cityIndex + brandIndex + storeIndex) % branchOffsets.length];
+        return {
+          id: `dealer-${cityIndex + 1}-${brandIndex + 1}-${storeIndex + 1}`,
+          name: network.name,
+          city,
+          region,
+          address: `${address}, точка продаж ${storeIndex + 1}`,
+          website: network.website,
+          type: brandIndex > 0 && brandIndex % 5 === 0 ? 'Розничные' : 'Оптовые',
+          coordinates: [latitude + latitudeOffset, longitude + longitudeOffset],
+          source: 'demo'
+        };
+      });
+    }).flat();
   });
   const initialQuery = new URLSearchParams(window.location.search).get('q') || '';
   const state = { query: initialQuery, type: 'Оптовые', limit: 3, openDealerId: null };
@@ -129,6 +132,7 @@
   const listCta = document.querySelector('#dealer-list-cta');
   const loadMore = document.querySelector('#dealer-load-more');
   const searchModes = document.querySelector('.dealer-search-modes');
+  let hoveredDealerRow = null;
   if (!input || !form || !list || !empty || !reset || !listCta) return;
 
   input.value = initialQuery;
@@ -146,6 +150,14 @@
 
   const escapeHtml = (value) => String(value).replace(/[&<>'"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
   const normalize = (value) => String(value || '').trim().toLocaleLowerCase('ru');
+  const pluralize = (count, one, few, many) => {
+    const mod10 = count % 10;
+    const mod100 = count % 100;
+    if (mod10 === 1 && mod100 !== 11) return one;
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return few;
+    return many;
+  };
+  const countLabel = (count, one, few, many) => `${count} ${pluralize(count, one, few, many)}`;
   const matches = (dealer) => {
     const typeMatch = dealer.type === state.type;
     const query = normalize(state.query);
@@ -207,21 +219,44 @@
     syncOpenMapMarkers(filteredDealers());
   };
 
-  const dealerDetail = (network) => {
-    const firstDealer = network.dealers[0];
-    return `<div class="body mk-dealer-result__details" role="group" aria-label="Адреса сети ${escapeHtml(network.name)} в городе ${escapeHtml(firstDealer.city)}"><div class="mk-dealer-result__address"><a class="mk-dealer-result__map-link" href="#map" data-map-dealer-id="${escapeHtml(firstDealer.id)}">Адреса магазинов</a></div><div class="mk-dealer-result__contact"><a href="mailto:info@masterkit.ru">info@masterkit.ru</a><a href="tel:+78005000519">+7 (800) 505 05 19</a></div></div>`;
+  const dealerTableRow = ({city, network, dealer, cityRowSpan, networkRowSpan, cityStart, networkStart, isOpen}) => {
+    const groupClass = [
+      'mk-machine-row',
+      'mk-machine-row--detail',
+      networkStart ? (isOpen ? 'compat-group-open compat-group-open-row' : 'compat-group-collapsed') : isOpen ? 'compat-group-open-row' : '',
+      cityStart ? 'brand-start' : '',
+      isOpen && networkStart && !dealer ? 'compat-group-end' : ''
+    ].filter(Boolean).join(' ');
+    const cityCell = cityStart ? `<td class="compat-group compat-group-0" rowspan="${cityRowSpan}" data-label="Город"><span class="compat-sticky-label">${escapeHtml(city)}</span></td>` : '';
+    const networkCell = networkStart ? `<td class="compat-group compat-group-1" rowspan="${networkRowSpan}" data-label="Сеть"><span class="compat-sticky-label mk-dealer-table__network">${escapeHtml(network.name)} <span class="mk-dealer-result__network-count label">${countLabel(network.dealers.length, 'точка', 'точки', 'точек')}</span></span></td>` : '';
+    const address = dealer
+      ? `<a class="mk-dealer-result__map-link" href="#map" data-map-dealer-id="${escapeHtml(dealer.id)}">${escapeHtml(dealer.address)}</a>`
+      : `<span class="mk-dealer-table__preview">${countLabel(network.dealers.length, 'адрес', 'адреса', 'адресов')} — нажмите, чтобы раскрыть</span>`;
+    const website = networkStart ? `<td class="compat-data" data-col="3" rowspan="${networkRowSpan}"><a class="mk-dealer-result__website" href="https://${escapeHtml(network.website)}" target="_blank" rel="noreferrer">${escapeHtml(network.website)}</a></td>` : '';
+    const toggle = networkStart ? `<button class="mk-machine-row__toggle compat-group-toggle" type="button" data-dealer-open="${escapeHtml(network.id)}" aria-expanded="${isOpen}" aria-label="${isOpen ? 'Свернуть' : 'Раскрыть'} ${escapeHtml(network.name)}"><span class="mk-machine-row__disclosure compat-group-disclosure mk-disclosure" aria-hidden="true"></span></button>` : '';
+    return `<tr tabindex="0" class="${groupClass}" data-showcase-group="${escapeHtml(network.id)}" data-dealer-group="${escapeHtml(network.id)}" data-dealer-city="${escapeHtml(city)}">${cityCell}${networkCell}<td class="compat-data" data-col="2" data-label="Адрес">${address}</td>${website}<td class="compat-data" data-col="4">${toggle}</td></tr>`;
   };
-  const dealerResultRow = (network, city, showCity) => {
-    const isOpen = state.openDealerId === network.id;
-    const showRowCity = showCity || isOpen;
-    return `<article class="mk-dealer-result${showCity ? ' mk-dealer-result--group-start' : ''}${isOpen ? ' is-open' : ''}" data-dealer-id="${escapeHtml(network.id)}" data-dealer-city="${escapeHtml(city)}"><button class="mk-disclosure-trigger body mk-dealer-result__trigger" type="button" data-dealer-open="${escapeHtml(network.id)}" aria-controls="dealer-detail-${escapeHtml(network.id)}" aria-expanded="${isOpen}"><span class="mk-dealer-result__city">${showRowCity ? escapeHtml(city) : '<span aria-hidden="true">&nbsp;</span>'}</span><span class="mk-dealer-result__name">${escapeHtml(network.name)}</span><span class="mk-disclosure-icon" aria-hidden="true">${isOpen ? '−' : '+'}</span></button><div class="mk-disclosure-panel mk-disclosure-panel--no-fade mk-dealer-result__details-row" id="dealer-detail-${escapeHtml(network.id)}"${isOpen ? '' : ' hidden'} aria-hidden="${!isOpen}">${dealerDetail(network)}</div><a class="body mk-dealer-result__website" href="https://${escapeHtml(network.website)}" target="_blank" rel="noreferrer">${escapeHtml(network.website)}</a></article>`;
+  const dealerTable = (groups) => {
+    const cityRows = groups.map((group) => {
+      const cityRowSpan = group.networks.reduce((total, network) => total + (state.openDealerId === network.id ? network.dealers.length : 1), 0);
+      const rows = [];
+      let cityStart = true;
+      group.networks.forEach((network) => {
+        const isOpen = state.openDealerId === network.id;
+        const visibleDealers = isOpen ? network.dealers : [null];
+        visibleDealers.forEach((dealer, index) => {
+          rows.push(dealerTableRow({ city: group.city, network, dealer, cityRowSpan, networkRowSpan: visibleDealers.length, cityStart, networkStart: index === 0, isOpen }));
+          cityStart = false;
+        });
+      });
+      return `<tbody class="compat-brand-block" data-brand="${escapeHtml(group.city)}">${rows.join('')}</tbody>`;
+    }).join('');
+    return `<div class="mk-machine-row-showcase__details-table dealer-table-wrap"><span class="mk-machine-row-showcase__hover-band dealer-table-hover-band" aria-hidden="true"></span><table class="compat-table mk-machine-row__table dealer-table" aria-label="Список точек продаж"><colgroup><col><col><col><col><col></colgroup>${cityRows}</table></div>`;
   };
   const renderList = (groups) => {
     const visibleNetworks = groups.flatMap((group) => group.networks);
     if (state.openDealerId && !visibleNetworks.some((network) => network.id === state.openDealerId)) state.openDealerId = null;
-    list.innerHTML = groups.length
-      ? groups.map((group) => `<section class="dealer-city-group" aria-label="Точки продаж в городе ${escapeHtml(group.city)}"><div class="dealer-results">${group.networks.map((network, index) => dealerResultRow(network, group.city, index === 0)).join('')}</div></section>`).join('')
-      : '';
+    list.innerHTML = groups.length ? dealerTable(groups) : '';
     const hasResults = visibleNetworks.length > 0;
     list.hidden = !hasResults;
     empty.hidden = hasResults;
@@ -265,41 +300,9 @@
     input.focus();
   });
   loadMore?.addEventListener('click', () => {
-    state.limit = Number.POSITIVE_INFINITY;
+    state.limit += 3;
     render();
-    loadMore.hidden = true;
   });
-  const setDealerRowState = (item, isOpen) => {
-    const detailRow = item.querySelector('.mk-dealer-result__details-row');
-    const panel = detailRow;
-    const trigger = item.querySelector('.mk-dealer-result__trigger');
-    const disclosure = trigger?.querySelector('.mk-disclosure-icon');
-    if (!detailRow || !panel || !trigger) return;
-    const syncDisclosure = (open) => {
-      if (!disclosure) return;
-      disclosure.textContent = open ? '−' : '+';
-      disclosure.classList.remove('is-open');
-    };
-    const syncCity = (open) => {
-      const city = item.querySelector('.mk-dealer-result__city');
-      if (!city || item.classList.contains('mk-dealer-result--group-start')) return;
-      city.textContent = open ? item.dataset.dealerCity : '';
-      city.toggleAttribute('aria-hidden', !open);
-    };
-    const open = () => {
-      trigger.setAttribute('aria-expanded', 'true');
-      syncDisclosure(true);
-      syncCity(true);
-      window.MasterKitComponents?.setPanelState(panel, true, false, () => item.classList.add('is-open'));
-    };
-    const close = () => {
-      trigger.setAttribute('aria-expanded', 'false');
-      syncDisclosure(false);
-      syncCity(false);
-      window.MasterKitComponents?.setPanelState(panel, false, false, () => item.classList.remove('is-open'));
-    };
-    if (isOpen) open(); else close();
-  };
   const focusDealerOnMap = (dealerId) => {
     const dealer = demoDealers.find((item) => item.id === dealerId);
     if (!dealer || !openMap) return;
@@ -316,13 +319,29 @@
     }
     const trigger = event.target.closest('[data-dealer-open]');
     if (!trigger) return;
-    const item = trigger.closest('.mk-dealer-result');
     const openingId = trigger.dataset.dealerOpen;
-    const wasOpen = state.openDealerId === openingId;
-    const openItem = list.querySelector('.mk-dealer-result.is-open');
-    if (openItem && openItem !== item) setDealerRowState(openItem, false);
-    state.openDealerId = wasOpen ? null : openingId;
-    setDealerRowState(item, !wasOpen);
+    state.openDealerId = state.openDealerId === openingId ? null : openingId;
+    render();
+  });
+  list.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'touch') return;
+    const row = event.target.closest?.('tr[data-dealer-group]');
+    const tableWrap = event.target.closest?.('.dealer-table-wrap');
+    const hoverBand = tableWrap?.querySelector('.dealer-table-hover-band');
+    if (!row || !tableWrap || !hoverBand) return;
+    hoveredDealerRow?.classList.remove('is-hovered');
+    hoveredDealerRow = row;
+    row.classList.add('is-hovered');
+    const rowRect = row.getBoundingClientRect();
+    const wrapRect = tableWrap.getBoundingClientRect();
+    hoverBand.style.insetBlockStart = `${rowRect.top - wrapRect.top}px`;
+    hoverBand.style.height = `${rowRect.height}px`;
+    hoverBand.classList.add('is-visible');
+  });
+  list.addEventListener('pointerleave', () => {
+    hoveredDealerRow?.classList.remove('is-hovered');
+    hoveredDealerRow = null;
+    list.querySelector('.dealer-table-hover-band')?.classList.remove('is-visible');
   });
   listCta.addEventListener('click', () => document.querySelector('#list')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   render();
