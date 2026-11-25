@@ -27,8 +27,10 @@
   function stopPanelTransition(panel) {
     if (panel._mkTransitionEnd) panel.removeEventListener('transitionend', panel._mkTransitionEnd);
     if (panel._mkTransitionTimer) window.clearTimeout(panel._mkTransitionTimer);
+    if (panel._mkRevealTimer) window.clearTimeout(panel._mkRevealTimer);
     panel._mkTransitionEnd = null;
     panel._mkTransitionTimer = null;
+    panel._mkRevealTimer = null;
   }
 
   function completePanelTransition(panel, open) {
@@ -36,6 +38,7 @@
     panel.style.transition = '';
     panel.style.overflow = '';
     panel.style.minHeight = panel._mkPanelMinHeight || '';
+    panel.style.opacity = open ? '1' : '0';
     panel.style.height = open ? 'auto' : '0px';
     panel.hidden = !open;
   }

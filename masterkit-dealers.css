@@ -11,6 +11,14 @@
 .dealers-page .dealer-search-form { width: 100%; min-width: 0; margin: 0; }
 .dealers-page .dealer-search .search-eyebrow { display: none; }
 .dealer-search-modes { display: flex; gap: var(--mk-space-4); align-items: center; align-self: flex-start; padding-bottom: 0; }
+.dealers-page .dealer-search-modes .search-mode-tag {
+  background: var(--mk-color-surface-control);
+  color: var(--mk-ink);
+}
+.dealers-page .dealer-search-modes .search-mode-tag.is-active {
+  background: var(--mk-ink);
+  color: var(--mk-white);
+}
 .dealers-page .search-input:focus,
 .dealers-page .search-input:focus-visible { outline: 0; box-shadow: none; }
 .dealer-empty-kicker {
@@ -84,12 +92,21 @@
 .dealers-page .dealer-table tr > td,
 .dealers-page .dealer-table tr > td.compat-group { padding: var(--mk-space-8) var(--mk-page-gutter); vertical-align: middle; }
 .dealers-page .dealer-table tr > td.compat-data { vertical-align: middle; }
+.dealers-page .dealer-table tr.compat-group-open-row > td,
+.dealers-page .dealer-table tr.compat-group-open-row > td.compat-group { vertical-align: top; }
+.dealers-page .dealer-table tr.compat-group-open-row > td.compat-data,
+.dealers-page .dealer-table tr.compat-group-open-row > td.compat-group { vertical-align: top; }
+.dealers-page .dealer-table tr.compat-group-open-row .compat-sticky-label {
+  position: static;
+}
 .dealers-page .dealer-table td[data-col="5"] { position: relative; }
 .dealers-page .dealer-table .mk-machine-row__toggle { position: absolute; inset-inline-end: var(--mk-page-gutter); inset-block-start: 50%; transform: translateY(-50%); }
 .dealers-page .dealer-table .compat-group-open-row > td,
 .dealers-page .dealer-table .compat-group-open-row > td.compat-group { padding-block: var(--mk-space-8); background: transparent; }
 .dealers-page .dealer-table tr[data-dealer-group]:hover > td:not(.compat-group-0),
 .dealers-page .dealer-table tr[data-dealer-group]:focus-visible > td:not(.compat-group-0) { background: var(--mk-color-surface-hover); }
+.dealers-page .dealer-table tr.compat-group-open-row:hover > td:not(.compat-group-0),
+.dealers-page .dealer-table tr.compat-group-open-row:focus-visible > td:not(.compat-group-0) { background: transparent; }
 .dealers-page .dealer-table-hover-band { display: none; }
 .dealer-empty { padding: var(--mk-space-48) 0; border-top: var(--mk-border-thin); }
 .dealer-empty h3 { margin: 0 0 var(--mk-space-12); }

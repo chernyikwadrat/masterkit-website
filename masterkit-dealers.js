@@ -239,8 +239,9 @@
       : '';
     const website = networkStart ? `<td class="compat-data" data-col="2" rowspan="${networkRowSpan}"><a class="mk-dealer-result__website" href="https://${escapeHtml(network.website)}" target="_blank" rel="noreferrer">${escapeHtml(network.website)}</a></td>` : '';
     const toggle = networkStart ? `<button class="mk-machine-row__toggle compat-group-toggle" type="button" data-dealer-open="${escapeHtml(network.id)}" aria-expanded="${isOpen}" aria-label="${isOpen ? 'Свернуть' : 'Раскрыть'} ${escapeHtml(network.name)}"><span class="mk-machine-row__disclosure compat-group-disclosure mk-disclosure" aria-hidden="true"></span></button>` : '';
+    const toggleCell = networkStart ? `<td class="compat-data" data-col="5" rowspan="${networkRowSpan}">${toggle}</td>` : '';
     const contactCell = networkStart ? `<td class="compat-data" data-col="3" rowspan="${networkRowSpan}">${contacts}</td>` : '';
-    return `<tr tabindex="0" class="${groupClass}" data-showcase-group="${escapeHtml(network.id)}" data-dealer-group="${escapeHtml(network.id)}" data-dealer-city="${escapeHtml(city)}">${cityCell}${networkCell}${website}${contactCell}<td class="compat-data" data-col="4" data-label="Адрес">${address}</td><td class="compat-data" data-col="5">${toggle}</td></tr>`;
+    return `<tr tabindex="0" class="${groupClass}" data-showcase-group="${escapeHtml(network.id)}" data-dealer-group="${escapeHtml(network.id)}" data-dealer-city="${escapeHtml(city)}">${cityCell}${networkCell}${website}${contactCell}<td class="compat-data" data-col="4" data-label="Адрес">${address}</td>${toggleCell}</tr>`;
   };
   const dealerTable = (groups) => {
     const cityRows = groups.map((group) => {

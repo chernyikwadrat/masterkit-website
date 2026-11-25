@@ -125,10 +125,6 @@
   --mk-search-skip-padding-x: 14px;
   --mk-search-icon-size: 24px;
   --mk-search-tag-gap: 4px;
-  --mk-search-mode-tab-height-mobile: var(--mk-control-height);
-  --mk-search-mode-tab-padding-inline-mobile: var(--mk-space-32);
-  --mk-search-mode-tab-font-size-mobile: var(--mk-type-heading-3-size);
-  --mk-search-mode-tab-line-mobile: var(--mk-type-heading-3-line);
   --mk-search-thumb-padding: 3px;
   --mk-search-suggestions-offset: 24px;
   --mk-search-suggestion-column: 40px;
@@ -473,6 +469,7 @@
   --mk-header-mobile-logo-height: var(--mk-space-40);
   --mk-header-mobile-search-icon-size: var(--mk-space-24);
   --mk-header-mobile-action-size: var(--mk-control-height-mobile);
+  --mk-header-mobile-menu-line-size: 1.5px;
   --mk-header-mobile-menu-offset: var(--mk-header-height-mobile);
   --mk-header-mobile-menu-padding: var(--mk-space-24);
   --mk-header-menu-z-index: calc(var(--mk-dev-z-index) - 2);
@@ -518,6 +515,7 @@
   --mk-dealer-card-pending-opacity: .65;
   --mk-dealer-disabled-opacity: .55;
   --mk-full-viewport-height: 100vh;
+  --mk-home-hero-height-mobile: 90vh;
   --mk-club-height: 100vh;
   --mk-card-min-height: clamp(20rem, 44.444vh, 30rem);
   --mk-home-news-card-min-height: clamp(24rem, 56vh, 36rem);
