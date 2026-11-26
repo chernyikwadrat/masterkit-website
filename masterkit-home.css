@@ -81,13 +81,28 @@
 }
 
 @media (max-width: 650px) {
+  html {
+    background: var(--mk-white);
+  }
+
   .home-page .mk-topbar.is-home-header-stuck {
     position: fixed;
     inset: var(--mk-space-0) var(--mk-space-0) auto;
     z-index: var(--mk-dev-z-index);
     background: var(--mk-white);
     color: var(--mk-ink);
-    transition: background-color var(--mk-motion-header) var(--mk-ease-page-transition), color var(--mk-motion-header) ease;
+    will-change: transform, opacity;
+    transition: transform var(--mk-motion-header) var(--mk-ease-page-transition), opacity var(--mk-motion-header) var(--mk-ease-page-transition), background-color var(--mk-motion-header) var(--mk-ease-page-transition), color var(--mk-motion-header) ease;
+  }
+
+  .home-page .mk-topbar.is-home-header-stuck.is-home-header-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(calc(var(--mk-header-height-mobile) * -1));
+  }
+
+  .home-page .mk-topbar.is-home-header-stuck.is-home-header-crossing {
+    transition: none;
   }
 
   .home-page .mk-topbar.is-home-header-stuck .mk-logo img {

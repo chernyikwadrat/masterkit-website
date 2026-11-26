@@ -79,6 +79,7 @@
   let pendingDirection = 0;
   let scrollIntent = 0;
   let headerDirectionTimer;
+  let headerCrossingTimer;
 
   const readNumberToken = (name, fallback) => {
     const value = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name));
@@ -96,6 +97,12 @@
     if (!headerDirectionTimer) return;
     window.clearTimeout(headerDirectionTimer);
     headerDirectionTimer = undefined;
+  };
+
+  const clearHeaderCrossingTimer = () => {
+    if (!headerCrossingTimer) return;
+    window.clearTimeout(headerCrossingTimer);
+    headerCrossingTimer = undefined;
   };
 
   const applyHeaderVisibility = (isPastHero) => {
@@ -210,13 +217,58 @@
   const updateHeader = () => {
     scheduled = false;
     if (mobileHeaderQuery.matches) {
-      clearHeaderDirectionTimer();
-      headerHidden = false;
-      headerStuck = window.scrollY > 0;
-      pendingDirection = 0;
-      scrollIntent = 0;
+      const currentScrollY = window.scrollY;
+      const hysteresis = readNumberToken('--mk-home-header-sticky-hysteresis', 24);
+      const wasPastHero = headerStuck;
+      if (!headerStuck) {
+        stickyThreshold = hero.offsetHeight;
+        if (currentScrollY >= stickyThreshold) headerStuck = true;
+      }
+      if (headerStuck && currentScrollY <= Math.max(stickyThreshold - hysteresis, 0)) headerStuck = false;
+      const isPastHero = headerStuck;
+      const delta = currentScrollY - lastScrollY;
+      const direction = delta > 0 ? 1 : delta < 0 ? -1 : 0;
+      const threshold = readNumberToken('--mk-home-header-scroll-threshold', 8);
+      const delay = readTimeToken('--mk-home-header-scroll-delay', 120);
+
+      if (!wasPastHero && isPastHero && direction > 0) {
+        clearHeaderDirectionTimer();
+        headerHidden = true;
+        pendingDirection = 0;
+        scrollIntent = 0;
+        clearHeaderCrossingTimer();
+        header.classList.add('is-home-header-crossing');
+        headerCrossingTimer = window.setTimeout(() => {
+          headerCrossingTimer = undefined;
+          header.classList.remove('is-home-header-crossing');
+        }, readTimeToken('--mk-motion-header', 360));
+      }
+
+      if (!isPastHero) {
+        clearHeaderDirectionTimer();
+        headerHidden = false;
+        pendingDirection = 0;
+        scrollIntent = 0;
+      } else if (direction) {
+        if (direction !== pendingDirection) {
+          clearHeaderDirectionTimer();
+          pendingDirection = direction;
+          scrollIntent = 0;
+        }
+        scrollIntent += Math.abs(delta);
+        if (scrollIntent >= threshold && !headerDirectionTimer && (direction > 0) !== headerHidden) {
+          headerDirectionTimer = window.setTimeout(() => {
+            headerDirectionTimer = undefined;
+            if (pendingDirection !== direction || scrollIntent < threshold || !mobileHeaderQuery.matches) return;
+            headerHidden = direction > 0;
+            scrollIntent = 0;
+            applyHeaderVisibility(headerStuck);
+          }, delay);
+        }
+      }
+
       applyHeaderVisibility(headerStuck);
-      lastScrollY = window.scrollY;
+      lastScrollY = currentScrollY;
       return;
     }
     if (!desktopQuery.matches) {
@@ -386,7 +438,10 @@
   const compactButton = document.createElement('button');
   compactButton.type = 'button';
   compactButton.className = 'mk-tag body home-search-compact-button';
-  compactButton.textContent = 'Поиск по каталогу';
+  const compactLabel = document.createElement('span');
+  compactLabel.className = 'home-search-compact-button__label';
+  compactLabel.textContent = 'Поиск по каталогу';
+  compactButton.append(compactLabel);
   const compactIcon = document.createElement('img');
   compactIcon.src = 'assets/figma/search.svg';
   compactIcon.alt = '';

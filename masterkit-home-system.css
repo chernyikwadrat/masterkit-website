@@ -73,6 +73,12 @@
   border-bottom: var(--mk-border-on-dark);
 }
 
+.home-page .home-hero-search-label {
+  display: block;
+  margin-bottom: var(--mk-space-16);
+  color: var(--mk-white);
+}
+
 .home-page .home-hero-search .search-line {
   min-width: var(--mk-space-0);
   background: var(--mk-color-transparent);
@@ -766,6 +772,8 @@
 body.home-page .home-news-card .copy > .mk-card__meta {
   align-self: flex-start;
 }
+
+.home-page .home-news-card .home-news-card__more { display: none; }
 
 .home-page .home-news-slider-control {
   grid-column: auto;
