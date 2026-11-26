@@ -921,4 +921,16 @@ html body.warranty-page-shell > .warranty-banner {
   .warranty-benefit-list .mk-details:first-child {
     border-top: var(--mk-border-light);
   }
+
+  .warranty-benefit-list .mk-details > summary,
+  .warranty-faq-list .mk-details > summary {
+    gap: var(--mk-space-16);
+    min-height: var(--mk-control-height-mobile);
+    padding-block: var(--mk-space-8);
+  }
+
+  .warranty-benefit-list .mk-details > .mk-disclosure-panel > p,
+  .warranty-faq-list .mk-details > .mk-disclosure-panel > p {
+    padding-bottom: var(--mk-space-8);
+  }
 }

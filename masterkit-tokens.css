@@ -213,7 +213,7 @@
   --mk-type-heading-3-mobile-size: clamp(1rem, 4.4vw, 1.2rem);
   --mk-type-heading-1-size: clamp(2rem, 5vw, 4.5rem);
   --mk-type-heading-1-line: .85;
-  --mk-type-heading-1-mobile-size: var(--mk-type-display-tablet-size);
+  --mk-type-heading-1-mobile-size: 9.5vw;
   --mk-type-heading-1-mobile-line: var(--mk-type-display-tablet-line);
   --mk-type-heading-2-size: clamp(1.8rem, 3vw, 3rem);
   --mk-type-heading-2-line: .9;
@@ -426,6 +426,14 @@
   --mk-home-catalog-grid-reveal-shift: var(--mk-scroll-reveal-shift);
   --mk-home-catalog-grid-reveal-step: var(--mk-motion-load-more-delay);
   --mk-home-hero-parallax-offset: 0px;
+  --mk-home-hero-parallax-scale: 1.16;
+  --mk-home-search-collapse-duration: 500ms;
+  --mk-home-search-expanded-height: auto;
+  --mk-home-search-expanded-width: 100%;
+  --mk-home-search-compact-width: var(--mk-control-width);
+  --mk-home-hero-search-shift: 0px, 0px;
+  --mk-home-search-collapse-delay: 80ms;
+  --mk-home-search-fixed-surface: var(--mk-color-surface-control);
   --mk-home-club-parallax-offset: 0px;
   --mk-home-club-title-max-width: 70%;
   --mk-home-about-parallax-offset: 0px;
@@ -469,7 +477,7 @@
   --mk-header-mobile-logo-height: var(--mk-space-40);
   --mk-header-mobile-search-icon-size: var(--mk-space-24);
   --mk-header-mobile-action-size: var(--mk-control-height-mobile);
-  --mk-header-mobile-menu-line-size: 1.5px;
+  --mk-header-mobile-menu-line-size: 2px;
   --mk-header-mobile-menu-offset: var(--mk-header-height-mobile);
   --mk-header-mobile-menu-padding: var(--mk-space-24);
   --mk-header-menu-z-index: calc(var(--mk-dev-z-index) - 2);
@@ -544,6 +552,7 @@
   --mk-catalog-link-height-mobile: 56px;
   --mk-home-catalog-mobile-card-height: calc(((100vw - (var(--mk-page-gutter) * 2) - var(--mk-grid-gap)) / 2) + var(--mk-space-48));
   --mk-club-status-height-mobile: 44px;
+  --mk-home-club-status-surface-height-mobile: calc((var(--mk-club-status-height-mobile) * 4) + var(--mk-space-96) + var(--mk-space-2));
   --mk-cta-search-height-mobile: 56px;
   --mk-catalog-tile-ratio-tablet: 3 / 4;
   --mk-catalog-card-image-padding-compact: calc(var(--mk-space-96) + var(--mk-space-32));

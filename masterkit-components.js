@@ -164,6 +164,20 @@
     }, motionDuration + 50);
   }
 
+  function lockMobileClubScroll(group, duration) {
+    if (!group || !group.classList.contains('home-club-top') || !window.matchMedia('(max-width: 650px)').matches) return;
+    var root = document.documentElement;
+    var body = document.body;
+    root.style.overflowAnchor = 'none';
+    body.style.overflowAnchor = 'none';
+    if (group._mkClubScrollUnlockTimer) window.clearTimeout(group._mkClubScrollUnlockTimer);
+    group._mkClubScrollUnlockTimer = window.setTimeout(function () {
+      root.style.overflowAnchor = '';
+      body.style.overflowAnchor = '';
+      group._mkClubScrollUnlockTimer = null;
+    }, duration || tokenMilliseconds('--mk-motion-accordion', 360) + 80);
+  }
+
   function parseCssTime(value) {
     var text = String(value || '').trim();
     var amount = parseFloat(text);
@@ -242,6 +256,9 @@
         event.preventDefault();
         var open = summary.getAttribute('aria-expanded') === 'true';
         var group = details.parentElement;
+        var immediate = Boolean(group && group.hasAttribute('data-mk-accordion-immediate'));
+        var mobileClub = Boolean(group && group.classList.contains('home-club-top') && window.matchMedia('(max-width: 650px)').matches);
+        lockMobileClubScroll(group);
         clearNativeDetailsSwitchDelay(group);
         group.querySelectorAll(':scope > details').forEach(function (otherDetails) {
           if (otherDetails === details) return;
@@ -254,6 +271,7 @@
           }
         });
         if (open) {
+          if (group && group.classList.contains('home-club-top')) return;
           setNativeDetailsState(details, panel, false, immediate);
           summary.setAttribute('aria-expanded', 'false');
           details.classList.remove('is-open');
@@ -288,6 +306,13 @@
       var interval = parseCssTime(window.getComputedStyle(group).getPropertyValue('--mk-motion-club-accordion-interval'));
       var details = Array.prototype.slice.call(group.querySelectorAll(':scope > details'));
       if (!interval || details.length < 2) return;
+
+      if (window.matchMedia('(max-width: 650px)').matches && !details.some(function (item) {
+        return item.classList.contains('is-open') || item.open;
+      })) {
+        var firstSummary = details[0].querySelector(':scope > summary');
+        if (firstSummary) firstSummary.click();
+      }
 
       function rotateClubAccordion() {
         var currentIndex = details.findIndex(function (item) {

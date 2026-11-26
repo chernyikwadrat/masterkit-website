@@ -24,6 +24,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center 54%;
+  will-change: transform;
   filter: saturate(.9) contrast(1.02);
 }
 
@@ -31,6 +32,13 @@
   position: absolute;
   inset: var(--mk-space-0) var(--mk-space-0) auto;
   z-index: 2;
+}
+
+@media (max-width: 650px) {
+  .home-page .home-hero > img {
+    transform: scale(var(--mk-home-hero-parallax-scale)) translateY(var(--mk-home-hero-parallax-offset, var(--mk-space-0)));
+    transform-origin: center;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -69,6 +77,25 @@
   .home-page .home-about-media img {
     object-position: center calc(50% + var(--mk-home-about-parallax-offset));
     will-change: object-position;
+  }
+}
+
+@media (max-width: 650px) {
+  .home-page .mk-topbar.is-home-header-stuck {
+    position: fixed;
+    inset: var(--mk-space-0) var(--mk-space-0) auto;
+    z-index: var(--mk-dev-z-index);
+    background: var(--mk-white);
+    color: var(--mk-ink);
+    transition: background-color var(--mk-motion-header) var(--mk-ease-page-transition), color var(--mk-motion-header) ease;
+  }
+
+  .home-page .mk-topbar.is-home-header-stuck .mk-logo img {
+    filter: none;
+  }
+
+  .home-page .mk-topbar.is-home-header-stuck .mk-menu-toggle {
+    color: var(--mk-ink);
   }
 }
 
@@ -149,6 +176,14 @@
 .home-hero-content,
 .home-hero-copy,
 .home-hero-actions { position: relative; z-index: 1; }
+
+@media (max-width: 650px) {
+  .home-page.has-home-scroll-motion .home-scroll-reveal-item.home-scroll-reveal-catalog-tile {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 .home-hero-content { width: 100%; display: grid; }
 .home-hero-copy h1 { margin: 0 0 var(--mk-space-12); }
 .home-hero-copy p { margin: var(--mk-space-0); }
@@ -179,6 +214,22 @@
 .home-club-content,
 .home-club-link { position: relative; z-index: 1; }
 .home-club-content { position: absolute; }
+.home-club-logo {
+  position: absolute;
+  z-index: 1;
+  top: var(--mk-space-48);
+  left: var(--mk-space-48);
+  display: block;
+  width: auto;
+  height: var(--mk-space-16);
+  filter: brightness(0) invert(1);
+}
+.home-club > img.home-club-logo {
+  inset: auto;
+  width: auto;
+  height: var(--mk-space-16);
+  object-fit: contain;
+}
 .home-club-link { position: absolute; display: flex; justify-content: space-between; background: var(--mk-color-red); color: var(--mk-color-white); }
 
 .home-news-card {

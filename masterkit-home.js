@@ -51,6 +51,7 @@
 
 (function () {
   const desktopQuery = window.matchMedia('(min-width: 1024px)');
+  const mobileHeaderQuery = window.matchMedia('(max-width: 650px)');
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const hero = document.querySelector('.home-hero');
   const header = hero?.querySelector('.mk-topbar');
@@ -208,6 +209,16 @@
 
   const updateHeader = () => {
     scheduled = false;
+    if (mobileHeaderQuery.matches) {
+      clearHeaderDirectionTimer();
+      headerHidden = false;
+      headerStuck = window.scrollY > 0;
+      pendingDirection = 0;
+      scrollIntent = 0;
+      applyHeaderVisibility(headerStuck);
+      lastScrollY = window.scrollY;
+      return;
+    }
     if (!desktopQuery.matches) {
       clearHeaderDirectionTimer();
       headerHidden = false;
@@ -345,7 +356,7 @@
     });
   };
 
-  desktopQuery.addEventListener('change', () => {
+  const resetHeaderOnViewportChange = () => {
     clearHeaderDirectionTimer();
     headerHidden = false;
     headerStuck = false;
@@ -355,7 +366,9 @@
     lastScrollY = window.scrollY;
     updateHeader();
     startReveals();
-  });
+  };
+  desktopQuery.addEventListener('change', resetHeaderOnViewportChange);
+  mobileHeaderQuery.addEventListener('change', resetHeaderOnViewportChange);
   reducedMotionQuery.addEventListener('change', startReveals);
   window.addEventListener('scroll', requestHeaderUpdate, { passive: true });
   window.addEventListener('resize', requestHeaderUpdate);
@@ -364,7 +377,42 @@
 })();
 
 (function () {
-  const desktopQuery = window.matchMedia('(min-width: 651px)');
+  const mobileQuery = window.matchMedia('(max-width: 650px)');
+  const searchGroup = document.querySelector('.home-hero-search-group');
+  const hero = document.querySelector('.home-hero');
+  if (!searchGroup || !hero) return;
+
+  let frame = 0;
+  const compactButton = document.createElement('button');
+  compactButton.type = 'button';
+  compactButton.className = 'mk-tag body home-search-compact-button';
+  compactButton.textContent = 'Поиск по каталогу';
+  const compactIcon = document.createElement('img');
+  compactIcon.src = 'assets/figma/search.svg';
+  compactIcon.alt = '';
+  compactButton.prepend(compactIcon);
+  compactButton.setAttribute('aria-label', 'Развернуть поиск по каталогу');
+  compactButton.hidden = true;
+  document.body.append(compactButton);
+  compactButton.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
+  const update = () => {
+    frame = 0;
+    compactButton.hidden = !(mobileQuery.matches && hero.getBoundingClientRect().bottom <= 0);
+  };
+  const requestUpdate = () => {
+    if (!frame) frame = window.requestAnimationFrame(update);
+  };
+
+  mobileQuery.addEventListener('change', requestUpdate);
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate);
+  requestUpdate();
+})();
+
+(function () {
+  const parallaxViewportQuery = window.matchMedia('(min-width: 0px)');
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const hero = document.querySelector('.home-hero');
   const club = document.querySelector('.home-club');
@@ -379,7 +427,7 @@
 
   const updateParallax = () => {
     frame = 0;
-    if (!desktopQuery.matches || reducedMotionQuery.matches) {
+    if (!parallaxViewportQuery.matches || reducedMotionQuery.matches) {
       hero.style.removeProperty('--mk-home-hero-parallax-offset');
       club.style.removeProperty('--mk-home-club-parallax-offset');
       aboutMedia.style.removeProperty('--mk-home-about-parallax-offset');
@@ -400,7 +448,7 @@
     if (!frame) frame = window.requestAnimationFrame(updateParallax);
   };
 
-  desktopQuery.addEventListener('change', requestParallaxUpdate);
+  parallaxViewportQuery.addEventListener('change', requestParallaxUpdate);
   reducedMotionQuery.addEventListener('change', requestParallaxUpdate);
   window.addEventListener('scroll', requestParallaxUpdate, { passive: true });
   window.addEventListener('resize', requestParallaxUpdate);

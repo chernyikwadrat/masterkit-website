@@ -81,6 +81,19 @@
   const branchOffsets = [
     [0.085, 0.11], [-0.095, 0.075], [0.07, -0.12], [-0.075, -0.095]
   ];
+  // Демо-пример для проверки длинных списков: десять адресов намеренно разной длины.
+  const demoAddressVariants = [
+    'ул. Тверская, 12',
+    'Ленинградский проспект, 39, стр. 1',
+    'ул. Большая Дмитровка, 18, корпус 2',
+    'Кутузовский проспект, 45, торговая галерея, вход 3',
+    'ул. Садовая-Кудринская, 11/2, помещение 4',
+    'проспект Вернадского, 86Б, отдельный вход со двора',
+    'ул. Нижняя Масловка, 28, строение 5, павильон 12',
+    'ул. Большая Черёмушкинская, 25, корпус 3, этаж 1, секция 7',
+    'ул. Академика Королёва, 13, строение 2, въезд со стороны улицы Цандера',
+    'МКАД, 41-й километр, внешняя сторона, торговый комплекс «Автоград», линия B'
+  ];
   // Для визуальной проверки списка каждому городу назначается своё количество сетей.
   // Первые 15 городов дают полный диапазон 1–15, дальше последовательность повторяется.
   const networkDefinitions = [
@@ -105,15 +118,22 @@
   const demoDealers = baseDemoLocations.flatMap(([city, region, address, latitude, longitude], cityIndex) => {
     const brandCount = cityBrandCounts[cityIndex % cityBrandCounts.length];
     return networkDefinitions.slice(0, brandCount).map((network, brandIndex) => {
-      const storeCount = ((cityIndex + brandIndex) % 3) + 1;
+      const storeCount = (cityIndex === 0 || cityIndex === 1) && brandIndex === 0
+        ? demoAddressVariants.length
+        : ((cityIndex + brandIndex) % 3) + 1;
       return Array.from({ length: storeCount }, (_, storeIndex) => {
         const [latitudeOffset, longitudeOffset] = branchOffsets[(cityIndex + brandIndex + storeIndex) % branchOffsets.length];
+        const branchAddress = storeCount === demoAddressVariants.length
+          ? demoAddressVariants[storeIndex]
+          : storeIndex === 0
+            ? address
+            : `${address}, вход ${storeIndex + 1}`;
         return {
           id: `dealer-${cityIndex + 1}-${brandIndex + 1}-${storeIndex + 1}`,
           name: network.name,
           city,
           region,
-          address,
+          address: branchAddress,
           website: network.website,
           type: brandIndex > 0 && brandIndex % 5 === 0 ? 'Розничные' : 'Оптовые',
           coordinates: [latitude + latitudeOffset, longitude + longitudeOffset],
@@ -241,7 +261,8 @@
     const toggle = networkStart ? `<button class="mk-machine-row__toggle compat-group-toggle" type="button" data-dealer-open="${escapeHtml(network.id)}" aria-expanded="${isOpen}" aria-label="${isOpen ? 'Свернуть' : 'Раскрыть'} ${escapeHtml(network.name)}"><span class="mk-machine-row__disclosure compat-group-disclosure mk-disclosure" aria-hidden="true"></span></button>` : '';
     const toggleCell = networkStart ? `<td class="compat-data" data-col="5" rowspan="${networkRowSpan}">${toggle}</td>` : '';
     const contactCell = networkStart ? `<td class="compat-data" data-col="3" rowspan="${networkRowSpan}">${contacts}</td>` : '';
-    return `<tr tabindex="0" class="${groupClass}" data-showcase-group="${escapeHtml(network.id)}" data-dealer-group="${escapeHtml(network.id)}" data-dealer-city="${escapeHtml(city)}">${cityCell}${networkCell}${website}${contactCell}<td class="compat-data" data-col="4" data-label="Адрес">${address}</td>${toggleCell}</tr>`;
+    const rowKey = `${network.id}-${dealer?.id || 'summary'}`;
+    return `<tr tabindex="0" class="${groupClass}" data-showcase-group="${escapeHtml(network.id)}" data-dealer-group="${escapeHtml(network.id)}" data-dealer-row-key="${escapeHtml(rowKey)}" data-dealer-city="${escapeHtml(city)}">${cityCell}${networkCell}${website}${contactCell}<td class="compat-data" data-col="4" data-label="Адрес">${address}</td>${toggleCell}</tr>`;
   };
   const dealerTable = (groups) => {
     const cityRows = groups.map((group) => {
@@ -333,41 +354,187 @@
     openMap.flyTo(dealer.coordinates, Math.max(openMap.getZoom(), 11), { duration: 0.6 });
     mapMarkers.find((marker) => marker._mkDealerId === dealerId)?.openPopup();
   };
+  let dealerTableAnimationFrame = 0;
+  let dealerTableAnimationCleanup = () => {};
+  const cubicBezierProgress = (easing, progress) => {
+    const values = easing.match(/[-+]?\d*\.?\d+/g)?.map(Number);
+    if (!values || values.length !== 4) return progress;
+    const [x1, y1, x2, y2] = values;
+    const sample = (t, a, b) => 3 * (1 - t) ** 2 * t * a + 3 * (1 - t) * t ** 2 * b + t ** 3;
+    let t = progress;
+    for (let index = 0; index < 5; index += 1) {
+      const x = sample(t, x1, x2) - progress;
+      const derivative = 3 * (1 - t) ** 2 * x1 + 6 * (1 - t) * t * (x2 - x1) + 3 * t ** 2 * (1 - x2);
+      if (Math.abs(derivative) < 0.0001) break;
+      t = Math.min(1, Math.max(0, t - x / derivative));
+    }
+    return sample(t, y1, y2);
+  };
+  const animateDealerCityChange = (nextCity) => {
+    const currentTable = list.querySelector('.dealer-table-wrap');
+    const previousCity = state.openCity;
+    const fromHeight = currentTable?.getBoundingClientRect().height || 0;
+    state.openCity = nextCity;
+    state.openDealerId = null;
+    const allDealers = filteredDealers();
+    const dealerGroups = groupDealersByCity(allDealers);
+    const visibleGroups = dealerGroups.slice(0, state.limit);
+    const nextMarkupHost = document.createElement('div');
+    nextMarkupHost.innerHTML = dealerTable(visibleGroups);
+    const nextTable = nextMarkupHost.firstElementChild;
+    if (!currentTable || !nextTable) {
+      render();
+      return;
+    }
+    const isClosing = Boolean(previousCity) && !nextCity;
+    const previousMarkup = currentTable.innerHTML;
+    currentTable.innerHTML = nextTable.innerHTML;
+    renderMap(allDealers);
+    syncSearchModes();
+    const toHeight = currentTable.getBoundingClientRect().height;
+    if (isClosing) currentTable.innerHTML = previousMarkup;
+    cancelAnimationFrame(dealerTableAnimationFrame);
+    dealerTableAnimationCleanup();
+    if (Math.abs(fromHeight - toHeight) < 1) {
+      if (isClosing) currentTable.innerHTML = nextTable.innerHTML;
+      return;
+    }
+    const durationToken = nextCity ? '--mk-motion-accordion' : '--mk-motion-accordion-close';
+    const rootStyles = getComputedStyle(document.documentElement);
+    const duration = rootStyles.getPropertyValue(durationToken).trim();
+    const easing = rootStyles.getPropertyValue(nextCity ? '--mk-ease-accordion' : '--mk-ease-accordion-close').trim();
+    const durationMs = Number.parseFloat(duration) * (duration.endsWith('ms') ? 1 : 1000);
+    if (!Number.isFinite(durationMs) || durationMs <= 0 || !easing) {
+      currentTable.innerHTML = nextTable.innerHTML;
+      return;
+    }
+    currentTable.style.overflow = 'hidden';
+    currentTable.style.willChange = 'height';
+    currentTable.style.height = `${fromHeight}px`;
+    currentTable.offsetHeight;
+    const startedAt = performance.now();
+    const finish = () => {
+      if (isClosing) currentTable.innerHTML = nextTable.innerHTML;
+      currentTable.style.height = '';
+      currentTable.style.overflow = '';
+      currentTable.style.willChange = '';
+      dealerTableAnimationCleanup = () => {};
+    };
+    dealerTableAnimationCleanup = finish;
+    const tick = (now) => {
+      const progress = Math.min(1, (now - startedAt) / durationMs);
+      const eased = cubicBezierProgress(easing, progress);
+      currentTable.style.height = `${fromHeight + ((toHeight - fromHeight) * eased)}px`;
+      if (progress < 1) dealerTableAnimationFrame = requestAnimationFrame(tick);
+      else finish();
+    };
+    dealerTableAnimationFrame = requestAnimationFrame(tick);
+  };
   const animateDealerTableChange = (nextOpenId, nextOpenCity = state.openCity) => {
     const currentTable = list.querySelector('.dealer-table-wrap');
     const fromHeight = currentTable?.getBoundingClientRect().height || 0;
+    const previousMarkup = currentTable?.innerHTML || '';
+    const wasOpen = Boolean(state.openDealerId);
     state.openDealerId = nextOpenId;
     state.openCity = nextOpenCity;
-    render();
-    const nextTable = list.querySelector('.dealer-table-wrap');
-    const toHeight = nextTable?.getBoundingClientRect().height || 0;
-    if (!nextTable || window.matchMedia('(prefers-reduced-motion: reduce)').matches || Math.abs(fromHeight - toHeight) < 1) return;
-    const duration = getComputedStyle(document.documentElement).getPropertyValue('--mk-motion-accordion').trim();
+    const allDealers = filteredDealers();
+    const dealerGroups = groupDealersByCity(allDealers);
+    const visibleGroups = dealerGroups.slice(0, state.limit);
+    const nextMarkupHost = document.createElement('div');
+    nextMarkupHost.innerHTML = dealerTable(visibleGroups);
+    const nextTable = nextMarkupHost.firstElementChild;
+    if (!currentTable || !nextTable) {
+      render();
+      return;
+    }
+    const isClosing = wasOpen && !nextOpenId;
+    const oldRowRects = new Map([...currentTable.querySelectorAll('tr[data-dealer-row-key]')].map((row) => [row.dataset.dealerRowKey, row.getBoundingClientRect()]));
+    currentTable.innerHTML = nextTable.innerHTML;
+    renderMap(allDealers);
+    syncSearchModes();
+    const toHeight = currentTable.getBoundingClientRect().height;
+    const nextRowRects = new Map([...currentTable.querySelectorAll('tr[data-dealer-row-key]')].map((row) => [row.dataset.dealerRowKey, row.getBoundingClientRect()]));
+    if (isClosing) currentTable.innerHTML = previousMarkup;
+    if (Math.abs(fromHeight - toHeight) < 1) {
+      if (isClosing) currentTable.innerHTML = nextTable.innerHTML;
+      return;
+    }
+    const durationToken = nextOpenId ? '--mk-motion-accordion' : '--mk-motion-accordion-close';
+    const duration = getComputedStyle(document.documentElement).getPropertyValue(durationToken).trim();
     const easing = getComputedStyle(document.documentElement).getPropertyValue('--mk-ease-accordion').trim();
-    if (!duration || !easing) return;
-    nextTable.style.height = `${fromHeight}px`;
-    nextTable.style.overflow = 'hidden';
-    nextTable.style.transition = 'none';
-    void nextTable.offsetHeight;
-    requestAnimationFrame(() => {
-      nextTable.style.transition = `height ${duration} ${easing}`;
-      nextTable.style.height = `${toHeight}px`;
+    if (!duration || !easing) {
+      currentTable.innerHTML = nextTable.innerHTML;
+      return;
+    }
+    const durationMs = Number.parseFloat(duration) * (duration.endsWith('ms') ? 1 : 1000);
+    if (!Number.isFinite(durationMs) || durationMs <= 0) {
+      currentTable.innerHTML = nextTable.innerHTML;
+      return;
+    }
+    cancelAnimationFrame(dealerTableAnimationFrame);
+    dealerTableAnimationCleanup();
+    currentTable.style.overflow = 'hidden';
+    currentTable.style.willChange = 'height';
+    currentTable.style.height = `${fromHeight}px`;
+    currentTable.offsetHeight;
+    const contentTargets = [...currentTable.querySelectorAll('.compat-group-open-row .dealer-table__contacts, .compat-group-open-row .mk-dealer-result__map-link')];
+    const contentShift = getComputedStyle(document.documentElement).getPropertyValue('--mk-space-8').trim() || '0px';
+    contentTargets.forEach((target) => {
+      target.style.opacity = isClosing ? '1' : '0';
+      target.style.transform = isClosing ? 'translateY(0)' : `translateY(${contentShift})`;
     });
-    const finish = (event) => {
-      if (event.propertyName !== 'height') return;
-      nextTable.removeEventListener('transitionend', finish);
-      nextTable.style.height = '';
-      nextTable.style.overflow = '';
-      nextTable.style.transition = '';
+    currentTable.offsetHeight;
+    const rowTargets = [...currentTable.querySelectorAll('tr[data-dealer-row-key]')].map((row) => {
+      const oldRect = oldRowRects.get(row.dataset.dealerRowKey);
+      const nextRect = nextRowRects.get(row.dataset.dealerRowKey);
+      const initialOffset = isClosing
+        ? 0
+        : oldRect && nextRect ? oldRect.top - nextRect.top : Number.parseFloat(contentShift) || 0;
+      const finalOffset = isClosing && oldRect && nextRect ? nextRect.top - oldRect.top : 0;
+      row.style.transform = `translateY(${initialOffset}px)`;
+      return { row, initialOffset, finalOffset };
+    });
+    const startedAt = performance.now();
+    const finish = () => {
+      if (isClosing) currentTable.innerHTML = nextTable.innerHTML;
+      currentTable.style.height = '';
+      currentTable.style.overflow = '';
+      currentTable.style.willChange = '';
+      currentTable.querySelectorAll('.dealer-table__contacts, .mk-dealer-result__map-link').forEach((target) => {
+        target.style.opacity = '';
+        target.style.transform = '';
+      });
+      rowTargets.forEach(({row}) => { row.style.transform = ''; });
+      dealerTableAnimationCleanup = () => {};
     };
-    nextTable.addEventListener('transitionend', finish);
+    dealerTableAnimationCleanup = finish;
+    const tick = (now) => {
+      const progress = Math.min(1, (now - startedAt) / durationMs);
+      const eased = cubicBezierProgress(easing, progress);
+      const height = fromHeight + ((toHeight - fromHeight) * eased);
+      currentTable.style.height = `${height}px`;
+      contentTargets.forEach((target) => {
+        const contentProgress = isClosing ? 1 - eased : eased;
+        target.style.opacity = `${contentProgress}`;
+        target.style.transform = `translateY(${contentShift.replace(/[^0-9.\-]/g, '') * (1 - contentProgress)}px)`;
+      });
+      rowTargets.forEach(({row, initialOffset, finalOffset}) => {
+        row.style.transform = `translateY(${initialOffset + ((finalOffset - initialOffset) * eased)}px)`;
+      });
+      if (progress < 1) {
+        dealerTableAnimationFrame = requestAnimationFrame(tick);
+      } else {
+        finish();
+      }
+    };
+    dealerTableAnimationFrame = requestAnimationFrame(tick);
   };
   list.addEventListener('click', (event) => {
     const cityTrigger = event.target.closest('[data-dealer-city-open]');
     if (cityTrigger) {
       const city = cityTrigger.dataset.dealerCityOpen;
       const nextCity = state.openCity === city ? null : city;
-      animateDealerTableChange(null, nextCity);
+      animateDealerCityChange(nextCity);
       return;
     }
     const mapButton = event.target.closest('[data-map-dealer-id]');
