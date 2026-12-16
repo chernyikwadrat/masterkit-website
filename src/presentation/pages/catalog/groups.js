@@ -1,9 +1,18 @@
 import { catalogTileDetailClass } from '../../components/catalog-tile.js';
+import { catalogCardKey } from '../../../domain/rules/catalog-card-id.js';
+import { arrangeManagedCatalogCards } from '../../../domain/rules/catalog-layout-pattern.js';
+import { resolveCatalogGroupPrefix } from '../../../domain/rules/search.js';
+import { searchConfig } from '../../../config/search.js';
 
 export function mountCatalogGroups({productGroups,config,development}) {
  const {noveltiesData,imageMap,descriptionMap,sectionBrandMap,catalogLayoutPresets}=config;
+ const catalogSearchHref = name => {
+   const prefix = resolveCatalogGroupPrefix(name, searchConfig.catalogGroupPrefixes);
+   if (!prefix) return 'catalog-groups.third.html';
+   return `catalog-groups.third.html?${new URLSearchParams({ q: prefix, mode: 'part' })}`;
+ };
 
-    const catalogData = productGroups;
+    const catalogData = productGroups.filter(section => section.visible !== false);
     const catalogBaseData = catalogData.map(section => ({ ...section, cards: section.cards.map(card => [...card]) }));
     const catalogLayoutOverrides = new Map();
     const catalogNewCardNames = new Set([
@@ -17,20 +26,24 @@ export function mountCatalogGroups({productGroups,config,development}) {
 
     const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[char]));
     let tileDescriptionId = 0;
-    const cardMarkup = (card, placement, isNew = false) => {
+    const cardMarkup = (card, placement, isNew = false, cardMeta = {}) => {
       const [name, type] = card;
+      const override = cardMeta[catalogCardKey(card)] || {};
+      const displayName = String(override.name || name);
       const modifier = type === 'space' ? '' : ` tile--${type}`;
-      const image = type === 'space' ? '' : imageMap[name] || 'assets/catalog/product-03.png';
+      const image = type === 'space' ? '' : override.image || imageMap[name] || 'assets/catalog/product-03.png';
       const detailClass = catalogTileDetailClass(name);
       const descriptionEnabled = image && ['m-square','m-horizontal','m-wide','l'].includes(type);
       const descriptionId = descriptionEnabled ? `catalog-description-${++tileDescriptionId}` : '';
       const actionsMarkup = descriptionEnabled ? `<div class="tile-actions"><button class="mk-card__disclosure mk-catalog-card__disclosure catalog-card-action tile-description-toggle" type="button" aria-label="Открыть подробнее" aria-controls="${descriptionId}" aria-expanded="false">Подробнее</button></div>` : '';
-      const renderedImage = image ? `<img class="tile-image" src="${image}" alt="">` : '';
+      const renderedImage = image ? `<img class="tile-image" src="${escapeHtml(image)}" alt="">` : '';
       const newBadgeMarkup = isNew ? '<img class="mk-catalog-card-new-badge" src="assets/figma/masterkit-new.svg" alt="" aria-hidden="true">' : '';
-      const renderedName = name === 'Моторчик стеклоочистителя' ? 'Моторчик<br>стеклоочистителя' : escapeHtml(name);
-      const renderedDescription = descriptionEnabled ? `<div class="mk-card__description mk-catalog-card__description tile-description-panel" id="${descriptionId}" role="region" aria-hidden="true"><h2 class="mk-catalog-card__title${['m-square','m-horizontal','m-wide'].includes(type) ? ' mk-catalog-card__title--compact' : ''}">${escapeHtml(name)}</h2><p class="mk-catalog-card__copy">${escapeHtml(descriptionMap[name] || 'Деталь для обслуживания и ремонта соответствующего узла автомобиля.')}</p></div>` : '';
+      const renderedName = displayName === 'Моторчик стеклоочистителя' ? 'Моторчик<br>стеклоочистителя' : escapeHtml(displayName);
+      const renderedDescription = descriptionEnabled ? `<div class="mk-card__description mk-catalog-card__description tile-description-panel" id="${descriptionId}" role="region" aria-hidden="true"><h2 class="mk-catalog-card__title${['m-square','m-horizontal','m-wide'].includes(type) ? ' mk-catalog-card__title--compact' : ''}">${escapeHtml(displayName)}</h2><p class="mk-catalog-card__copy">${escapeHtml(override.description || descriptionMap[name] || 'Деталь для обслуживания и ремонта соответствующего узла автомобиля.')}</p></div>` : '';
       const placementClass = placement ? ` tile-placement-column-${placement.column} tile-placement-row-${placement.row} tile-placement-span-${placement.span}` : '';
-      return `<article class="mk-card mk-catalog-card tile${type === 'space' ? ' tile--space' : modifier + detailClass}${placementClass}" tabindex="0"><div class="tile-visual">${newBadgeMarkup}<div class="tile-image-stage">${renderedImage}</div></div>${type === 'space' ? '' : `${actionsMarkup}<div class="tile-copy"><p class="tile-name catalog-tile-name">${renderedName}</p></div>${renderedDescription}`}</article>`;
+      const searchHref = type === 'space' ? '' : catalogSearchHref(displayName);
+      const searchAttribute = searchHref ? ` data-catalog-search-href="${escapeHtml(searchHref)}"` : '';
+      return `<article class="mk-card mk-catalog-card tile${type === 'space' ? ' tile--space' : modifier + detailClass}${placementClass}"${searchAttribute} tabindex="0"><div class="tile-visual">${newBadgeMarkup}<div class="tile-image-stage">${renderedImage}</div></div>${type === 'space' ? '' : `${actionsMarkup}<div class="tile-copy"><p class="tile-name catalog-tile-name">${renderedName}</p></div>${renderedDescription}`}</article>`;
     };
     const arrangeCards = cards => {
       const placed = [];
@@ -167,9 +180,19 @@ export function mountCatalogGroups({productGroups,config,development}) {
       });
       return placed.sort((a, b) => a.row - b.row || a.column - b.column).map(({ card, column, row, span }) => ({ card, column, row, span }));
     };
+    const resolveSectionLayout = section => {
+      const preset = catalogLayoutPresets[section.id];
+      const presetCardCount = preset?.filter(({ card: [, type] }) => type !== 'space').length;
+      const contentCardCount = section.cards.filter(([, type]) => type !== 'space').length;
+      const hasManagedCardCount = Boolean(preset && presetCardCount !== contentCardCount);
+      const layout = catalogLayoutOverrides.get(section.id)
+        || (hasManagedCardCount ? arrangeManagedCatalogCards(section.cards) : preset)
+        || (section.id === 'braking' ? arrangeBrakingCards(section.cards) : section.id === 'engine' ? arrangeEngineCards(section.cards) : arrangeCards(section.cards));
+      return { layout, contentCardCount, hasManagedCardCount };
+    };
     const tableMarkup = rows => rows ? `<table class="mk-table mk-table--catalog catalog-table" aria-label="Подкатегории каталога"><caption class="sr-only">Подкатегории каталога</caption><tbody>${rows.map(([label, values]) => `<tr><th scope="row">${escapeHtml(label)}</th><td><ul class="mk-table__values">${values.map(value => `<li>${escapeHtml(value)}</li>`).join('')}</ul></td></tr>`).join('')}</tbody></table>` : '';
     const sectionMarkup = section => {
-      const cards = catalogLayoutOverrides.get(section.id) || catalogLayoutPresets[section.id] || (section.id === 'braking' ? arrangeBrakingCards(section.cards) : section.id === 'engine' ? arrangeEngineCards(section.cards) : arrangeCards(section.cards));
+      const { layout: cards, contentCardCount, hasManagedCardCount } = resolveSectionLayout(section);
       const description = '<p>Инструкции по установке и требования к обслуживанию оригинальной продукции MasterKit соблюдены. Детали подобраны для профессионального обслуживания автомобиля.</p><p>Продукция MasterKit разработана с учётом требований к совместимости, надёжности и корректной работе узлов автомобиля. Все комплектующие предназначены для профессионального ремонта.</p>';
       const mosaicId = `${section.id}-mosaic`;
       const showMoreMarkup = section.isNovelties ? '' : `<div class="load-more catalog-mosaic-load-more" data-mosaic-load-more hidden><button class="load-more-button search-mode-tag label" type="button" data-mosaic-toggle aria-controls="${mosaicId}" aria-expanded="false"><span class="mk-tag__label">Показать ещё</span></button></div>`;
@@ -178,7 +201,7 @@ export function mountCatalogGroups({productGroups,config,development}) {
       const sectionModifier = section.isNovelties ? ' catalog-section--novelties' : '';
       const sectionLabelMarkup = section.isNovelties ? '' : `<aside class="section-label"><span class="catalog-section-title">${escapeHtml(section.title)}</span></aside>`;
       const mosaicModifier = section.isNovelties ? ' mk-card-carousel mosaic--novelties-carousel' : '';
-      return `<section class="catalog-section${sectionModifier}" id="${section.id}" data-category="${escapeHtml(section.title.toLocaleLowerCase('ru'))}">${sectionLabelMarkup}<div class="section-content"><div>${noveltiesBadgeMarkup}<div class="mosaic-shell" data-mosaic-shell><div class="mosaic${mosaicModifier}" id="${mosaicId}" data-collapsible-mosaic>${cards.map(({ card, ...placement }) => cardMarkup(card, placement, !section.isNovelties && catalogNewCardNames.has(card[0]))).join('')}</div></div>${noveltiesSliderMarkup}${showMoreMarkup}<div class="section-description">${description}</div>${tableMarkup(section.tables)}</div></div></section>`;
+      return `<section class="catalog-section${sectionModifier}" id="${section.id}" data-category="${escapeHtml(section.title.toLocaleLowerCase('ru'))}" data-card-count="${contentCardCount}" data-managed-layout="${hasManagedCardCount ? 'true' : 'false'}">${sectionLabelMarkup}<div class="section-content"><div>${noveltiesBadgeMarkup}<div class="mosaic-shell" data-mosaic-shell><div class="mosaic${mosaicModifier}" id="${mosaicId}" data-collapsible-mosaic>${cards.map(({ card, ...placement }) => cardMarkup(card, placement, !section.isNovelties && catalogNewCardNames.has(card[0]), section.cardMeta || {})).join('')}</div></div>${noveltiesSliderMarkup}${showMoreMarkup}<div class="section-description">${description}</div>${tableMarkup(section.tables)}</div></div></section>`;
     };
 
     const catalog = document.querySelector('#catalog');
@@ -189,6 +212,7 @@ export function mountCatalogGroups({productGroups,config,development}) {
     let sectionTabs = [];
     let collapsibleMosaics = [];
     let mosaicToggles = [];
+    let mosaicResizeObserver;
     let cursorSearchCleanup;
     let noveltiesCarouselCleanup;
     let tileRevealVisibilityCleanup = () => {};
@@ -257,6 +281,12 @@ export function mountCatalogGroups({productGroups,config,development}) {
       collapsibleMosaics = [...document.querySelectorAll('[data-collapsible-mosaic]')];
       mosaicToggles = [...document.querySelectorAll('[data-mosaic-toggle]')];
       mosaicToggles.forEach(toggle => toggle.addEventListener('click', () => { revealMoreMosaic(toggle); }));
+      mosaicResizeObserver?.disconnect();
+      if ('ResizeObserver' in window) {
+        mosaicResizeObserver = new ResizeObserver(() => window.requestAnimationFrame(syncMosaicCollapses));
+        collapsibleMosaics.forEach(mosaic => mosaicResizeObserver.observe(mosaic));
+      }
+      document.querySelectorAll('.mosaic img').forEach(image => image.addEventListener('load', () => window.requestAnimationFrame(syncMosaicCollapses), { once:true }));
     };
     const setupNoveltiesCarousel = () => {
       const mosaic = document.querySelector('#novelties-mosaic');
@@ -640,14 +670,14 @@ export function mountCatalogGroups({productGroups,config,development}) {
     document.addEventListener('click', event => {
       const tile = event.target.closest('.tile:not(.tile--space)');
       if (!tile || event.target.closest('.tile-actions, .tile-description-panel')) return;
-      window.location.href = 'catalog-groups.third.html';
+      window.location.href = tile.dataset.catalogSearchHref || 'catalog-groups.third.html';
     });
     document.addEventListener('keydown', event => {
       if (event.key !== 'Enter' && event.key !== ' ') return;
       const tile = event.target.closest('.tile:not(.tile--space)');
       if (!tile || event.target !== tile) return;
       event.preventDefault();
-      window.location.href = 'catalog-groups.third.html';
+      window.location.href = tile.dataset.catalogSearchHref || 'catalog-groups.third.html';
     });
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape') return;
@@ -694,7 +724,7 @@ export function mountCatalogGroups({productGroups,config,development}) {
     const getCatalogLayout = sectionId => {
       const section = catalogData.find(item => item.id === sectionId);
       if (!section) return [];
-      const arranged = catalogLayoutOverrides.get(sectionId) || catalogLayoutPresets[section.id] || (section.id === 'braking' ? arrangeBrakingCards(section.cards) : section.id === 'engine' ? arrangeEngineCards(section.cards) : arrangeCards(section.cards));
+      const arranged = resolveSectionLayout(section).layout;
       return cloneCatalogLayout(arranged);
     };
     const rerenderCatalog = () => {

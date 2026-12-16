@@ -246,6 +246,14 @@
       "global": "masterkitProductGroups",
       "exportName": "productGroups"
     },
+    "masterkit-catalog-cms.html": {
+      "source": "src/presentation/templates/masterkit-catalog-cms.html",
+      "scope": "development"
+    },
+    "masterkit-catalog-cms.js": {
+      "source": "src/bootstrap/legacy-entries/masterkit-catalog-cms.js",
+      "scope": "development"
+    },
     "masterkit-promo-article.html": {
       "source": "src/presentation/templates/masterkit-promo-article.html",
       "scope": "production"
