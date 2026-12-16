@@ -88,19 +88,17 @@ export function mountNews({ listing, article, categories, messages, dateConfig }
         document.body.classList.add('promo-article-page');
         header?.classList.remove('on-light');
         header?.classList.add('on-dark');
-        document.querySelector('.article-title').hidden = true;
-        articleShell.hidden = true;
         promoArticle.hidden = false;
         promoArticle.querySelector('[data-promo-hero-image]').src = newsImagePath(story.promoImage ?? story.spotlightImage ?? story.image);
         promoArticle.querySelector('[data-promo-title]').textContent = story.title;
         promoArticle.querySelector('[data-promo-meta]').textContent = messages.articleMeta(categories[story.category], formatDate(story));
         promoArticle.querySelector('[data-promo-summary]').textContent = story.summary || story.detail || '';
-        const [calloutTitle, calloutRemainder] = splitFirstSentence(story.detail || '');
-        promoArticle.querySelector('[data-promo-callout-title]').textContent = calloutTitle;
-        const promoCopy = promoArticle.querySelector('[data-promo-copy]');
-        promoCopy.replaceChildren(...(story.bodyParagraphs ?? []).map(text => createArticleParagraph(text)));
-        if (calloutRemainder && !story.bodyParagraphs?.length) promoCopy.append(createArticleParagraph(calloutRemainder));
-        return;
+        // The hero is the only promotion-specific block. The club bar and
+        // legacy promo body are intentionally removed in favour of the
+        // canonical news article body below.
+        promoArticle.querySelector('.promo-article__clubbar')?.setAttribute('hidden', '');
+        promoArticle.querySelector('.promo-article__body')?.setAttribute('hidden', '');
+        articleShell.hidden = false;
       }
       document.querySelector('.article-title').hidden = false;
       articleTitle.textContent = story.title;

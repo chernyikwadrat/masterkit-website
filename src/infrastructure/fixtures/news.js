@@ -43,7 +43,7 @@ export const newsStories = [
     "category": "promotions",
     "date": "2026-11-20",
     "image": "tryon-timing.png",
-    "spotlightImage": "promo-detail-coilover.png",
+    "spotlightImage": "promo-detail-brake.png",
     "promoImage": "tryon-road.png",
     "title": "Бонус к заказу: комплект для сезонного обслуживания",
     "summary": "Выберите детали для планового ТО в одной подборке и получите дополнительную выгоду на комплектный заказ.",
