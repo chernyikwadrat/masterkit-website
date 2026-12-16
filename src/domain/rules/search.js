@@ -1,5 +1,26 @@
 import { inferBodyStyle } from './vehicles.js';
 
+const normalizeCatalogGroupLabel = value => String(value || '')
+  .toLocaleUpperCase('ru')
+  .replace(/\([^)]*\)/g, '')
+  .replace(/[.…]+/g, '')
+  .replace(/Ё/g, 'Е')
+  .replace(/\s+/g, ' ')
+  .trim();
+
+const catalogGroupPrefixAliases = new Map([
+  ['ЭЛЕКТРИЧЕСКИЕ РУЛЕВЫЕ РЕЙКИ', 'РУЛЕВАЯ РЕЙКА'],
+  ['НАСОСЫ ГУР', 'НАСОС ГУР'],
+]);
+
+/** Resolve a catalog card label to the canonical article prefix used by search. */
+export function resolveCatalogGroupPrefix(groupName, catalogGroupPrefixes = []) {
+  const normalizedName = normalizeCatalogGroupLabel(groupName);
+  const lookupName = catalogGroupPrefixAliases.get(normalizedName) || normalizedName;
+  const exact = catalogGroupPrefixes.find(([, label]) => normalizeCatalogGroupLabel(label) === lookupName);
+  return exact?.[0] || '';
+}
+
 /** Pure extraction of existing search rules; all datasets/configuration injected. */
 export function createSearchModel(catalogData, applicabilityData, config, { demo = true } = {}) {
  const { machinePrefixes, enginePrefixes, placeholderValuesByMode, catalogGroupImages, machineBrandLabels, knownBodyStyles } = config;

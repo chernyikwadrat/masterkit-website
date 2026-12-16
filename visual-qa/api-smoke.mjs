@@ -65,7 +65,9 @@ async function serveApi(req, response, url) {
       if (query === '90SLOW') await new Promise(resolveDelay => setTimeout(resolveDelay, 800));
       if (query === '90ERR') return json(response, { kind: 'fixture failure' }, 503);
       const results = query === '90AX' || query === 'QA20' ? [
-        { mode, type: 'article', value: part.sku, sku: part.sku, group: part.description, image: part.image },
+        mode === 'engine'
+          ? { mode, type: 'motorCode', value: 'QA20' }
+          : { mode, type: 'article', value: part.sku, sku: part.sku, group: part.description, image: part.image },
       ] : [];
       return json(response, results);
     },
