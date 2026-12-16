@@ -856,30 +856,6 @@ body.catalog-page-shell .catalog-section {
     flex:0 0 auto;
   }
 
-  /* Touch screens must keep the resting appearance after a tap; focus and
-     selected states remain available for keyboard and assistive interaction. */
-  body.catalog-page-shell .search-mode-tag:not(.is-active):hover {
-    background:var(--mk-color-surface-tag-hover);
-    color:var(--mk-color-ink);
-  }
-
-  body.catalog-page-shell .search-mode-tag.is-active:hover {
-    background:var(--mk-color-ink);
-    color:var(--mk-color-white);
-  }
-
-  body.catalog-page-shell .catalog-search-form .search-line:hover {
-    border-color:var(--mk-color-line-light);
-  }
-
-  body.catalog-page-shell .tile:not(.tile--space):hover .tile-visual {
-    background:var(--mk-color-surface-detail);
-  }
-
-  body.catalog-page-shell .tile:not(.tile--space):hover .tile-name {
-    color:var(--mk-color-ink);
-  }
-
   body.catalog-page-shell .tile-copy {
     position:static;
     padding:var(--tile-inset);

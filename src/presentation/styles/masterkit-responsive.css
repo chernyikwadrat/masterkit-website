@@ -922,6 +922,55 @@ video { max-width: 100%; }
   .home-page .home-about-heading__mobile { display: none; }
 }
 
+/* Touch interaction contract: do not leave a browser tap highlight or a
+   persistent hover surface on mobile after a block has been tapped. Hover is
+   still owned by the fine-pointer component rules; focus-visible remains
+   available for keyboard and assistive interaction. */
+@media (hover: none) and (pointer: coarse) {
+  :is(a, button, input, select, textarea, [role="button"], [tabindex]) {
+    -webkit-tap-highlight-color: var(--mk-color-transparent);
+  }
+
+  .mk-button:not(.home-catalog-link):not(.home-club-link):hover,
+  .home-button:not(.red):not(.dark):hover,
+  .cta-search button:hover {
+    background: var(--mk-white);
+    color: var(--mk-ink);
+  }
+
+  .mk-button--dark:hover,
+  .home-button.dark:hover,
+  .home-catalog-link:hover {
+    background: var(--mk-ink);
+    color: var(--mk-white);
+  }
+
+  .mk-tag:where(:not(.mk-tag--active)):hover,
+  .search-mode-tag:where(:not(.is-active)):hover,
+  .tag:where(:not(.active)):hover,
+  .mk-tag.label:not(.mk-tag--active):where(:not(.mk-tag--on-dark)):hover,
+  .search-mode-tag.label:not(.is-active):where(:not(.search-mode-tag--on-dark)):hover {
+    background: var(--mk-color-surface-control);
+    color: var(--mk-ink);
+  }
+
+  .mk-tag--active:hover,
+  .search-mode-tag.is-active:hover,
+  .tag.active:hover,
+  .search-mode-tag.label[aria-selected="true"]:hover {
+    background: var(--mk-ink);
+    color: var(--mk-white);
+  }
+
+  .search-line:hover { border-color: var(--mk-color-line-light); }
+  .search-line--on-dark:hover { border-color: var(--mk-white); }
+  .search-suggestion-row:hover,
+  .machine-configurations-row:not(.is-header):hover { background: var(--mk-color-transparent); }
+  .mk-catalog-result__trigger:hover { background: inherit; }
+  .mk-catalog-results:not(.view-cards) .mk-catalog-result__trigger:hover { color: inherit; }
+  .compat-header-switch:hover { background: var(--mk-color-transparent); color: inherit; }
+}
+
 /* Keep the homepage about section aligned with the about-page brand section
    on tablet: media in the left rail, copy in the right rail. */
 @media (min-width: 651px) and (max-width: 1023px) {
