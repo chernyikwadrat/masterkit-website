@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MasterKit — CMS новостей</title>
+  <link rel="stylesheet" href="masterkit-tokens.css">
+  <link rel="stylesheet" href="masterkit-components.css">
+  <link rel="stylesheet" href="masterkit-typography.css">
+  <link rel="stylesheet" href="masterkit-news-cms.css">
+</head>
+<body class="news-cms-page">
+  <main class="news-cms-shell">
+    <header class="news-cms-header">
+      <div>
+        <p class="label news-cms-eyebrow">MASTERKIT / CONTENT</p>
+        <h1 class="heading-1">Новости</h1>
+      </div>
+      <div class="news-cms-header-actions">
+        <a class="mk-tag label" href="masterkit-news.html"><span class="mk-tag__label">Открыть сайт</span></a>
+        <button class="mk-button mk-button--sm" type="button" data-cms-new>Новая публикация</button>
+      </div>
+    </header>
+
+    <section class="news-cms-overview" aria-label="Сводка публикаций">
+      <div class="news-cms-stat news-cms-stat--accent"><span class="label">Всего публикаций</span><strong class="heading-2" data-cms-stat="all">0</strong></div>
+      <div class="news-cms-stat"><span class="label">Опубликовано</span><strong class="heading-2" data-cms-stat="published">0</strong></div>
+      <div class="news-cms-stat"><span class="label">Черновики</span><strong class="heading-2" data-cms-stat="draft">0</strong></div>
+      <p class="news-cms-overview-note body">Редакционный архив MasterKit<br>обновляется из одной ленты.</p>
+    </section>
+
+    <section class="news-cms-workspace" aria-label="Управление новостями">
+      <aside class="news-cms-sidebar">
+        <div class="news-cms-sidebar-section">
+          <p class="label news-cms-section-label">Публикации</p>
+          <nav class="news-cms-nav" aria-label="Разделы CMS">
+            <button class="news-cms-nav-item is-active" type="button" data-cms-view="all">Все новости <span data-cms-count></span></button>
+            <button class="news-cms-nav-item" type="button" data-cms-view="published">Опубликованные</button>
+            <button class="news-cms-nav-item" type="button" data-cms-view="draft">Черновики</button>
+          </nav>
+        </div>
+        <div class="news-cms-sidebar-section news-cms-storage-note">
+          <p class="label news-cms-section-label">Хранилище</p>
+          <p class="body">Данные сохраняются в браузере. Их можно перенести на сервер через JSON.</p>
+          <div class="news-cms-storage-actions">
+            <button class="mk-tag label" type="button" data-cms-export><span class="mk-tag__label">Экспорт</span></button>
+            <label class="mk-tag label" for="cms-import"><span class="mk-tag__label">Импорт</span><input id="cms-import" type="file" accept="application/json" data-cms-import hidden></label>
+          </div>
+        </div>
+      </aside>
+
+      <section class="news-cms-content">
+        <div class="news-cms-toolbar">
+          <div><p class="label news-cms-section-label">Лента публикаций</p><p class="body news-cms-toolbar-caption">Управляйте материалами, которые видит посетитель сайта.</p></div>
+          <label class="news-cms-search search-line body" data-mk-search="cms"><span class="sr-only">Поиск публикаций</span><input class="search-input" type="search" placeholder="Поиск по заголовку" data-cms-search></label>
+          <p class="label news-cms-status" data-cms-status aria-live="polite"></p>
+        </div>
+        <div class="news-cms-list" data-cms-list></div>
+      </section>
+    </section>
+  </main>
+
+  <dialog class="news-cms-dialog" data-cms-dialog>
+    <form class="news-cms-editor" method="dialog" data-cms-form>
+      <div class="news-cms-editor-header"><div><p class="label news-cms-eyebrow">Публикация</p><h2 class="heading-2" data-cms-form-title>Новая новость</h2></div><button class="news-cms-close" type="button" data-cms-close aria-label="Закрыть">×</button></div>
+      <div class="news-cms-form-grid">
+        <label class="news-cms-field news-cms-field--wide"><span class="label">Заголовок</span><input class="body" name="title" required maxlength="140"></label>
+        <label class="news-cms-field"><span class="label">Slug</span><input class="body" name="id" required pattern="[a-z0-9][a-z0-9-]*" placeholder="novaya-novost"></label>
+        <label class="news-cms-field"><span class="label">Дата публикации</span><input class="body" name="date" type="date" required></label>
+        <label class="news-cms-field"><span class="label">Статус</span><select class="body" name="status"><option value="published">Опубликовано</option><option value="draft">Черновик</option></select></label>
+        <label class="news-cms-field"><span class="label">Шаблон статьи</span><select class="body" name="layout"><option value="standard">Обычная статья</option><option value="promotion">Промо-статья</option></select></label>
+        <label class="news-cms-field news-cms-field--wide"><span class="label">Короткое описание</span><textarea class="body" name="summary" rows="3" maxlength="280"></textarea></label>
+        <label class="news-cms-field news-cms-field--wide"><span class="label">Вступление статьи</span><textarea class="body" name="detail" rows="6" required></textarea></label>
+        <label class="news-cms-field news-cms-field--wide"><span class="label">Дополнительные абзацы</span><textarea class="body" name="bodyParagraphs" rows="6" placeholder="Один абзац — один блок. Разделяйте абзацы пустой строкой."></textarea></label>
+        <label class="news-cms-field"><span class="label">Заголовок списка</span><input class="body" name="listTitle"></label>
+        <label class="news-cms-field"><span class="label">Элементы списка</span><textarea class="body" name="listItems" rows="4" placeholder="Один пункт на строку"></textarea></label>
+        <label class="news-cms-field"><span class="label">Категория</span><select class="body" name="category"><option value="company">О компании</option><option value="product">Продукция</option><option value="guides">Советы</option><option value="promotions">Акции</option><option value="partners">Партнёрам</option></select></label>
+        <label class="news-cms-field"><span class="label">Основное изображение</span><input class="body" name="image" placeholder="URL или имя asset"></label>
+        <label class="news-cms-field"><span class="label">Изображение статьи</span><input class="body" name="articleImage" placeholder="URL или имя asset"></label>
+        <label class="news-cms-field"><span class="label">Изображение spotlight</span><input class="body" name="spotlightImage" placeholder="URL или имя asset"></label>
+        <label class="news-cms-field"><span class="label">Изображение промо-hero</span><input class="body" name="promoImage" placeholder="URL или имя asset"></label>
+      </div>
+      <div class="news-cms-editor-footer"><button class="mk-tag label" type="button" data-cms-delete hidden><span class="mk-tag__label">Удалить</span></button><span></span><button class="mk-button mk-button--sm" type="submit">Сохранить публикацию</button></div>
+    </form>
+  </dialog>
+  <script src="masterkit-news-cms.js"></script>
+</body>
+</html>

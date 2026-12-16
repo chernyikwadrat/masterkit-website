@@ -238,6 +238,7 @@
   --mk-type-search-m-line: .9;
   --mk-arrow-size: 1.2em;
   --mk-type-icon-size: clamp(.875rem, 1vw, 1rem);
+  --mk-type-icon-line: 1;
 
   /* Layout and spacing */
   --mk-page-gutter: var(--mk-space-24);
@@ -320,6 +321,7 @@
 
   /* Shape and effects */
   --mk-radius-none: 0;
+  --mk-radius-control: var(--mk-space-4);
   --mk-radius-pill: 1000px;
   --mk-border-thin: 1px solid var(--mk-color-line);
   --mk-border-light: 1px solid var(--mk-color-line-light);

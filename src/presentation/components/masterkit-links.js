@@ -52,7 +52,7 @@
       <div class="mk-site-footer__mark"><img class="mk-site-footer__mark-desktop" src="assets/figma/footer/footer-asset-5.svg" alt="MasterKit"><img class="mk-site-footer__mark-mobile" src="assets/figma/footer/footer-asset-2.svg" alt="MasterKit"></div>
       <div class="mk-site-footer__top-spacer" aria-hidden="true"></div>
       <div class="mk-site-footer__newsletter"><p>Будьте в курсе новостей и акций<br>Подпишитесь на рассылку</p></div>
-      <form class="mk-site-footer__email" action="masterkit-news.html" method="get"><div class="mk-site-footer__email-row"><input type="email" name="email" placeholder="Ваш Email" aria-label="Ваш Email" autocomplete="off" required><button type="submit" aria-label="Подписаться">→</button></div></form>
+      <form class="mk-site-footer__email" action="masterkit-news.html" method="get"><div class="mk-site-footer__email-row"><input type="email" name="email" placeholder="Ваш Email" aria-label="Ваш Email" autocomplete="off" required><button type="submit" aria-label="Подписаться"><span class="mk-icon-arrow" aria-hidden="true"></span></button></div></form>
     </div>
     <div class="mk-site-footer__nav">
       <div class="mk-site-footer__nav-row">

@@ -1,5 +1,5 @@
 import { assertRepository } from '../domain/contracts/repositories.js';
-import { MockNewsRepository } from '../infrastructure/repositories/mock/news-repository.js';
+import { BrowserNewsRepository } from '../infrastructure/repositories/browser/news-repository.js';
 import { createNewsService } from '../application/news/news-service.js';
 import { newsSelection } from '../config/news.js';
 import { MockDealerRepository } from '../infrastructure/repositories/mock/dealer-repository.js';
@@ -50,7 +50,7 @@ export function createApplication({ newsRepository, dealerRepository, catalogRep
     });
   return Object.freeze({
     get news() {
-      return news ??= createNewsService(assertRepository('NewsRepository', newsRepository ?? new MockNewsRepository()), newsSelection);
+      return news ??= createNewsService(assertRepository('NewsRepository', newsRepository ?? new BrowserNewsRepository()), newsSelection);
     },
     get dealers() {
       return dealers ??= createDealerService(assertRepository('DealerRepository', dealerRepository ?? new MockDealerRepository()));

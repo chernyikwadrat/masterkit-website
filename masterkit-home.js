@@ -29,6 +29,7 @@
   });
 
   let frame = 0;
+  let locationSearchReached = false;
   const syncProgress = () => {
     frame = 0;
     const maxScroll = Math.max(0, carousel.scrollWidth - carousel.clientWidth);
@@ -183,14 +184,15 @@
   let scrollIntent = 0;
   let headerDirectionTimer;
   let headerCrossingTimer;
+  let rootStyle = getComputedStyle(document.documentElement);
 
   const readNumberToken = (name, fallback) => {
-    const value = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name));
+    const value = Number.parseFloat(rootStyle.getPropertyValue(name));
     return Number.isFinite(value) ? value : fallback;
   };
 
   const readTimeToken = (name, fallback) => {
-    const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    const value = rootStyle.getPropertyValue(name).trim();
     const parsed = Number.parseFloat(value);
     if (!Number.isFinite(parsed)) return fallback;
     return value.endsWith('ms') ? parsed : parsed * 1000;
@@ -483,6 +485,7 @@
   };
 
   const resetHeaderOnViewportChange = () => {
+    rootStyle = getComputedStyle(document.documentElement);
     clearHeaderDirectionTimer();
     headerHidden = false;
     headerStuck = false;
@@ -530,13 +533,16 @@
   const update = () => {
     frame = 0;
     const heroPassed = hero.getBoundingClientRect().bottom <= 0;
-    const locationSearchVisible = locationSearch && (() => {
-      const bounds = locationSearch.getBoundingClientRect();
-      return bounds.top < window.innerHeight && bounds.bottom > 0;
-    })();
+    const locationSearchVisible = locationSearch
+      && getComputedStyle(locationSearch).display !== 'none'
+      && (() => {
+        const bounds = locationSearch.getBoundingClientRect();
+        return bounds.top < window.innerHeight;
+      })();
+    if (locationSearchVisible) locationSearchReached = true;
     const footer = document.querySelector('.mk-site-footer');
     const footerVisible = footer && footer.getBoundingClientRect().top < window.innerHeight;
-    compactButton.hidden = !(mobileQuery.matches && heroPassed && (!locationSearchVisible || footerVisible));
+    compactButton.hidden = !(mobileQuery.matches && heroPassed && !locationSearchReached && !footerVisible);
   };
   const requestUpdate = () => {
     if (!frame) frame = window.requestAnimationFrame(update);
@@ -549,7 +555,10 @@
 })();
 
 (function () {
-  const parallaxViewportQuery = window.matchMedia('(min-width: 0px)');
+  // Keep the mobile scroll path free of per-frame image transforms. The large
+  // hero bitmap is still rendered with the same static crop; only the desktop
+  // presentation uses the dynamic background/object-position motion.
+  const parallaxViewportQuery = window.matchMedia('(min-width: 651px)');
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const hero = document.querySelector('.home-hero');
   const club = document.querySelector('.home-club');

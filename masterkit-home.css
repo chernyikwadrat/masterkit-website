@@ -39,8 +39,9 @@
 
 @media (max-width: 650px) {
   .home-page .home-hero > img {
-    transform: scale(var(--mk-home-hero-parallax-scale)) translateY(var(--mk-home-hero-parallax-offset, var(--mk-space-0)));
+    transform: scale(var(--mk-home-hero-parallax-scale));
     transform-origin: center;
+    will-change: auto;
   }
 }
 

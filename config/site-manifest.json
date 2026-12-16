@@ -200,6 +200,18 @@
       "source": "src/presentation/templates/masterkit-news.html",
       "scope": "production"
     },
+    "masterkit-news-cms.html": {
+      "source": "src/presentation/templates/masterkit-news-cms.html",
+      "scope": "production"
+    },
+    "masterkit-news-cms.css": {
+      "source": "src/presentation/styles/masterkit-news-cms.css",
+      "scope": "production"
+    },
+    "masterkit-news-cms.js": {
+      "source": "src/bootstrap/legacy-entries/masterkit-news-cms.js",
+      "scope": "production"
+    },
     "masterkit-news.js": {
       "source": "src/bootstrap/legacy-entries/masterkit-news.js",
       "scope": "production"

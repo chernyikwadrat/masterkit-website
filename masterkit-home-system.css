@@ -551,7 +551,7 @@
   color: var(--mk-white);
   font-family: var(--mk-font-body);
   font-size: var(--mk-type-body-size);
-  line-height: var(--mk-type-body-line);
+  line-height: var(--mk-type-icon-line);
 }
 
 .home-page .home-club-status.is-open > .home-club-status-trigger::before { content: "−"; background: var(--mk-white); color: var(--mk-ink); }

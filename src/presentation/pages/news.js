@@ -19,6 +19,17 @@ function createArticleHeading(text) {
   return heading;
 }
 
+function createArticleList(items) {
+  const list = document.createElement('ul');
+  list.className = 'article-list';
+  for (const item of items) {
+    const listItem = document.createElement('li');
+    listItem.textContent = item;
+    list.append(listItem);
+  }
+  return list;
+}
+
 function splitFirstSentence(text) {
   const match = text.match(/^(.+?[.!?…])(?:\s+|$)([\s\S]*)$/);
   return match ? [match[1], match[2]] : [text, ''];
@@ -59,55 +70,82 @@ export function mountNews({ listing, article, categories, messages, dateConfig }
   if (articleTitle) {
     const { id, story, related = [] } = article;
     if (story) {
-      const bodyParagraphs = [story.detail, ...(story.bodyParagraphs ?? [])].filter(Boolean);
       document.title = messages.pageTitle(story.title);
       const promoArticle = document.querySelector('[data-promo-article]');
-      const isPromotion = story.category === 'promotions' && promoArticle;
-      document.body.classList.toggle('promo-article-page', Boolean(isPromotion));
+      const isPromotion = story.layout === 'promotion' || story.category === 'promotions';
+      const articleShell = document.querySelector('article.article-body');
+      document.body.classList.remove('promo-article-page');
+      document.querySelectorAll('.article-back .mk-tag__label').forEach((label) => {
+        label.textContent = isPromotion ? 'Ко всем акциям' : 'Ко всем новостям';
+      });
       const header = document.querySelector('.mk-topbar');
-      header?.classList.toggle('on-dark', Boolean(isPromotion));
-      header?.classList.toggle('on-light', !isPromotion);
-      if (isPromotion) {
+      header?.classList.remove('on-dark');
+      header?.classList.add('on-light');
+      if (promoArticle) promoArticle.hidden = true;
+      if (articleShell) articleShell.hidden = false;
+      if (isPromotion && promoArticle) {
+        document.body.classList.add('promo-article-page');
+        header?.classList.remove('on-light');
+        header?.classList.add('on-dark');
         document.querySelector('.article-title').hidden = true;
-        document.querySelector('.article-body').hidden = true;
+        articleShell.hidden = true;
         promoArticle.hidden = false;
+        promoArticle.querySelector('[data-promo-hero-image]').src = newsImagePath(story.promoImage ?? story.spotlightImage ?? story.image);
         promoArticle.querySelector('[data-promo-title]').textContent = story.title;
-        promoArticle.querySelector('[data-promo-hero-image]').src = newsImagePath(story.promoImage ?? story.image);
-        promoArticle.querySelector('[data-promo-meta]').textContent = messages.articleMeta(formatDate(story), categories[story.category]);
-        promoArticle.querySelector('[data-promo-summary]').textContent = story.summary || '';
-        const calloutTitle = promoArticle.querySelector('[data-promo-callout-title]');
-        calloutTitle.textContent = story.title;
-        promoArticle.querySelector('[data-promo-detail]').replaceChildren(
-          calloutTitle,
-          ...bodyParagraphs.map(text => createArticleParagraph(text, 'promo-article__copy'))
-        );
-        insertRelatedArticles(promoArticle.querySelector('.promo-article__body'), related, messages.relatedArticles, formatDate);
+        promoArticle.querySelector('[data-promo-meta]').textContent = messages.articleMeta(categories[story.category], formatDate(story));
+        promoArticle.querySelector('[data-promo-summary]').textContent = story.summary || story.detail || '';
+        const [calloutTitle, calloutRemainder] = splitFirstSentence(story.detail || '');
+        promoArticle.querySelector('[data-promo-callout-title]').textContent = calloutTitle;
+        const promoCopy = promoArticle.querySelector('[data-promo-copy]');
+        promoCopy.replaceChildren(...(story.bodyParagraphs ?? []).map(text => createArticleParagraph(text)));
+        if (calloutRemainder && !story.bodyParagraphs?.length) promoCopy.append(createArticleParagraph(calloutRemainder));
         return;
       }
+      document.querySelector('.article-title').hidden = false;
       articleTitle.textContent = story.title;
       document.querySelector('[data-article-meta]').textContent =
         messages.articleMeta(categories[story.category], formatDate(story));
       const copy = document.querySelector('[data-article-copy]');
-      const introText = story.summary || story.bodyParagraphs?.[0] || '';
-      const remainingBodyParagraphs = story.summary ? (story.bodyParagraphs ?? []) : (story.bodyParagraphs ?? []).slice(1);
+      const bodyParagraphs = story.bodyParagraphs ?? [];
       const [leadSentence, leadRemainder] = splitFirstSentence(story.detail || '');
-      copy.replaceChildren(
-        ...(introText ? [createArticleParagraph(introText)] : []),
+      const content = [
         ...(leadSentence ? [createArticleHeading(leadSentence)] : []),
-        ...(leadRemainder ? [createArticleParagraph(leadRemainder)] : []),
-        ...remainingBodyParagraphs.map(text => createArticleParagraph(text))
-      );
+        ...(story.summary ? [createArticleParagraph(story.summary)] : []),
+        ...(leadRemainder ? [createArticleParagraph(leadRemainder)] : [])
+      ];
+      const listAfter = Math.max(0, Math.min(story.listAfterParagraphs ?? bodyParagraphs.length, bodyParagraphs.length));
+      const appendLists = () => {
+        if (story.listGroups?.length) {
+          for (const group of story.listGroups) {
+            if (group.title) content.push(createArticleParagraph(group.title));
+            content.push(createArticleList(group.items));
+          }
+          return;
+        }
+        if (story.listItems?.length) {
+          if (story.listTitle) content.push(createArticleParagraph(story.listTitle));
+          content.push(createArticleList(story.listItems));
+        }
+      };
+      bodyParagraphs.forEach((text, index) => {
+        content.push(createArticleParagraph(text));
+        if (index + 1 === listAfter) appendLists();
+      });
+      if ((story.listItems?.length || story.listGroups?.length) && listAfter === 0) appendLists();
+      copy.replaceChildren(...content);
       if (story.image) {
         const images = document.createElement('div');
         images.className = 'article-images';
-        for (const file of new Set([story.image, story.articleImage].filter(Boolean))) {
+        const imageFiles = [...new Set([story.image, story.articleImage].filter(Boolean))];
+        images.classList.toggle('is-single', imageFiles.length === 1);
+        for (const file of imageFiles) {
           const image = document.createElement('img');
           image.src = newsImagePath(file);
           image.alt = '';
           images.append(image);
         }
-        const textParagraphs = [...copy.querySelectorAll('p')];
-        const imageAnchor = textParagraphs[1] || textParagraphs[0];
+        const heading = copy.querySelector('.heading-3');
+        const imageAnchor = heading?.nextElementSibling || heading || copy.querySelector('p');
         if (imageAnchor) imageAnchor.after(images);
         else copy.append(images);
       }

@@ -174,7 +174,7 @@ body:not(.home-page) .news-cta .cta-search button {
   line-height: var(--mk-type-body-line);
 }
 
-body:not(.home-page) .article-title h1,
+body:not(.home-page) .article-title h2 { line-height: var(--mk-type-heading-2-line); }
 body:not(.home-page) .promo-hero h1 { line-height: var(--mk-type-heading-1-line); }
 body.news-article-page { position: relative; }
 body.news-article-page .mk-topbar {
@@ -188,10 +188,12 @@ body.news-article-page .article-title {
   min-block-size: var(--mk-page-hero-height);
   padding: var(--mk-page);
 }
-body.news-article-page .article-title h1 {
+body.news-article-page .article-title h2 {
   width: 100%;
   max-width: none;
 }
+body.news-article-page .article-back--hero,
+body.promo-article-page .promo-article__back--hero { display: none; }
 body:not(.home-page) .article-content,
 body:not(.home-page) .promo-content { min-width: 0; }
 body.news-article-page .article-content {
@@ -477,7 +479,7 @@ body:not(.home-page) .contact-form textarea:focus-visible {
   body:not(.home-page) .mk-topbar,
   body:not(.home-page) .site-header-top,
   body:not(.home-page) .header { min-height: var(--mk-header-height-tablet); height: var(--mk-header-height-tablet); padding: var(--mk-space-20) var(--mk-page); }
-  body:not(.home-page) .article-title h1 { font-size: var(--mk-type-heading-1-size); }
+  body:not(.home-page) .article-title h2 { font-size: var(--mk-type-heading-2-size); }
   body:not(.home-page) .hero-search input { font-size: var(--mk-type-input-size); }
 }
 
@@ -508,10 +510,19 @@ body:not(.home-page) .contact-form textarea:focus-visible {
   body:not(.home-page) .news-hero h2 { font-size: var(--mk-type-heading-2-size); }
   body:not(.home-page) .news-cta .cta-search { min-height: 56px; height: 56px; gap: 12px; font-size: var(--mk-type-body-size); line-height: var(--mk-type-body-line); }
   body:not(.home-page) .news-cta .cta-search button { min-width: 0; min-height: 52px; height: 52px; padding: 10px 16px; font-size: var(--mk-type-body-size); line-height: var(--mk-type-body-line); }
-  body:not(.home-page) .article-title h1 { font-size: var(--mk-type-heading-1-size); }
+  body:not(.home-page) .article-title h2 { font-size: var(--mk-type-heading-2-size); }
   body.news-article-page .article-title {
     min-block-size: var(--mk-page-hero-height-mobile);
+    position: relative;
     padding: var(--mk-page);
+  }
+  body.news-article-page .article-title .article-back--hero {
+    display: inline-flex;
+    position: absolute;
+    inset-block-start: var(--mk-page);
+    inset-inline-start: var(--mk-space-0);
+    z-index: var(--mk-header-menu-z-index);
+    margin: var(--mk-space-0);
   }
   body.news-article-page .mk-topbar {
     position: relative;
@@ -519,9 +530,20 @@ body:not(.home-page) .contact-form textarea:focus-visible {
   }
   body.news-article-page .article-content { padding-right: var(--mk-space-0); }
   body.news-article-page .article-back { margin-block: var(--mk-space-0) var(--mk-space-16); }
-  body.news-article-page .article-images { grid-template-columns: 1fr; }
+  body.news-article-page .article-images { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   body.promo-article-page .promo-article__hero { min-block-size: var(--mk-page-hero-height-mobile); }
-  body.promo-article-page .promo-article__hero-title { font-size: var(--mk-type-heading-2-size); }
+  body.promo-article-page .promo-article__hero .promo-article__back--hero {
+    display: inline-flex;
+    position: absolute;
+    inset-block-start: calc(var(--mk-header-height-mobile) + var(--mk-page));
+    inset-inline-start: var(--mk-page);
+    z-index: var(--mk-header-menu-z-index);
+    margin: var(--mk-space-0);
+  }
+  body.promo-article-page .promo-article__hero-title {
+    font-size: var(--mk-type-heading-2-size);
+    line-height: var(--mk-type-heading-2-line);
+  }
   body.promo-article-page .promo-article__clubbar {
     align-items: center;
     flex-direction: row;
@@ -535,7 +557,11 @@ body:not(.home-page) .contact-form textarea:focus-visible {
   body.promo-article-page .promo-article__intro { padding-inline-end: var(--mk-card-padding-mobile); }
   body.promo-article-page .promo-article__callout,
   body.promo-article-page .promo-article__intro { padding: var(--mk-card-padding-mobile); }
-  body.news-article-page .article-images img { height: auto; }
+  body.news-article-page .article-images img {
+    aspect-ratio: 4 / 3;
+    height: auto;
+    object-fit: cover;
+  }
 
   body:not(.home-page) .contact-form .field,
   body:not(.home-page) .contact-form .field-wide {
