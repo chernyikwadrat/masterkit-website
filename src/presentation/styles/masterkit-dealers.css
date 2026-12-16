@@ -776,6 +776,14 @@ html:has(.dealer-table-wrap > .mk-disclosure-panel[style*="overflow: hidden"]) {
 }
 .marketplace-slider-control { display: none; }
 .marketplace-desktop-hero { display: none; }
+.marketplace-desktop-hero::before {
+  content: "";
+  position: absolute;
+  inset: var(--mk-space-0);
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(135deg, var(--mk-color-overlay-club) 0%, var(--mk-color-transparent) 58%);
+}
 
 .dealers-footer { grid-template-columns: var(--mk-grid-columns); background: var(--mk-white); }
 .dealers-footer .home-footer-brand { grid-column: 1 / span 2; }
@@ -815,7 +823,7 @@ html:has(.dealer-table-wrap > .mk-disclosure-panel[style*="overflow: hidden"]) {
     position: relative;
     display: block;
     grid-column: 1 / -1;
-    min-height: calc(var(--mk-space-240) + var(--mk-space-160) + var(--mk-space-64));
+    min-height: calc(var(--mk-space-240) + var(--mk-space-240) + var(--mk-space-160));
     min-width: 0;
     overflow: hidden;
     background: var(--mk-ink);
@@ -839,7 +847,7 @@ html:has(.dealer-table-wrap > .mk-disclosure-panel[style*="overflow: hidden"]) {
   .dealers-page .marketplace-desktop-hero__content {
     position: absolute;
     inset: var(--mk-space-24) auto auto var(--mk-space-24);
-    z-index: 1;
+    z-index: 2;
     color: var(--mk-white);
   }
   .dealers-page .marketplace-desktop-hero__content h2 {
@@ -1003,15 +1011,68 @@ html:has(.dealer-table-wrap > .mk-disclosure-panel[style*="overflow: hidden"]) {
   .marketplace-slider-control { grid-column: 1; }
   .marketplace-stat { display: flex; flex-direction: column; }
   .marketplace-logos { margin-top: var(--mk-space-16); }
-  .marketplace-cards { display: flex; flex-wrap: nowrap; gap: var(--mk-catalog-carousel-gap); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; }
-  .marketplace-cards > .partner-card { flex-basis: calc((100% - var(--mk-catalog-carousel-gap)) / var(--mk-about-carousel-mobile-visible-cards)); }
-  .marketplace-cards > .partner-card.partner-card--marketplace {
-    --mk-marketplace-photo-height: var(--mk-space-64);
-    min-height: var(--mk-about-partner-card-min-height);
-    padding-block-end: calc(var(--mk-card-padding-mobile) + var(--mk-marketplace-photo-height));
+  .dealers-page .marketplace-desktop-hero {
+    position: relative;
+    display: block;
+    grid-column: 1;
+    min-height: calc(var(--mk-space-240) + var(--mk-space-240) + var(--mk-space-48));
+    min-width: 0;
+    overflow: hidden;
+    background: var(--mk-white);
   }
-  .marketplace-slider-control { display: block; margin-top: var(--mk-space-16); }
-  .marketplace-cards .mk-card__body { padding: var(--mk-card-padding-mobile); }
+  .dealers-page .marketplace-desktop-hero picture {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+  .dealers-page .marketplace-desktop-hero__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .dealers-page .marketplace-desktop-hero__content {
+    position: absolute;
+    inset: var(--mk-space-16) var(--mk-space-16) auto;
+    z-index: 2;
+    color: var(--mk-white);
+  }
+  .dealers-page .marketplace-desktop-hero__content h2 {
+    width: 100%;
+    margin: 0;
+  }
+  .dealers-page .marketplace-desktop-hero__content .marketplace-logos { margin-top: var(--mk-space-16); }
+  .dealers-page .marketplace-desktop-hero__tabs {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--mk-space-2);
+    min-height: var(--mk-control-height-mobile);
+    background: var(--mk-color-transparent);
+    color: var(--mk-ink);
+  }
+  .dealers-page .marketplace-desktop-hero__tabs .mk-button {
+    position: relative;
+    inset: auto;
+    display: flex;
+    grid-column: auto;
+    width: 100%;
+    padding-inline: var(--mk-space-8);
+    border-inline-end: var(--mk-border-light);
+    visibility: visible;
+    opacity: 1;
+  }
+  .dealers-page .marketplace-desktop-hero__tabs .mk-button:last-child { border-inline-end: 0; }
+  .dealers-page .marketplace-stat,
+  .dealers-page .marketplace-cards,
+  .dealers-page .marketplace-slider-control { display: none; }
+  .dealers-page .marketplace-desktop-hero__tabs .home-arrow { display: none; }
   .dealers-footer { display: block; }
   .dealers-footer .home-footer-brand { margin-bottom: var(--mk-space-48); }
   .dealers-footer .home-footer-col { margin-top: var(--mk-space-32); }
