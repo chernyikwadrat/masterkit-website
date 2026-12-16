@@ -5,6 +5,7 @@ body.news-article-page .article-content .article-meta { margin-block-end: var(--
 body.news-article-page .article-images + .article-caption {
   margin-block-start: calc(var(--mk-space-8) - var(--mk-space-16));
 }
+body.news-article-page .article-images { margin-block: var(--mk-space-8); }
 body.news-article-page .news-index-related {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-block: var(--mk-space-40);
