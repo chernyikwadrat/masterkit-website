@@ -67,7 +67,16 @@ export function createCatalogSearchField({
   field, container, placeholderNode, ghostNode, getAnimatedValues, getGhostMatch,
   onInput, animate = true, placeholderText = '', hidePlaceholderOnFocus = true,
 }, { embedded = false, trimValue = false } = {}) {
-  const measureContext = document.createElement('canvas').getContext('2d');
+  const measureNode = document.createElement('span');
+  measureNode.setAttribute('aria-hidden', 'true');
+  Object.assign(measureNode.style, {
+    position: 'absolute',
+    visibility: 'hidden',
+    whiteSpace: 'pre',
+    width: 'max-content',
+    pointerEvents: 'none',
+  });
+  document.body.append(measureNode);
   // The menu keeps the cadence of the existing shared header placeholder.
   const createMotion = embedded ? createSearchPlaceholderMotion : createCatalogPlaceholderMotion;
   const motion = createMotion({
@@ -89,11 +98,21 @@ export function createCatalogSearchField({
       ghostNode.classList.remove('is-visible');
       return;
     }
-    const { fontWeight, fontSize, fontFamily, textTransform } = getComputedStyle(field);
-    measureContext.font = `${fontWeight} ${fontSize} ${fontFamily}`;
-    ghostNode.textContent = match.slice(value.length);
+    const styles = getComputedStyle(field);
+    const { fontWeight, fontSize, fontFamily, fontStyle, fontStretch, letterSpacing, textTransform } = styles;
+    Object.assign(measureNode.style, {
+      fontFamily,
+      fontSize,
+      fontWeight,
+      fontStyle,
+      fontStretch,
+      letterSpacing,
+      textTransform,
+    });
     const renderedValue = textTransform === 'uppercase' ? value.toLocaleUpperCase('ru') : value;
-    ghostNode.style.transform = `translateX(${measureContext.measureText(renderedValue).width}px)`;
+    measureNode.textContent = renderedValue;
+    ghostNode.textContent = match.slice(value.length);
+    ghostNode.style.transform = `translateX(${measureNode.getBoundingClientRect().width}px)`;
     ghostNode.classList.add('is-visible');
   }
 
