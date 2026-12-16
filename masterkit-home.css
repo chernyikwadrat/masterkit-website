@@ -47,7 +47,7 @@
 
 @media (min-width: 1024px) {
   .home-page .home-hero {
-    background-image: url('assets/photostyle/home-hero-wide.png');
+    background-image: url('assets/figma/pages/promo-detail-brake.png');
     background-position: center calc(54% + var(--mk-home-hero-parallax-offset));
     background-repeat: no-repeat;
     background-size: cover;
@@ -120,7 +120,7 @@
 
 @media (min-width: 651px) and (max-width: 1023px) {
   .home-page .home-hero {
-    background-image: url('assets/photostyle/home-hero-wide.png');
+    background-image: url('assets/figma/pages/promo-detail-brake.png');
     background-position: center calc(54% + var(--mk-home-hero-parallax-offset));
     background-repeat: no-repeat;
     background-size: cover;

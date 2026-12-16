@@ -306,7 +306,7 @@ video { max-width: 100%; }
     flex: 0 0 auto;
     background: var(--mk-color-surface-detail);
   }
-  .home-page .home-club { --mk-club-height: 120vh; overflow-anchor: none; }
+  .home-page .home-club { --mk-club-height: var(--mk-full-viewport-height); overflow-anchor: none; }
 
   .home-page .home-hero-search-group {
     position: relative;

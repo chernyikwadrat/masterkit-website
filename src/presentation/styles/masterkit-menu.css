@@ -502,7 +502,7 @@ body .mk-mega-menu [data-product-preview] .tile-name {
   justify-content: space-between;
   column-gap: var(--mk-space-16);
   padding: var(--mk-space-16);
-  background: var(--mk-ink) url("assets/figma/home/raw_image_11.png") center / cover no-repeat;
+  background: linear-gradient(90deg, var(--mk-color-overlay-club) 0%, var(--mk-color-transparent) 82%), var(--mk-ink) url("assets/photostyle/tryon/club-mechanic.png") center / cover no-repeat;
 }
 
 .mk-menu-club .heading-3,
