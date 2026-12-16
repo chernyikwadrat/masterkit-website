@@ -538,7 +538,7 @@
 }
 
 .home-page .home-club-status-trigger::before {
-  content: "+";
+  content: "";
   flex: 0 0 var(--mk-space-16);
   display: inline-grid;
   place-items: center;
@@ -548,13 +548,24 @@
   justify-content: center;
   border-radius: var(--mk-radius-pill);
   background: var(--mk-red);
+  background-image:
+    linear-gradient(var(--mk-white), var(--mk-white)),
+    linear-gradient(var(--mk-white), var(--mk-white));
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: var(--mk-space-8) var(--mk-space-2), var(--mk-space-2) var(--mk-space-8);
   color: var(--mk-white);
   font-family: var(--mk-font-body);
   font-size: var(--mk-type-body-size);
   line-height: var(--mk-type-icon-line);
 }
 
-.home-page .home-club-status.is-open > .home-club-status-trigger::before { content: "−"; background: var(--mk-white); color: var(--mk-ink); }
+.home-page .home-club-status.is-open > .home-club-status-trigger::before {
+  background-color: var(--mk-white);
+  background-image: linear-gradient(var(--mk-ink), var(--mk-ink));
+  background-size: var(--mk-space-8) var(--mk-space-2);
+  color: var(--mk-ink);
+}
 
 .home-page .home-club-status-panel {
   position: relative;

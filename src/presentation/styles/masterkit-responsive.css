@@ -816,7 +816,7 @@ video { max-width: 100%; }
   }
   .home-page .home-club-status-trigger::before { order: 2; margin-left: auto; }
   .home-page .home-club-status.is-open > .home-club-status-trigger::before {
-    background: var(--mk-color-surface-control);
+    background-color: var(--mk-color-surface-control);
   }
   .home-page .home-club-status-panel {
     margin: var(--mk-space-0);
