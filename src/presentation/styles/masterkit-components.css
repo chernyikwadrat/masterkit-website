@@ -162,8 +162,8 @@
   background-size: contain;
 }
 
-.mk-button--dark .home-arrow,
-.home-cta-search button .home-arrow {
+.mk-button--dark .home-arrow:not(:has(.home-arrow__track)),
+.home-cta-search button .home-arrow:not(:has(.home-arrow__track)) {
   background-image: url("assets/figma/arrow-right-white.svg");
 }
 
