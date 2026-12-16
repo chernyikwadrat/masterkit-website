@@ -321,6 +321,10 @@ body.news-article-page.promo-article-page article.article-body { display: grid; 
 
   .news-lead-card:first-child { border-block-start: var(--mk-border-light); }
 
+  .news-lead-card:first-child:is(:hover, :focus-visible) {
+    border-block-start-color: var(--mk-red);
+  }
+
   .news-lead-card:last-child { border-block-end: 0; }
 
   .news-lead-card .mk-card__body {

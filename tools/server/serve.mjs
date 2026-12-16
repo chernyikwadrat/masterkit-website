@@ -1,7 +1,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { pipeline } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
 import { build } from '../build/build.mjs';
 import { projectRoot, manifest, listFiles } from '../build/paths.mjs';
 
@@ -17,6 +17,7 @@ const mime = {
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
   '.ttf': 'font/ttf', '.woff': 'font/woff', '.woff2': 'font/woff2', '.ico': 'image/x-icon',
+  '.pdf': 'application/pdf',
 };
 const server = http.createServer(async (request, response) => {
   if (!['GET', 'HEAD'].includes(request.method)) {
@@ -56,9 +57,7 @@ const server = http.createServer(async (request, response) => {
       'Cache-Control': development ? 'no-store' : 'no-cache',
     });
     if (request.method === 'HEAD') { response.end(); return; }
-    const stream = handle.createReadStream();
-    handle = undefined;
-    pipeline(stream, response, () => {});
+    await pipeline(handle.createReadStream(), response);
   } catch {
     if (!response.headersSent) { response.writeHead(500); response.end(); }
     else response.destroy();

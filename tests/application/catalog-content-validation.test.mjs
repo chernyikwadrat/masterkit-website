@@ -3,10 +3,25 @@ import assert from 'node:assert/strict';
 import { productGroups } from '../../src/config/product-groups.js';
 import { validateCatalogContent } from '../../src/domain/rules/catalog-content-validation.js';
 import { arrangeManagedCatalogCards } from '../../src/domain/rules/catalog-layout-pattern.js';
+import { catalogCardId, catalogCardKey } from '../../src/domain/rules/catalog-card-id.js';
 
 test('catalog tile content keeps the existing fixture contract', () => {
   const result = validateCatalogContent(productGroups);
   assert.equal(result.valid, true, result.issues.map(item => `${item.path}: ${item.message}`).join('\n'));
+});
+
+test('catalog editor can save metadata for existing and new cards with Cyrillic names', () => {
+  const existing = ['Цепи ГРМ', 'l'];
+  const added = ['Новая карточка', 'vertical', catalogCardId('Новая карточка')];
+  const section = {
+    id: 'engine', title: 'Engine Parts', cards: [existing, added],
+    cardMeta: {
+      [catalogCardKey(existing)]: { name: 'Цепи ГРМ', description: 'Описание' },
+      [catalogCardKey(added)]: { image: 'assets/catalog/new.png' },
+    },
+  };
+  assert.deepEqual(validateCatalogContent([section]), { valid: true, issues: [] });
+  assert.equal(validateCatalogContent([{ ...section, cards: {} }]).valid, false);
 });
 
 test('catalog tile content rejects duplicate ids and unknown tile types', () => {

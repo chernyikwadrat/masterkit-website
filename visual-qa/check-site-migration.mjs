@@ -52,7 +52,12 @@ async function capture(version,baseUrl,viewport,name,url){
   await page.waitForFunction(()=>document.querySelector('.item .row-button')?.getAttribute('aria-expanded')==='true');
  }
  if(['groups','search'].includes(name))await page.locator('#catalog-search-input').focus();
+ if(name==='home'){
+  // Focus stops the typing demo so both builds are captured in the same state.
+  await page.locator('#home-catalog-search-input').evaluate(input => input.focus({preventScroll:true}));
+ }
  if(name==='parts')await page.waitForSelector('.item');
+ if(name==='dealers')await page.locator('#dealer-list [data-dealer-city-open]').first().waitFor();
  await page.evaluate(async()=>{
   await document.fonts.ready;
   document.querySelectorAll('img[loading="lazy"]').forEach(img=>img.loading='eager');

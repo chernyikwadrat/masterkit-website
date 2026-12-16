@@ -91,7 +91,10 @@ function checkSharedSearchContract() {
     }
   }
 
-  if (!fs.readFileSync(path.join(root, 'src/presentation/pages/catalog/group-search.js'), 'utf8').includes('search-suggestions-note machine-suggestion-label')) {
+  const vehicleSuggestionViews = fs.readFileSync(
+    path.join(root, 'src/presentation/components/vehicle-suggestion-views.js'), 'utf8'
+  );
+  if (!vehicleSuggestionViews.includes('search-suggestions-note machine-suggestion-label')) {
     issue(errors, 'Подсказки марок/моделей не используют общий стиль .search-suggestions-note');
   }
 

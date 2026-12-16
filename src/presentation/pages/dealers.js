@@ -1,3 +1,5 @@
+import { createDealerMap } from './dealers/map.js';
+
 export function mountDealers(dealerDirectory) {
   const page = document.querySelector('.dealers-page');
   if (!page) return;
@@ -7,12 +9,18 @@ export function mountDealers(dealerDirectory) {
   const initialType = urlParams.get('type') === 'Розничные' ? 'Розничные' : 'Оптовые';
   const initialView = urlParams.get('view') === 'dealers' ? 'dealers' : 'cities';
   const citiesPerPage = 10;
-  const state = { query: initialQuery, type: initialType, view: initialView, limit: citiesPerPage, openCity: null, openDealerId: null };
+  const state = {
+    query: initialQuery,
+    type: initialType,
+    view: initialView,
+    limit: citiesPerPage,
+    openCity: null,
+    openDealerId: null,
+  };
   const input = document.querySelector('#dealer-search-input');
   const form = document.querySelector('#dealer-search-form');
   const clearSearch = form?.querySelector('.search-clear-button');
   const list = document.querySelector('#dealer-list');
-  const mapElement = document.querySelector('#dealer-open-map');
   const empty = document.querySelector('#dealer-empty');
   const reset = document.querySelector('#dealer-reset');
   const listCta = document.querySelector('#dealer-list-cta');
@@ -27,8 +35,12 @@ export function mountDealers(dealerDirectory) {
   const marketplaceDesktopHero = document.querySelector('.marketplace-desktop-hero');
   let cityAccordionInitialized = false;
 
-  const marketplaceNames = (dealerDirectory.partners.marketplaces ?? []).map(item => typeof item === 'string' ? item : item.name);
-  const marketplaceLinks = new Map((dealerDirectory.partners.marketplaceLinks ?? []).map(item => [item.name, item.url]));
+  const marketplaceNames = (dealerDirectory.partners.marketplaces ?? []).map((item) =>
+    typeof item === 'string' ? item : item.name
+  );
+  const marketplaceLinks = new Map(
+    (dealerDirectory.partners.marketplaceLinks ?? []).map((item) => [item.name, item.url])
+  );
   const syncMarketplaceContent = () => {
     const tabs = [...document.querySelectorAll('.marketplace-desktop-hero__tabs button')];
     const cards = [...document.querySelectorAll('#marketplace-cards .partner-card')];
@@ -41,7 +53,9 @@ export function mountDealers(dealerDirectory) {
         button.disabled = false;
         button.removeAttribute('aria-disabled');
         button.removeAttribute('title');
-        button.addEventListener('click', () => window.open(url, '_blank', 'noopener,noreferrer'), { once: true });
+        button.addEventListener('click', () => window.open(url, '_blank', 'noopener,noreferrer'), {
+          once: true,
+        });
       } else {
         button.disabled = true;
         button.setAttribute('aria-disabled', 'true');
@@ -57,7 +71,9 @@ export function mountDealers(dealerDirectory) {
 
   if (marketplaceDesktopHero) {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const distance = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mk-parallax-max-offset')) || 0) * 2;
+    const distance =
+      (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mk-parallax-max-offset')) ||
+        0) * 2;
     let parallaxFrame = 0;
     const updateMarketplaceParallax = () => {
       parallaxFrame = 0;
@@ -75,7 +91,8 @@ export function mountDealers(dealerDirectory) {
     window.addEventListener('scroll', requestMarketplaceParallax, { passive: true });
     window.addEventListener('resize', requestMarketplaceParallax);
     reducedMotion.addEventListener('change', requestMarketplaceParallax);
-    if ('ResizeObserver' in window) new ResizeObserver(requestMarketplaceParallax).observe(marketplaceDesktopHero);
+    if ('ResizeObserver' in window)
+      new ResizeObserver(requestMarketplaceParallax).observe(marketplaceDesktopHero);
     requestMarketplaceParallax();
   }
 
@@ -91,7 +108,10 @@ export function mountDealers(dealerDirectory) {
         : 1;
       const progressRatio = maxScroll ? Math.min(1, marketplaceCarousel.scrollLeft / maxScroll) : 0;
       marketplaceThumb.style.setProperty('--mk-carousel-thumb-width', `${viewportRatio * 100}%`);
-      marketplaceThumb.style.setProperty('--mk-carousel-thumb-offset', `${progressRatio * (100 - viewportRatio * 100)}%`);
+      marketplaceThumb.style.setProperty(
+        '--mk-carousel-thumb-offset',
+        `${progressRatio * (100 - viewportRatio * 100)}%`
+      );
       marketplaceControl.setAttribute('aria-valuenow', String(Math.round(progressRatio * 100)));
     };
     const scheduleMarketplaceProgress = () => {
@@ -141,7 +161,11 @@ export function mountDealers(dealerDirectory) {
     input.focus({ preventScroll: true });
   });
 
-  const escapeHtml = (value) => String(value).replace(/[&<>'"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
+  const escapeHtml = (value) =>
+    String(value).replace(
+      /[&<>'"]/g,
+      (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[char]
+    );
   const pluralize = (count, one, few, many) => {
     const mod10 = count % 10;
     const mod100 = count % 100;
@@ -151,7 +175,7 @@ export function mountDealers(dealerDirectory) {
   };
   const countLabel = (count, one, few, many) => `${count} ${pluralize(count, one, few, many)}`;
   const filteredDealers = () => dealerDirectory.filter(state);
-  const inferViewFromQuery = query => dealerDirectory.inferView(query, state.type, state.view);
+  const inferViewFromQuery = (query) => dealerDirectory.inferView(query, state.type, state.view);
   const groupDealerResults = dealerDirectory.group;
 
   const syncSearchModes = () => {
@@ -169,307 +193,34 @@ export function mountDealers(dealerDirectory) {
     });
   };
 
-  let openMap = null;
-  let mapClusterer = null;
-  let mapMarkers = [];
-  const dealerFocusZoom = 14;
-  const dealerLabelZoom = 13;
-  const dealerMapBehaviors = ['drag', 'pinchZoom', 'dblClick'];
-  let DealerMapMarker = null;
-  let DetailedDealerMapMarker = null;
-  let showDealerMapLabels = false;
   const dealerContacts = dealerDirectory.partners.contacts;
   const dealerAddress = (dealer) => `${escapeHtml(dealer.city)}, ${escapeHtml(dealer.address)}`;
-  const dealerContactTags = () => `<a class="mk-tag label dealer-contact-tag" href="mailto:${escapeHtml(dealerContacts.email)}">${escapeHtml(dealerContacts.email)}</a><a class="mk-tag label dealer-contact-tag" href="tel:${escapeHtml(dealerContacts.phone)}"><span class="dealer-contact-tag__phone-label">${escapeHtml(dealerContacts.phoneLabel)}</span></a>`;
-  const dealerSiteTag = (website) => `<a class="mk-dealer-result__website mk-tag label dealer-contact-tag dealer-site-tag" href="https://${escapeHtml(website)}" target="_blank" rel="noreferrer"><span>${escapeHtml(website)}</span></a>`;
-  const dealerMapCard = (dealer) => `<article class="mk-card dealer-map-popup">
-    <div class="mk-card__body">
-      <h3 class="mk-card__title heading-3">${escapeHtml(dealer.name)}</h3>
-      <p class="body dealer-map-popup__address">${dealerAddress(dealer)}</p>
-      <div class="dealer-map-popup__contacts">${dealerContactTags()}${dealerSiteTag(dealer.website)}</div>
-    </div>
-  </article>`;
-  const mapSection = page.querySelector('#map');
-  const mapResults = mapSection.querySelector('#dealer-map-results');
-  let mapSelection = null;
-  let mapGroup = null;
-  let mapMatches = [];
-
-  const renderMapPanel = () => {
-    if (mapSection.classList.contains('is-map-panel-open') !== Boolean(mapGroup)) {
-      mapSection.classList.toggle('is-map-panel-open', Boolean(mapGroup));
-    }
-    if (!mapGroup) {
-      mapResults.innerHTML = '<p class="body" role="status">Выберите точку на карте или воспользуйтесь списком ниже.</p>';
-      return;
-    }
-    const dealers = mapGroup;
-    mapResults.innerHTML = `
-      <button class="mk-tag label" type="button" data-map-back>Все точки</button>
-      ${dealers.length ? `<ul class="dealer-map-popup__addresses">${dealers.map((dealer) => `
-        <li><button class="dealer-map-result body" type="button" data-map-point="${escapeHtml(dealer.id)}">
-          <strong>${dealerAddress(dealer)}</strong><span>${escapeHtml(dealer.name)}</span>
-        </button></li>`).join('')}</ul>` : '<p class="body" role="status">Точки не найдены. Измените запрос или область карты.</p>'}`;
-  };
-
-  const syncMapResults = (dealers, recenter = false) => {
-    mapSelection = null;
-    mapGroup = null;
-    mapMatches = dealers;
-    mapElement.querySelector('.dealer-map-popup')?.remove();
-    syncOpenMapMarkers(mapMatches);
-    if (recenter && openMap && state.query.trim() && mapMatches.length) {
-      const coordinates = mapMatches.map((dealer) => [dealer.coordinates[1], dealer.coordinates[0]]);
-      const longitudes = coordinates.map(([longitude]) => longitude);
-      const latitudes = coordinates.map(([, latitude]) => latitude);
-      openMap.setLocation({
-        center: [(Math.min(...longitudes) + Math.max(...longitudes)) / 2, (Math.min(...latitudes) + Math.max(...latitudes)) / 2],
-        zoom: Math.min(dealerFocusZoom, 10),
-        duration: 250,
-        easing: 'ease-in-out'
-      });
-    }
-    renderMapPanel();
-  };
-
-  const selectMapDealer = (dealer) => {
-    if (!openMap) return;
-    mapSelection = dealer;
-    mapGroup = null;
-    mapElement.querySelector('.dealer-map-popup')?.remove();
-    mapElement.insertAdjacentHTML('beforeend', dealerMapCard(dealer));
-    renderMapPanel();
-    openMap.setLocation({
-      center: [dealer.coordinates[1], dealer.coordinates[0]],
-      zoom: dealerFocusZoom,
-      duration: 350,
-      easing: 'ease-in-out'
-    });
-  };
-
-  const createDealerMarker = ({ geometry, properties: { dealer } }) => {
-    if (showDealerMapLabels && DetailedDealerMapMarker) {
-      return new DetailedDealerMapMarker({
-        coordinates: geometry.coordinates,
-        title: dealer.name,
-        subtitle: `${dealer.city}, ${dealer.address}`,
-        color: getComputedStyle(mapElement).getPropertyValue('--mk-red').trim(),
-        size: 'normal',
-        iconName: 'fallback',
-        onClick: () => selectMapDealer(dealer)
-      });
-    }
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'dealer-map-marker-wrap dealer-map-point';
-    button.setAttribute('aria-label', `${dealer.name}, ${dealer.city}, ${dealer.address}`);
-    button.innerHTML = '<span class="dealer-map-marker" aria-hidden="true"></span>';
-    button.addEventListener('click', event => {
-      event.stopPropagation();
-      selectMapDealer(dealer);
-    });
-    return new DealerMapMarker({ coordinates: geometry.coordinates }, button);
-  };
-
-  const dealerMapFeatures = (dealers) => dealers.filter(({ coordinates }) =>
-    Array.isArray(coordinates) && coordinates.length === 2 && coordinates.every(Number.isFinite)
-  ).map(dealer => ({
-    type: 'Feature',
-    id: dealer.id,
-    geometry: { type: 'Point', coordinates: [dealer.coordinates[1], dealer.coordinates[0]] },
-    properties: { dealer }
-  }));
-
-  const syncOpenMapMarkers = (dealers) => {
-    if (!openMap || !DealerMapMarker) return;
-    const features = dealerMapFeatures(dealers);
-    if (mapClusterer) {
-      mapClusterer.update({ features });
-      return;
-    }
-    mapMarkers.forEach((marker) => openMap.removeChild(marker));
-    mapMarkers = features.map(createDealerMarker);
-    mapMarkers.forEach(marker => openMap.addChild(marker));
-  };
-
-  const createDealerCluster = (YMapMarker, coordinates, features) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'dealer-map-marker-wrap dealer-map-cluster';
-    button.setAttribute('aria-label', `Показать ${countLabel(features.length, 'точку продаж', 'точки продаж', 'точек продаж')}`);
-    button.innerHTML = `<span class="dealer-map-marker"><span class="dealer-map-marker__count label">${features.length}</span></span>`;
-    button.addEventListener('click', event => {
-      event.stopPropagation();
-      mapSelection = null;
-      mapElement.querySelector('.dealer-map-popup')?.remove();
-      const zoom = openMap.zoom;
-      const clusterZoomLimit = 19;
-      mapGroup = zoom >= clusterZoomLimit ? features.map(feature => feature.properties.dealer) : null;
-      renderMapPanel();
-      if (mapGroup) return;
-      openMap.setLocation({ center: coordinates, zoom: Math.min(zoom + 3, clusterZoomLimit), duration: 350, easing: 'ease-in-out' });
-    });
-    return new YMapMarker({ coordinates }, button);
-  };
-
-  const initOpenMap = async () => {
-    if (!mapElement || location.protocol === 'file:') return;
-    try {
-      await window.ymaps3.ready;
-      const { YMap, YMapDefaultSchemeLayer, YMapDefaultFeaturesLayer, YMapControls, YMapMarker, YMapListener } = window.ymaps3;
-      window.ymaps3.import.registerCdn('https://cdn.jsdelivr.net/npm/{package}', [
-        '@yandex/ymaps3-markers@0.0.1',
-        '@yandex/ymaps3-controls@0.0.1',
-        '@yandex/ymaps3-default-ui-theme@0.0.1',
-        '@yandex/ymaps3-clusterer@0.0'
-      ]);
-      let controlsModule;
-      try {
-        controlsModule = await window.ymaps3.import('@yandex/ymaps3-controls@0.0.1');
-      } catch (error) {
-        try {
-          controlsModule = await window.ymaps3.import('@yandex/ymaps3-default-ui-theme@0.0.1');
-        } catch (fallbackError) {
-          // Controls are optional: a CDN failure must not take down the base map.
-          console.warn('Yandex map controls could not be loaded', fallbackError);
-        }
-      }
-      DealerMapMarker = YMapMarker;
-      try {
-        const markers = await window.ymaps3.import('@yandex/ymaps3-markers@0.0.1');
-        DetailedDealerMapMarker = markers.YMapDefaultMarker;
-      } catch (error) {
-        console.warn('Yandex map detail labels could not be loaded', error);
-      }
-      const schemeOptions = {};
-      try {
-        const response = await fetch('assets/dealer-yandex-map-style.json');
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const customization = await response.json();
-        if (!Array.isArray(customization)) throw new TypeError('Expected an array of map style rules');
-        schemeOptions.customization = customization;
-      } catch (error) {
-        console.warn('Yandex map style could not be loaded', error);
-      }
-      const [longitude, latitude] = (mapElement.dataset.mapCenter || '95,61').split(',').map(Number);
-      const zoom = Number(mapElement.dataset.mapZoom || 4);
-      openMap = new YMap(mapElement, {
-        location: { center: [longitude, latitude], zoom },
-        theme: 'light',
-        mode: 'vector',
-        behaviors: dealerMapBehaviors
-      });
-      openMap.addChild(new YMapDefaultSchemeLayer(schemeOptions));
-      openMap.addChild(new YMapDefaultFeaturesLayer({}));
-      let buildClusterer;
-      try {
-        const { YMapClusterer, clusterByGrid } = await window.ymaps3.import('@yandex/ymaps3-clusterer');
-        const clusterGridSize = Number.parseFloat(
-          getComputedStyle(mapElement).getPropertyValue('--mk-dealer-map-cluster-grid-size')
-        );
-        const method = clusterByGrid({ gridSize: clusterGridSize });
-        buildClusterer = () => new YMapClusterer({
-          method,
-          features: dealerMapFeatures(mapMatches),
-          marker: createDealerMarker,
-          cluster: (coordinates, features) => createDealerCluster(YMapMarker, coordinates, features)
-        });
-        mapClusterer = buildClusterer();
-        openMap.addChild(mapClusterer);
-        mapMarkers.forEach(marker => openMap.removeChild(marker));
-        mapMarkers = [];
-      } catch (error) {
-        console.warn('Yandex map clustering could not be loaded', error);
-      }
-      if (controlsModule?.YMapZoomControl) {
-        const controls = new YMapControls({ position: 'right' });
-        controls.addChild(new controlsModule.YMapZoomControl({ easing: 'ease-in-out' }));
-        openMap.addChild(controls);
-      }
-      if (DetailedDealerMapMarker) {
-        let detailFrame = 0;
-        openMap.addChild(new YMapListener({
-          onUpdate: () => {
-            if (detailFrame || (openMap.zoom >= dealerLabelZoom) === showDealerMapLabels) return;
-            detailFrame = requestAnimationFrame(() => {
-              detailFrame = 0;
-              const next = openMap.zoom >= dealerLabelZoom;
-              if (next === showDealerMapLabels) return;
-              showDealerMapLabels = next;
-              if (mapClusterer && buildClusterer) {
-                // The clusterer caches marker entities. Rebuild only when the zoom crosses the label threshold.
-                openMap.removeChild(mapClusterer);
-                mapClusterer = buildClusterer();
-                openMap.addChild(mapClusterer);
-              } else {
-                syncOpenMapMarkers(mapMatches);
-              }
-            });
-          }
-        }));
-      }
-      mapElement.classList.add('is-live');
-      syncMapResults(mapMatches, true);
-      initMapViewport();
-      bindMapWheelZoom();
-    } catch (error) {
-      console.error('Yandex Maps API failed to initialize', error);
-      mapElement.classList.remove('is-live');
-      renderMapPanel();
-    }
-  };
-
-  const bindMapWheelZoom = () => {
-    let wheelZoomEnabled = false;
-    const setWheelZoom = enabled => {
-      if (enabled === wheelZoomEnabled) return;
-      openMap.setBehaviors(enabled ? [...dealerMapBehaviors, 'scrollZoom'] : dealerMapBehaviors);
-      wheelZoomEnabled = enabled;
-    };
-    const restore = () => setWheelZoom(false);
-    mapElement.addEventListener('wheel', event => {
-      if (!event.deltaY || (!event.ctrlKey && !event.metaKey)) {
-        restore();
-        return;
-      }
-      event.preventDefault();
-      setWheelZoom(true);
-    }, { capture: true, passive: false });
-    mapElement.addEventListener('pointerleave', restore);
-    window.addEventListener('scroll', restore, { passive: true });
-  };
-
-  const initMapViewport = () => {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const followingSection = form.closest('main');
-    let frame = 0;
-    const sync = () => {
-      frame = 0;
-      const rect = mapSection.getBoundingClientRect();
-      // The following section overlaps the map without changing the map's position.
-      if (!reducedMotion.matches) {
-        const progress = Math.max(0, Math.min(1, -rect.top / rect.height));
-        page.style.setProperty('--mk-dealer-map-overlay-progress', progress * (2 - progress));
-      }
-      const visibleBottom = Math.min(rect.bottom, followingSection.getBoundingClientRect().top);
-      page.classList.toggle('is-dealer-map-in-view', window.scrollY > 0 && rect.top < window.innerHeight && visibleBottom > 0);
-    };
-    const requestSync = () => {
-      if (!frame) frame = window.requestAnimationFrame(sync);
-    };
-    window.addEventListener('scroll', requestSync, { passive: true });
-    window.addEventListener('resize', requestSync);
-    reducedMotion.addEventListener('change', requestSync);
-    sync();
-  };
+  const dealerContactTags = () =>
+    `<a class="mk-tag label dealer-contact-tag" href="mailto:${escapeHtml(dealerContacts.email)}">${escapeHtml(dealerContacts.email)}</a><a class="mk-tag label dealer-contact-tag" href="tel:${escapeHtml(dealerContacts.phone)}"><span class="dealer-contact-tag__phone-label">${escapeHtml(dealerContacts.phoneLabel)}</span></a>`;
+  const dealerSiteTag = (website) =>
+    `<a class="mk-dealer-result__website mk-tag label dealer-contact-tag dealer-site-tag" href="https://${escapeHtml(website)}" target="_blank" rel="noreferrer"><span>${escapeHtml(website)}</span></a>`;
+  const { syncMapResults, focusDealerOnMap, initOpenMap, bindMapResults } = createDealerMap({
+    page,
+    form,
+    dealerDirectory,
+    escapeHtml,
+    dealerAddress,
+    dealerContactTags,
+    dealerSiteTag,
+    countLabel,
+    getQuery: () => state.query,
+  });
 
   const dealerTableRow = (network, cityIndex, networkIndex, cityOpen) => {
     const open = cityOpen && state.openDealerId === network.id;
     const controls = `dealer-${cityIndex}-${networkIndex}`;
     const name = escapeHtml(network.name);
-    const addresses = network.dealers.map((dealer) =>
-      `<a class="mk-dealer-result__map-link" href="#map" data-map-dealer-id="${escapeHtml(dealer.id)}">${escapeHtml(dealer.address)}</a>`
-    ).join('');
+    const addresses = network.dealers
+      .map(
+        (dealer) =>
+          `<a class="mk-dealer-result__map-link" href="#map" data-map-dealer-id="${escapeHtml(dealer.id)}">${escapeHtml(dealer.address)}</a>`
+      )
+      .join('');
     const panelState = open ? '' : ' hidden inert aria-hidden="true"';
     return `<tr tabindex="0" class="mk-machine-row mk-machine-row--detail ${open ? 'compat-group-open compat-group-open-row' : 'compat-group-collapsed'}" data-showcase-group="${escapeHtml(network.id)}" data-dealer-group="${escapeHtml(network.id)}">
       <td class="compat-group compat-group-0" aria-hidden="true"></td>
@@ -478,19 +229,27 @@ export function mountDealers(dealerDirectory) {
       <td class="compat-data" data-col="4" data-label="Адрес"><div id="${controls}-addresses" class="mk-disclosure-panel"${panelState}><div class="dealer-table__addresses">${addresses}</div></div><button class="mk-machine-row__toggle compat-group-toggle" type="button" data-dealer-open="${escapeHtml(network.id)}" aria-controls="${controls}-contacts ${controls}-addresses" aria-expanded="${open}" aria-label="${open ? 'Свернуть' : 'Раскрыть'} ${name}" data-dealer-name="${name}"><span class="mk-machine-row__disclosure compat-group-disclosure mk-disclosure" aria-hidden="true"></span></button></td>
     </tr>`;
   };
-  const cityButton = (city, open, panelId) => `<button class="dealer-city-table__trigger body" type="button" ${panelId ? `data-dealer-city-open="${city}" aria-expanded="${open}" aria-controls="${panelId}"` : 'disabled aria-expanded="false"'}><span>${city}</span><span class="mk-machine-row__disclosure compat-group-disclosure mk-disclosure" aria-hidden="true"></span></button>`;
+  const cityButton = (city, open, panelId) =>
+    `<button class="dealer-city-table__trigger body" type="button" ${panelId ? `data-dealer-city-open="${city}" aria-expanded="${open}" aria-controls="${panelId}"` : 'disabled aria-expanded="false"'}><span>${city}</span><span class="mk-machine-row__disclosure compat-group-disclosure mk-disclosure" aria-hidden="true"></span></button>`;
   const dealerCityRows = (groups, nextCity, offset = 0) => {
-    const cities = groups.map((group, position) => {
-      const index = offset + position;
-      const open = state.openCity === group.city;
-      const city = escapeHtml(group.city);
-      const panelId = `dealer-city-panel-${index}`;
-      const visibleNetworks = group.byBrand ? group.networks.slice(0, state.limit) : group.networks;
-      const rows = visibleNetworks.map((network, networkIndex) => dealerTableRow(network, index, networkIndex, open)).join('');
-      const hasMoreNetworks = group.byBrand && group.networks.length > state.limit;
-      const morePreview = hasMoreNetworks ? '<tr class="dealer-brand-more-preview" aria-hidden="true"><td colspan="4"></td></tr>' : '';
-      const moreButton = hasMoreNetworks ? '<button class="load-more-button search-mode-tag label dealer-load-more-inline" type="button" data-dealer-load-more><span class="mk-tag__label">Загрузить еще</span></button>' : '';
-      return `<div class="dealer-city-table${group.byBrand ? ' dealer-city-table--by-brand' : ''}">
+    const cities = groups
+      .map((group, position) => {
+        const index = offset + position;
+        const open = state.openCity === group.city;
+        const city = escapeHtml(group.city);
+        const panelId = `dealer-city-panel-${index}`;
+        const visibleNetworks = group.byBrand ? group.networks.slice(0, state.limit) : group.networks;
+        const rows = visibleNetworks
+          .map((network, networkIndex) => dealerTableRow(network, index, networkIndex, open))
+          .join('');
+        const hasMoreNetworks = group.byBrand && group.networks.length > state.limit;
+        const morePreview = hasMoreNetworks
+          ? '<tr class="dealer-brand-more-preview" aria-hidden="true"><td colspan="4"></td></tr>'
+          : '';
+        const moreButton = hasMoreNetworks
+          ? '<button class="load-more-button search-mode-tag label dealer-load-more-inline" type="button" data-dealer-load-more><span class="mk-tag__label">Загрузить еще</span></button>'
+          : '';
+        return `<div class="dealer-city-table${group.byBrand ? ' dealer-city-table--by-brand' : ''}">
         ${cityButton(city, open, panelId)}
         <div id="${panelId}" class="mk-disclosure-panel dealer-city-table__panel"${open ? '' : ' hidden inert aria-hidden="true"'}>
           ${group.byBrand ? '<div class="dealer-network-list mk-disclosure-panel mk-disclosure-panel--no-fade">' : ''}
@@ -498,8 +257,11 @@ export function mountDealers(dealerDirectory) {
           ${group.byBrand ? '</div>' : ''}${moreButton}
         </div>
       </div>`;
-    }).join('');
-    const preview = nextCity ? `<div class="dealer-city-table dealer-city-table--preview" aria-hidden="true" inert>${cityButton(escapeHtml(nextCity))}</div>` : '';
+      })
+      .join('');
+    const preview = nextCity
+      ? `<div class="dealer-city-table dealer-city-table--preview" aria-hidden="true" inert>${cityButton(escapeHtml(nextCity))}</div>`
+      : '';
     return cities + preview;
   };
   const renderList = (groups, nextCity, hasMore) => {
@@ -511,9 +273,13 @@ export function mountDealers(dealerDirectory) {
       state.openCity = groups[0]?.city || null;
     }
     const openCityNetworks = groups.find((group) => group.city === state.openCity)?.networks || [];
-    if (state.openDealerId && !openCityNetworks.some((network) => network.id === state.openDealerId)) state.openDealerId = null;
-    if (state.openDealerId && !visibleNetworks.some((network) => network.id === state.openDealerId)) state.openDealerId = null;
-    list.innerHTML = groups.length ? `<div class="mk-machine-row-showcase__details-table dealer-table-wrap">${dealerCityRows(groups, nextCity)}</div>` : '';
+    if (state.openDealerId && !openCityNetworks.some((network) => network.id === state.openDealerId))
+      state.openDealerId = null;
+    if (state.openDealerId && !visibleNetworks.some((network) => network.id === state.openDealerId))
+      state.openDealerId = null;
+    list.innerHTML = groups.length
+      ? `<div class="mk-machine-row-showcase__details-table dealer-table-wrap">${dealerCityRows(groups, nextCity)}</div>`
+      : '';
     const hasResults = visibleNetworks.length > 0;
     list.hidden = !hasResults;
     empty.hidden = hasResults;
@@ -526,7 +292,9 @@ export function mountDealers(dealerDirectory) {
     const dealerGroups = groupDealerResults(allDealers, byBrand);
     const visibleGroups = byBrand ? dealerGroups : dealerGroups.slice(0, state.limit);
     const nextCity = byBrand ? null : dealerGroups[state.limit]?.city;
-    const hasMore = byBrand ? dealerGroups.some((group) => group.networks.length > state.limit) : Boolean(nextCity);
+    const hasMore = byBrand
+      ? dealerGroups.some((group) => group.networks.length > state.limit)
+      : Boolean(nextCity);
     syncSearchModes();
     syncViewModes();
     syncMapResults(allDealers, recenterMap);
@@ -611,12 +379,6 @@ export function mountDealers(dealerDirectory) {
     });
     loadMore.hidden = !nextCity;
   });
-  const focusDealerOnMap = (dealerId) => {
-    const dealer = dealerDirectory.getById(dealerId);
-    if (!dealer) return;
-    selectMapDealer(dealer);
-    mapSection.scrollIntoView({ block: 'start' });
-  };
   const setDealerPanelState = (panel, open, immediate, onStart) => {
     // A brand panel's height event belongs to that panel, not its city.
     panel.ontransitionend = (event) => {
@@ -631,14 +393,16 @@ export function mountDealers(dealerDirectory) {
     row.classList.toggle('compat-group-open', open);
     row.classList.toggle('compat-group-open-row', open);
     row.classList.toggle('compat-group-collapsed', !open);
-    row.querySelectorAll('.mk-disclosure-panel').forEach(panel => setDealerPanelState(panel, open, immediate));
+    row
+      .querySelectorAll('.mk-disclosure-panel')
+      .forEach((panel) => setDealerPanelState(panel, open, immediate));
   };
   let stopDealerSwap = null;
   const animateDealerCityChange = (nextCity) => {
     stopDealerSwap?.();
     state.openCity = nextCity;
     state.openDealerId = null;
-    list.querySelectorAll('[data-dealer-city-open]').forEach(trigger => {
+    list.querySelectorAll('[data-dealer-city-open]').forEach((trigger) => {
       const open = trigger.dataset.dealerCityOpen === nextCity;
       if ((trigger.getAttribute('aria-expanded') === 'true') === open) return;
       const panel = document.getElementById(trigger.getAttribute('aria-controls'));
@@ -651,11 +415,16 @@ export function mountDealers(dealerDirectory) {
     });
   };
   const transferEqualDealerHeight = (previous, next) => {
-    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+      return false;
     const outgoing = previous.closest('tr');
     const incoming = next.closest('tr');
-    const panels = [...outgoing.querySelectorAll('.mk-disclosure-panel'), ...incoming.querySelectorAll('.mk-disclosure-panel')];
-    if (panels.some(panel => !panel.hidden && panel.style.height && panel.style.height !== 'auto')) return false;
+    const panels = [
+      ...outgoing.querySelectorAll('.mk-disclosure-panel'),
+      ...incoming.querySelectorAll('.mk-disclosure-panel'),
+    ];
+    if (panels.some((panel) => !panel.hidden && panel.style.height && panel.style.height !== 'auto'))
+      return false;
 
     const table = outgoing.closest('table');
     const startHeight = table.getBoundingClientRect().height;
@@ -690,7 +459,7 @@ export function mountDealers(dealerDirectory) {
       if (stopDealerSwap !== stop) return;
       window.removeEventListener('scroll', skipOnViewportChange);
       window.removeEventListener('resize', skipOnViewportChange);
-      rows.forEach(row => row.style.removeProperty('view-transition-name'));
+      rows.forEach((row) => row.style.removeProperty('view-transition-name'));
       root.classList.remove('is-dealer-row-swap');
       root.style.removeProperty('--mk-dealer-swap-clip-top');
       stopDealerSwap = null;
@@ -710,14 +479,15 @@ export function mountDealers(dealerDirectory) {
   const animateDealerTableChange = (nextOpenId) => {
     stopDealerSwap?.();
     state.openDealerId = nextOpenId;
-    const city = [...list.querySelectorAll('[data-dealer-city-open]')]
-      .find(trigger => trigger.dataset.dealerCityOpen === state.openCity);
+    const city = [...list.querySelectorAll('[data-dealer-city-open]')].find(
+      (trigger) => trigger.dataset.dealerCityOpen === state.openCity
+    );
     if (!city) return;
     const triggers = [...city.parentElement.querySelectorAll('[data-dealer-open]')];
-    const previous = triggers.find(trigger => trigger.getAttribute('aria-expanded') === 'true');
-    const next = triggers.find(trigger => trigger.dataset.dealerOpen === nextOpenId);
+    const previous = triggers.find((trigger) => trigger.getAttribute('aria-expanded') === 'true');
+    const next = triggers.find((trigger) => trigger.dataset.dealerOpen === nextOpenId);
     if (previous && next && previous !== next && transferEqualDealerHeight(previous, next)) return;
-    triggers.forEach(trigger => {
+    triggers.forEach((trigger) => {
       const open = trigger.dataset.dealerOpen === nextOpenId;
       if ((trigger.getAttribute('aria-expanded') === 'true') !== open) setDealerBrand(trigger, open);
     });
@@ -742,12 +512,15 @@ export function mountDealers(dealerDirectory) {
         return;
       }
       const remaining = group.networks.length > nextLimit;
-      const content = networks.map((network, position) => dealerTableRow(
-        network,
-        groupIndex,
-        offset + position,
-        state.openCity === group.city
-      )).join('') + (remaining ? '<tr class="dealer-brand-more-preview" aria-hidden="true"><td colspan="4"></td></tr>' : '');
+      const content =
+        networks
+          .map((network, position) =>
+            dealerTableRow(network, groupIndex, offset + position, state.openCity === group.city)
+          )
+          .join('') +
+        (remaining
+          ? '<tr class="dealer-brand-more-preview" aria-hidden="true"><td colspan="4"></td></tr>'
+          : '');
       setDealerPanelState(networkList, true, false, () => {
         body.querySelector('.dealer-brand-more-preview')?.remove();
         body.insertAdjacentHTML('beforeend', content);
@@ -786,19 +559,7 @@ export function mountDealers(dealerDirectory) {
     animateDealerTableChange(state.openDealerId === openingId ? null : openingId);
   });
   listCta.addEventListener('click', () => directory.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-  mapResults.addEventListener('click', (event) => {
-    const point = event.target.closest('[data-map-point]');
-    if (point) {
-      const dealer = dealerDirectory.getById(point.dataset.mapPoint);
-      if (dealer) selectMapDealer(dealer);
-    } else if (event.target.closest('[data-map-back]')) {
-      mapGroup = null;
-      mapSelection = null;
-      renderMapPanel();
-      syncOpenMapMarkers(mapMatches);
-      mapElement.focus({ preventScroll: true });
-    }
-  });
+  bindMapResults();
   render();
   initOpenMap();
 }

@@ -1,5 +1,6 @@
 export function catalogCardId(name) {
-  return `card-${String(name).trim().toLocaleLowerCase('ru').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '')}`;
+  const slug = String(name).trim().toLocaleLowerCase('ru').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
+  return `card-${slug}`;
 }
 
 export function catalogCardKey(cardOrName) {

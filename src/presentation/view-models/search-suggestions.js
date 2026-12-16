@@ -1,3 +1,17 @@
+/** Compute the completion shown inside both catalog search fields. */
+export function getCatalogGhostMatch(value, { mode, apiCatalog, catalogValues, placeholderValues, model }) {
+  const normalizedValue = value.toLocaleUpperCase('ru');
+  const sourceValues = mode === 'engine'
+    ? (apiCatalog ? catalogValues : model.getEngineSuggestionItems(value).map(item => String(item.value || '')))
+    : apiCatalog || value.length >= 3 ? catalogValues : placeholderValues;
+  if (!apiCatalog && normalizedValue === '77A2') return '77A2281';
+  return sourceValues.find(example => {
+    const normalizedExample = example.toLocaleUpperCase('ru');
+    return value.length >= (mode === 'engine' ? 1 : 2)
+      && normalizedExample.startsWith(normalizedValue) && example.length > value.length;
+  }) || '';
+}
+
 export function prepareSuggestions(items, query, mode, model, partSuggestionRows) {
   const validItems = items.filter(item => item && item.value);
   const normalizedQuery = query.trim().toLocaleUpperCase('ru');

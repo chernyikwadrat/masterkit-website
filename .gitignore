@@ -1,5 +1,6 @@
 node_modules/
 visual-qa/runs/
+/output/
 .vercel/
 Get-Grown/
 dist/
@@ -8,4 +9,3 @@ dist/
 .env.*
 !.env.example
 .DS_Store
-.vercel

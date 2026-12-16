@@ -154,6 +154,8 @@ try {
     assert.equal(await page.locator('.item').getByText(part.description, { exact: true }).count(), 0);
   }
 
+  // The lead links are replaced by the carousel on mobile.
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${origin}/masterkit-news.html`);
   const articleLink = page.locator('[data-news-leads] a').first();
   assert.match(await articleLink.getAttribute('href'), /report%2F1/);

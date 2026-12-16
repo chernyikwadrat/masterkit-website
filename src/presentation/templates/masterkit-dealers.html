@@ -1,86 +1,296 @@
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MasterKit — Дистрибьюторы и партнёры</title><link rel="stylesheet" href="masterkit-tokens.css?v=dealer-map-font-1&amp;type=heading-3-display-1"><link rel="stylesheet" href="masterkit-components.css?v=dealer-table-13&amp;type=heading-3-display-1"><link rel="stylesheet" href="masterkit-pages.css"><link rel="stylesheet" href="masterkit-layout.css"><link rel="stylesheet" href="masterkit-typography.css?type=heading-3-display-1"><link rel="stylesheet" href="masterkit-pages-system.css?type=heading-3-display-1"><link rel="stylesheet" href="masterkit-responsive.css?v=shared-search-button-1"><link rel="stylesheet" href="masterkit-grid-system.css?v=map-overlay-1"><link rel="stylesheet" href="masterkit-home.css?v=footer-canonical-1"><link rel="stylesheet" href="masterkit-about.css?v=page-hero-canonical-1"><link rel="stylesheet" href="masterkit-dealers.css?v=marketplace-parallax-7"><script src="https://api-maps.yandex.ru/v3/?apikey=11cb3d6b-ef8a-4ff2-9d89-5e62f291c1b4&amp;lang=ru_RU"></script><link rel="stylesheet" href="masterkit-header.css?v=burger-align-1"></head>
-<body class="dealers-page">
-  <link rel="preload" href="fonts/Stapel_VF.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="assets/fonts/Stapel_Semi-Expanded-Medium.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="assets/fonts/Stapel_Medium.ttf" as="font" type="font/ttf" crossorigin>
-  <header class="mk-topbar on-light" aria-label="Шапка MasterKit">
-      <div class="mk-brand"><a class="mk-logo" href="masterkit-home.html" aria-label="MasterKit"><img src="assets/figma/logo-main.svg" alt="MasterKit"><img src="assets/figma/logo-dot.svg" alt=""></a><span class="mk-lang">RU <img src="assets/figma/chevron-red.svg" alt=""></span></div>
-      <nav class="mk-nav" aria-label="Основная навигация"><a href="masterkit-about.html">О компании</a><a href="catalog-groups.third.html">Продукция</a><a href="masterkit-dealers.html" aria-current="page">Где купить</a><a href="masterkit-warranty.html">Гарантия</a></nav>
-      <a class="mk-search" href="catalog-groups.third.html"><img src="assets/figma/search.svg" alt="">Поиск по каталогу</a>
-  </header>
-  <div class="mk-page-header page-hero" id="dealers">
-    <h1 class="heading-1">Где купить</h1>
-    <nav class="section-tags" aria-label="Разделы страницы"><a class="mk-tag label" href="#map"><span class="mk-tag__label">Карта</span></a><a class="mk-tag label" href="#dealer-search"><span class="mk-tag__label">Поиск</span></a><a class="mk-tag label" href="#list"><span class="mk-tag__label">Дистрибьюторы</span></a><a class="mk-tag label" href="#marketplaces"><span class="mk-tag__label">Маркетплейсы</span></a></nav>
-  </div>
-  <section class="map-wrap" id="map" aria-label="Карта точек продаж">
-    <div class="dealer-map-layout">
-      <section class="dealer-map-panel" aria-labelledby="dealer-map-title">
-        <h2 class="heading-3" id="dealer-map-title">Точки продаж</h2>
-        <div class="dealer-map-panel-content" id="dealer-map-results"></div>
-      </section>
-      <div class="dealer-map-stage">
-        <div class="dealer-open-map" id="dealer-open-map" data-map-center="95,61" data-map-zoom="4" aria-label="Интерактивная карта точек продаж"></div>
-        <div class="dealer-map-fallback"><img src="assets/figma/pages/dealers-map.png" alt="Карта точек продаж"><p class="body">Карта недоступна. Адрес можно выбрать в списке.</p></div>
-      </div>
+  <head
+    ><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title
+      >MasterKit — Дистрибьюторы и партнёры</title
+    ><link
+      rel="stylesheet"
+      href="masterkit-tokens.css?v=dealer-map-font-1&amp;type=heading-3-display-1" /><link
+      rel="stylesheet"
+      href="masterkit-components.css?v=dealer-table-13&amp;type=heading-3-display-1" /><link
+      rel="stylesheet"
+      href="masterkit-pages.css" /><link rel="stylesheet" href="masterkit-layout.css" /><link
+      rel="stylesheet"
+      href="masterkit-typography.css?type=heading-3-display-1" /><link
+      rel="stylesheet"
+      href="masterkit-pages-system.css?type=heading-3-display-1" /><link
+      rel="stylesheet"
+      href="masterkit-responsive.css?v=shared-search-button-1" /><link
+      rel="stylesheet"
+      href="masterkit-grid-system.css?v=map-overlay-1" /><link
+      rel="stylesheet"
+      href="masterkit-home.css?v=footer-canonical-1" /><link
+      rel="stylesheet"
+      href="masterkit-about.css?v=page-hero-canonical-1" /><link
+      rel="stylesheet"
+      href="masterkit-dealers.css?v=marketplace-parallax-7" /><script src="https://api-maps.yandex.ru/v3/?apikey=11cb3d6b-ef8a-4ff2-9d89-5e62f291c1b4&amp;lang=ru_RU"></script
+    ><link rel="stylesheet" href="masterkit-header.css?v=burger-align-1"
+  /></head>
+  <body class="dealers-page">
+    <link rel="preload" href="fonts/Stapel_VF.woff" as="font" type="font/woff" crossorigin />
+    <link
+      rel="preload"
+      href="assets/fonts/Stapel_Semi-Expanded-Medium.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="preload" href="assets/fonts/Stapel_Medium.ttf" as="font" type="font/ttf" crossorigin />
+    <header class="mk-topbar on-light" aria-label="Шапка MasterKit">
+      <div class="mk-brand"
+        ><a class="mk-logo" href="masterkit-home.html" aria-label="MasterKit"
+          ><img src="assets/figma/logo-main.svg" alt="MasterKit" /><img
+            src="assets/figma/logo-dot.svg"
+            alt="" /></a
+        ><span class="mk-lang">RU <img src="assets/figma/chevron-red.svg" alt="" /></span
+      ></div>
+      <nav class="mk-nav" aria-label="Основная навигация"
+        ><a href="masterkit-about.html">О компании</a><a href="catalog-groups.third.html">Продукция</a
+        ><a href="masterkit-dealers.html" aria-current="page">Где купить</a
+        ><a href="masterkit-warranty.html">Гарантия</a></nav
+      >
+      <a class="mk-search" href="catalog-groups.third.html"
+        ><img src="assets/figma/search.svg" alt="" />Поиск по каталогу</a
+      >
+    </header>
+    <div class="mk-page-header page-hero" id="dealers">
+      <h1 class="heading-1">Где купить</h1>
+      <nav class="section-tags" aria-label="Разделы страницы"
+        ><a class="mk-tag label" href="#map"><span class="mk-tag__label">Карта</span></a
+        ><a class="mk-tag label" href="#dealer-search"><span class="mk-tag__label">Поиск</span></a
+        ><a class="mk-tag label" href="#list"><span class="mk-tag__label">Дистрибьюторы</span></a
+        ><a class="mk-tag label" href="#marketplaces"><span class="mk-tag__label">Маркетплейсы</span></a></nav
+      >
     </div>
-  </section>
-  <main id="main-content">
-    <form class="mk-catalog-search catalog-search-form dealer-search-form" id="dealer-search-form" role="search" aria-label="Поиск продавца или локации" autocomplete="off">
-      <div class="mk-catalog-search__field search-line" data-mk-search="dealer" data-mk-search-size="l">
-        <img class="search-large-icon" src="assets/figma/search-large.svg" alt="">
-        <div class="search-input-wrap"><div class="search-input-suggestion-layer" aria-hidden="true"><span class="search-input-placeholder">Поиск по локации/продавцу</span><span class="search-input-ghost"></span></div><label class="sr-only" for="dealer-search-input">Поиск по локации или продавцу</label><input class="search-input" id="dealer-search-input" type="search" placeholder="" aria-label="Поиск по локации или продавцу" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div><button class="search-clear-button" type="button" aria-label="Очистить поиск"></button>
+    <section class="map-wrap" id="map" aria-label="Карта точек продаж">
+      <div class="dealer-map-layout">
+        <section class="dealer-map-panel" aria-labelledby="dealer-map-title">
+          <h2 class="heading-3" id="dealer-map-title">Точки продаж</h2>
+          <div class="dealer-map-panel-content" id="dealer-map-results"></div>
+        </section>
+        <div class="dealer-map-stage">
+          <div
+            class="dealer-open-map"
+            id="dealer-open-map"
+            data-map-center="95,61"
+            data-map-zoom="4"
+            aria-label="Интерактивная карта точек продаж"
+          ></div>
+          <div class="dealer-map-fallback"
+            ><img src="assets/figma/pages/dealers-map.png" alt="Карта точек продаж" /><p class="body"
+              >Карта недоступна. Адрес можно выбрать в списке.</p
+            ></div
+          >
+        </div>
       </div>
-    </form>
-    <button class="mk-button mk-button--primary home-catalog-link" id="dealer-list-cta" type="button" aria-controls="list" hidden>
-      <span class="home-catalog-link__label label">Показать все точки продаж списком</span>
-      <span class="home-arrow" aria-hidden="true"><span class="home-arrow__track"><span>→</span><span>→</span></span></span>
-    </button>
-    <section class="search-stage dealer-search" id="dealer-search" aria-labelledby="dealer-search-title">
-      <div class="search-content dealer-search-content">
-        <div class="dealer-search-heading">
-          <div class="dealer-search-title">
-            <h2 class="heading-2" id="dealer-search-title">Все точки продаж</h2>
-            <div class="dealer-search-subtitle-row">
-              <div class="dealer-list-view-modes" role="tablist" aria-label="Вид списка"><button class="search-mode-tag heading-2 is-active" type="button" role="tab" aria-selected="true" data-dealer-view="cities">по городам</button><button class="search-mode-tag heading-2" type="button" role="tab" aria-selected="false" data-dealer-view="dealers">по продавцам</button></div>
-              <div class="dealer-search-modes" role="tablist" aria-label="Тип продавца"><button class="search-mode-tag label is-active" type="button" role="tab" aria-selected="true" data-dealer-type="Оптовые">Оптовые</button><button class="search-mode-tag label" type="button" role="tab" aria-selected="false" data-dealer-type="Розничные">Розничные</button></div>
+    </section>
+    <main id="main-content">
+      <form
+        class="mk-catalog-search catalog-search-form dealer-search-form"
+        id="dealer-search-form"
+        role="search"
+        aria-label="Поиск продавца или локации"
+        autocomplete="off"
+      >
+        <div class="mk-catalog-search__field search-line" data-mk-search="dealer" data-mk-search-size="l">
+          <img class="search-large-icon" src="assets/figma/search-large.svg" alt="" />
+          <div class="search-input-wrap"
+            ><div class="search-input-suggestion-layer" aria-hidden="true"
+              ><span class="search-input-placeholder">Поиск по локации/продавцу</span
+              ><span class="search-input-ghost"></span></div
+            ><label class="sr-only" for="dealer-search-input">Поиск по локации или продавцу</label
+            ><input
+              class="search-input"
+              id="dealer-search-input"
+              type="search"
+              placeholder=""
+              aria-label="Поиск по локации или продавцу"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              enterkeyhint="search" /></div
+          ><button class="search-clear-button" type="button" aria-label="Очистить поиск"></button>
+        </div>
+      </form>
+      <button
+        class="mk-button mk-button--primary home-catalog-link"
+        id="dealer-list-cta"
+        type="button"
+        aria-controls="list"
+        hidden
+      >
+        <span class="home-catalog-link__label label">Показать все точки продаж списком</span>
+        <span class="home-arrow" aria-hidden="true"
+          ><span class="home-arrow__track"><span>→</span><span>→</span></span></span
+        >
+      </button>
+      <section class="search-stage dealer-search" id="dealer-search" aria-labelledby="dealer-search-title">
+        <div class="search-content dealer-search-content">
+          <div class="dealer-search-heading">
+            <div class="dealer-search-title">
+              <h2 class="heading-2" id="dealer-search-title">Все точки продаж</h2>
+              <div class="dealer-search-subtitle-row">
+                <div class="dealer-list-view-modes" role="tablist" aria-label="Вид списка"
+                  ><button
+                    class="search-mode-tag heading-2 is-active"
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                    data-dealer-view="cities"
+                    >по городам</button
+                  ><button
+                    class="search-mode-tag heading-2"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    data-dealer-view="dealers"
+                    >по продавцам</button
+                  ></div
+                >
+                <div class="dealer-search-modes" role="tablist" aria-label="Тип продавца"
+                  ><button
+                    class="search-mode-tag label is-active"
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                    data-dealer-type="Оптовые"
+                    >Оптовые</button
+                  ><button
+                    class="search-mode-tag label"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    data-dealer-type="Розничные"
+                    >Розничные</button
+                  ></div
+                >
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-    <section class="dealer-directory" id="list" aria-label="Все точки продаж">
-      <div class="dealer-list accordion" id="dealer-list" aria-live="polite"></div>
-      <button class="load-more-button search-mode-tag label" id="dealer-load-more" type="button"><span class="mk-tag__label">Загрузить еще</span></button>
-      <div class="dealer-empty" id="dealer-empty" hidden>
-        <p class="body dealer-empty-kicker">Совпадений нет</p><h3 class="heading-2">Не нашли нужную точку</h3><p class="body">Проверьте написание города или продавца. Если нужного региона ещё нет в списке, свяжитесь с MasterKit — мы подскажем доступность.</p>
-        <div class="dealer-empty-actions"><button class="mk-button mk-button--dark" id="dealer-reset" type="button">Сбросить фильтры</button><a class="mk-button mk-button--ghost" href="masterkit-about.html#contact">Связаться с нами</a></div>
-      </div>
-    </section>
-    <section class="marketplaces" id="marketplaces" aria-label="Маркетплейсы">
-      <div class="marketplace-desktop-hero">
-        <img class="marketplace-desktop-hero__image" src="assets/figma/pages/promo-detail-brake.png" alt="Тормозной диск и суппорт автомобиля" loading="lazy">
-        <div class="marketplace-desktop-hero__content">
-          <h2 class="heading-2">Покупайте MasterKit с удобной доставкой на маркетплейсах</h2>
-          <div class="marketplace-logos" aria-label="Маркетплейсы">
-            <span><img src="assets/figma/home/marketplace-wb.svg" alt="Wildberries"></span><span class="marketplace-logo-ozon"><img src="assets/figma/home/marketplace-ozon.svg" alt="Ozon"></span><span class="marketplace-logo-masterkit"><img src="assets/figma/home/marketplace-masterkit.svg" alt="Магазин MasterKit на Яндекс Маркете"></span>
+      </section>
+      <section class="dealer-directory" id="list" aria-label="Все точки продаж">
+        <div class="dealer-list accordion" id="dealer-list" aria-live="polite"></div>
+        <button class="load-more-button search-mode-tag label" id="dealer-load-more" type="button"
+          ><span class="mk-tag__label">Загрузить еще</span></button
+        >
+        <div class="dealer-empty" id="dealer-empty" hidden>
+          <p class="body dealer-empty-kicker">Совпадений нет</p
+          ><h3 class="heading-2">Не нашли нужную точку</h3
+          ><p class="body"
+            >Проверьте написание города или продавца. Если нужного региона ещё нет в списке, свяжитесь с
+            MasterKit — мы подскажем доступность.</p
+          >
+          <div class="dealer-empty-actions"
+            ><button class="mk-button mk-button--dark" id="dealer-reset" type="button"
+              >Сбросить фильтры</button
+            ><a class="mk-button mk-button--ghost" href="masterkit-about.html#contact"
+              >Связаться с нами</a
+            ></div
+          >
+        </div>
+      </section>
+      <section class="marketplaces" id="marketplaces" aria-label="Маркетплейсы">
+        <div class="marketplace-desktop-hero">
+          <img
+            class="marketplace-desktop-hero__image"
+            src="assets/figma/pages/promo-detail-brake.png"
+            alt="Тормозной диск и суппорт автомобиля"
+            loading="lazy"
+          />
+          <div class="marketplace-desktop-hero__content">
+            <h2 class="heading-2">Покупайте MasterKit с удобной доставкой на маркетплейсах</h2>
+            <div class="marketplace-logos" aria-label="Маркетплейсы">
+              <span><img src="assets/figma/home/marketplace-wb.svg" alt="Wildberries" /></span
+              ><span class="marketplace-logo-ozon"
+                ><img src="assets/figma/home/marketplace-ozon.svg" alt="Ozon" /></span
+              ><span class="marketplace-logo-masterkit"
+                ><img
+                  src="assets/figma/home/marketplace-masterkit.svg"
+                  alt="Магазин MasterKit на Яндекс Маркете"
+              /></span>
+            </div>
+          </div>
+          <div class="marketplace-desktop-hero__tabs" aria-label="Маркетплейсы">
+            <button class="mk-button home-catalog-link" type="button"
+              ><span class="home-catalog-link__label label">Wildberries</span
+              ><span class="home-arrow" aria-hidden="true"
+                ><span class="home-arrow__track"><span>→</span><span>→</span></span></span
+              ></button
+            ><button class="mk-button home-catalog-link" type="button"
+              ><span class="home-catalog-link__label label">Ozon</span
+              ><span class="home-arrow" aria-hidden="true"
+                ><span class="home-arrow__track"><span>→</span><span>→</span></span></span
+              ></button
+            ><button class="mk-button home-catalog-link" type="button"
+              ><span class="home-catalog-link__label label">Яндекс Маркет</span
+              ><span class="home-arrow" aria-hidden="true"
+                ><span class="home-arrow__track"><span>→</span><span>→</span></span></span
+              ></button
+            >
           </div>
         </div>
-        <div class="marketplace-desktop-hero__tabs" aria-label="Маркетплейсы">
-          <button class="mk-button home-catalog-link" type="button"><span class="home-catalog-link__label label">Wildberries</span><span class="home-arrow" aria-hidden="true"><span class="home-arrow__track"><span>→</span><span>→</span></span></span></button><button class="mk-button home-catalog-link" type="button"><span class="home-catalog-link__label label">Ozon</span><span class="home-arrow" aria-hidden="true"><span class="home-arrow__track"><span>→</span><span>→</span></span></span></button><button class="mk-button home-catalog-link" type="button"><span class="home-catalog-link__label label">Яндекс Маркет</span><span class="home-arrow" aria-hidden="true"><span class="home-arrow__track"><span>→</span><span>→</span></span></span></button>
+        <div class="mk-stat mk-stat--feature marketplace-stat"
+          ><strong class="stat-number mk-stat__number">2500+</strong
+          ><span class="label mk-stat__label">Артикулов запчастей<br />в каталогах маркетплейсов</span
+          ><div class="marketplace-logos"
+            ><span><img src="assets/figma/home/marketplace-wb.svg" alt="Wildberries" /></span
+            ><span class="marketplace-logo-ozon"
+              ><img src="assets/figma/home/marketplace-ozon.svg" alt="Ozon" /></span
+            ><span class="marketplace-logo-masterkit"
+              ><img
+                src="assets/figma/home/marketplace-masterkit.svg"
+                alt="Магазин MasterKit на Яндекс Маркете" /></span></div
+        ></div>
+        <div
+          class="marketplace-cards partner-cards mk-card-carousel"
+          id="marketplace-cards"
+          aria-label="Маркетплейсы"
+        >
+          <article class="mk-card partner-card partner-card--marketplace"
+            ><strong class="heading-3">Wildberries</strong
+            ><p class="body body--tight">Официальная витрина MasterKit.</p
+            ><img
+              class="mk-card__media partner-card__media"
+              src="assets/photostyle/tryon/pickup.png"
+              alt=""
+              loading="lazy"
+          /></article>
+          <article class="mk-card partner-card partner-card--marketplace"
+            ><strong class="heading-3">Ozon</strong
+            ><p class="body body--tight">Официальная витрина MasterKit.</p
+            ><img
+              class="mk-card__media partner-card__media"
+              src="assets/figma/pages/tryon-about.png"
+              alt=""
+              loading="lazy"
+          /></article>
+          <article class="mk-card partner-card partner-card--marketplace"
+            ><strong class="heading-3">Яндекс Маркет</strong
+            ><p class="body body--tight">Официальная витрина MasterKit.</p
+            ><img
+              class="mk-card__media partner-card__media"
+              src="assets/photostyle/tryon/marketplace-local.png"
+              alt=""
+              loading="lazy"
+          /></article>
         </div>
-      </div>
-      <div class="mk-stat mk-stat--feature marketplace-stat"><strong class="stat-number mk-stat__number">2500+</strong><span class="label mk-stat__label">Артикулов запчастей<br>в каталогах маркетплейсов</span><div class="marketplace-logos"><span><img src="assets/figma/home/marketplace-wb.svg" alt="Wildberries"></span><span class="marketplace-logo-ozon"><img src="assets/figma/home/marketplace-ozon.svg" alt="Ozon"></span><span class="marketplace-logo-masterkit"><img src="assets/figma/home/marketplace-masterkit.svg" alt="Магазин MasterKit на Яндекс Маркете"></span></div></div>
-      <div class="marketplace-cards partner-cards mk-card-carousel" id="marketplace-cards" aria-label="Маркетплейсы">
-        <article class="mk-card partner-card partner-card--marketplace"><strong class="heading-3">Wildberries</strong><p class="body body--tight">Официальная витрина MasterKit.</p><img class="mk-card__media partner-card__media" src="assets/photostyle/tryon/pickup.png" alt="" loading="lazy"></article>
-        <article class="mk-card partner-card partner-card--marketplace"><strong class="heading-3">Ozon</strong><p class="body body--tight">Официальная витрина MasterKit.</p><img class="mk-card__media partner-card__media" src="assets/figma/pages/tryon-about.png" alt="" loading="lazy"></article>
-        <article class="mk-card partner-card partner-card--marketplace"><strong class="heading-3">Яндекс Маркет</strong><p class="body body--tight">Официальная витрина MasterKit.</p><img class="mk-card__media partner-card__media" src="assets/photostyle/tryon/marketplace-local.png" alt="" loading="lazy"></article>
-      </div>
-      <div class="partner-slider-control marketplace-slider-control mk-card-carousel__indicator" id="marketplace-slider-control" role="progressbar" aria-label="Положение в списке маркетплейсов" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="mk-card-carousel__thumb"></span></div>
-    </section>
-  </main>
-<script src="masterkit-components.js?v=dealer-height-motion-9"></script><script src="masterkit-links.js?v=header-product-nav-1"></script><script src="masterkit-dealers.js?v=marketplace-parallax-7"></script><script src="masterkit-header.js?v=shared-scroll-2"></script>
-<script src="masterkit-dev.js?v=1"></script>
-</body>
+        <div
+          class="partner-slider-control marketplace-slider-control mk-card-carousel__indicator"
+          id="marketplace-slider-control"
+          role="progressbar"
+          aria-label="Положение в списке маркетплейсов"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          ><span class="mk-card-carousel__thumb"></span
+        ></div>
+      </section>
+    </main>
+    <script src="masterkit-components.js?v=dealer-height-motion-9"></script
+    ><script src="masterkit-links.js?v=header-product-nav-1"></script
+    ><script src="masterkit-dealers.js?v=marketplace-parallax-7"></script
+    ><script src="masterkit-header.js?v=shared-scroll-2"></script>
+    <script src="masterkit-dev.js?v=1"></script>
+  </body>
 </html>

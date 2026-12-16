@@ -64,6 +64,12 @@ body.parts-catalog-page .catalog .catalog-section.is-tab-active-section{margin-b
 body.parts-catalog-page .catalog .vehicle-bar{display:none}
 body.parts-catalog-page .catalog{margin-top:var(--mk-space-48)}
 body.parts-catalog-page .catalog > .right{margin-top:0;background:var(--mk-color-paper)}
+@media (min-width: 651px) {
+  body.parts-catalog-page .catalog > .right.mk-catalog-results:not(.view-cards) {
+    padding-inline: var(--mk-page-gutter);
+    box-sizing: border-box;
+  }
+}
 body.parts-catalog-page .parts-results-sticky-region .search-line{box-sizing:border-box;border-bottom:0;transition:none}
 body.parts-catalog-page .parts-results-sticky-region .search-line:hover,
 body.parts-catalog-page .parts-results-sticky-region .search-line:focus-within{border-bottom:0}

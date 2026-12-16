@@ -1,32 +1,50 @@
 <!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Каталог — Masterkit</title>
-  <link rel="preload" href="assets/fonts/Stapel_Medium.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="assets/fonts/Stapel_Semi-Expanded-Medium.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="masterkit-tokens.css?v=mobile-card-image-size-1&amp;type=heading-3-display-1">
-    <link rel="stylesheet" href="masterkit-components.css?v=popup-sku-copy-2&amp;type=heading-3-display-1">
-  <link rel="stylesheet" href="masterkit-layout.css">
-  <link rel="stylesheet" href="masterkit-typography.css?v=catalog-typography-2&amp;type=heading-3-display-1">
-  <link rel="stylesheet" href="masterkit-pages-system.css?type=heading-3-display-1">
-  <link rel="stylesheet" href="masterkit-responsive.css?v=shared-search-button-1">
-  <link rel="stylesheet" href="masterkit-grid-system.css">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Каталог — Masterkit</title>
+    <link rel="preload" href="assets/fonts/Stapel_Medium.ttf" as="font" type="font/ttf" crossorigin />
+    <link
+      rel="preload"
+      href="assets/fonts/Stapel_Semi-Expanded-Medium.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link
+      rel="stylesheet"
+      href="masterkit-tokens.css?v=mobile-card-image-size-1&amp;type=heading-3-display-1"
+    />
+    <link rel="stylesheet" href="masterkit-components.css?v=popup-sku-copy-2&amp;type=heading-3-display-1" />
+    <link rel="stylesheet" href="masterkit-layout.css" />
+    <link
+      rel="stylesheet"
+      href="masterkit-typography.css?v=catalog-typography-2&amp;type=heading-3-display-1"
+    />
+    <link rel="stylesheet" href="masterkit-pages-system.css?type=heading-3-display-1" />
+    <link rel="stylesheet" href="masterkit-responsive.css?v=shared-search-button-1" />
+    <link rel="stylesheet" href="masterkit-grid-system.css" />
 
-
-  <link rel="stylesheet" href="catalog-groups.third.css?v=tablet-large-cards-square-1">
-  <link rel="stylesheet" href="catalog-groups.third.overrides.css?v=mobile-three-card-grid-1">
-  <link rel="stylesheet" href="catalog-dev-mode.css?v=grid-editor-12">
-  <link rel="stylesheet" href="masterkit-header.css?v=burger-align-1">
-</head>
-<body class="catalog-page-shell">
-  <a class="skip-link" href="#catalog">К каталогу</a>
-  <nav class="version-switcher" aria-label="Версии страницы"><a href="catalog-groups.html">Эксперимент</a><a href="catalog-groups.backup.html">Сохранённая</a><a href="catalog-groups.third.html" aria-current="page">Третья</a></nav>
-  <header class="mk-topbar catalog-site-header" id="top" aria-label="Шапка MasterKit">
+    <link rel="stylesheet" href="catalog-groups.third.css?v=tablet-large-cards-square-1" />
+    <link rel="stylesheet" href="catalog-groups.third.overrides.css?v=mobile-three-card-grid-1" />
+    <link rel="stylesheet" href="catalog-dev-mode.css?v=grid-editor-12" />
+    <link rel="stylesheet" href="masterkit-header.css?v=burger-align-1" />
+  </head>
+  <body class="catalog-page-shell">
+    <a class="skip-link" href="#catalog">К каталогу</a>
+    <nav class="version-switcher" aria-label="Версии страницы"
+      ><a href="catalog-groups.html">Эксперимент</a><a href="catalog-groups.backup.html">Сохранённая</a
+      ><a href="catalog-groups.third.html" aria-current="page">Третья</a></nav
+    >
+    <header class="mk-topbar catalog-site-header" id="top" aria-label="Шапка MasterKit">
       <div class="mk-brand">
-        <a class="mk-logo" href="masterkit-home.html" aria-label="MasterKit"><img src="assets/figma/logo-main.svg" alt="MasterKit"><img src="assets/figma/logo-dot.svg" alt=""></a>
-        <span class="mk-lang">RU <img src="assets/figma/chevron-red.svg" alt=""></span>
+        <a class="mk-logo" href="masterkit-home.html" aria-label="MasterKit"
+          ><img src="assets/figma/logo-main.svg" alt="MasterKit" /><img
+            src="assets/figma/logo-dot.svg"
+            alt=""
+        /></a>
+        <span class="mk-lang">RU <img src="assets/figma/chevron-red.svg" alt="" /></span>
       </div>
       <nav class="mk-nav" aria-label="Основная навигация">
         <a href="masterkit-about.html">О компании</a>
@@ -34,117 +52,464 @@
         <a href="masterkit-dealers.html">Где купить</a>
         <a href="masterkit-warranty.html">Гарантия</a>
       </nav>
-      <a class="mk-search" href="catalog-groups.third.html"><img src="assets/figma/search.svg" alt="">Поиск по каталогу</a>
-  </header>
-  <img id="section-brand" class="section-brand" src="assets/figma/section-brands/body-interior.png" alt="Body &amp; Interior Parts">
-  <div id="section-color-bar" class="section-color-bar" data-section-color="body-interior" aria-hidden="true"></div>
-  <div class="catalog-first-screen">
-  <div class="catalog-search-region">
-    <div class="catalog-search-stage search-stage">
-      <div class="search-content">
-      <p class="catalog-search-eyebrow search-eyebrow" id="catalog-search-heading">Поиск в каталоге</p>
-      <form id="catalog-search-form" class="mk-catalog-search catalog-search-form" role="search" aria-label="Поиск по каталогу" autocomplete="off">
-        <div class="mk-catalog-search__field search-line" data-mk-search="catalog" data-mk-search-size="l">
-          <img class="search-large-icon" src="assets/figma/search-large.svg" alt="">
-          <div class="search-input-wrap">
-            <div class="search-input-suggestion-layer" aria-hidden="true">
-              <span class="search-input-placeholder">77A2281</span>
-              <span class="search-input-ghost"></span>
+      <a class="mk-search" href="catalog-groups.third.html"
+        ><img src="assets/figma/search.svg" alt="" />Поиск по каталогу</a
+      >
+    </header>
+    <img
+      id="section-brand"
+      class="section-brand"
+      src="assets/figma/section-brands/body-interior.png"
+      alt="Body &amp; Interior Parts"
+    />
+    <div
+      id="section-color-bar"
+      class="section-color-bar"
+      data-section-color="body-interior"
+      aria-hidden="true"
+    ></div>
+    <div class="catalog-first-screen">
+      <div class="catalog-search-region">
+        <div class="catalog-search-stage search-stage">
+          <div class="search-content">
+            <p class="catalog-search-eyebrow search-eyebrow" id="catalog-search-heading">Поиск в каталоге</p>
+            <form
+              id="catalog-search-form"
+              class="mk-catalog-search catalog-search-form"
+              role="search"
+              aria-label="Поиск по каталогу"
+              autocomplete="off"
+            >
+              <div
+                class="mk-catalog-search__field search-line"
+                data-mk-search="catalog"
+                data-mk-search-size="l"
+              >
+                <img class="search-large-icon" src="assets/figma/search-large.svg" alt="" />
+                <div class="search-input-wrap">
+                  <div class="search-input-suggestion-layer" aria-hidden="true">
+                    <span class="search-input-placeholder">77A2281</span>
+                    <span class="search-input-ghost"></span>
+                  </div>
+                  <input
+                    class="search-input"
+                    id="catalog-search-input"
+                    type="search"
+                    placeholder=""
+                    aria-label="Поиск по каталогу"
+                    autocomplete="off"
+                    autocapitalize="characters"
+                    spellcheck="false"
+                    enterkeyhint="search"
+                  />
+                </div>
+              </div>
+            </form>
+            <div class="search-static-tags" role="tablist" aria-label="Режим поиска">
+              <button
+                class="mk-tag search-mode-tag label is-active"
+                type="button"
+                data-search-mode="part"
+                role="tab"
+                aria-selected="true"
+                aria-controls="search-suggestions"
+                >По детали</button
+              >
+              <button
+                class="mk-tag search-mode-tag label"
+                type="button"
+                data-search-mode="machine"
+                role="tab"
+                aria-selected="false"
+                aria-controls="search-suggestions"
+                tabindex="-1"
+                >По машине</button
+              >
+              <button
+                class="mk-tag search-mode-tag label"
+                type="button"
+                data-search-mode="engine"
+                role="tab"
+                aria-selected="false"
+                aria-controls="search-suggestions"
+                tabindex="-1"
+                >По двигателю</button
+              >
             </div>
-            <input class="search-input" id="catalog-search-input" type="search" placeholder="" aria-label="Поиск по каталогу" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search">
+            <section
+              class="mk-search-suggestions search-suggestions"
+              id="search-suggestions"
+              aria-live="polite"
+              aria-label="Подсказки поиска"
+              hidden
+            ></section>
           </div>
         </div>
-      </form>
-      <div class="search-static-tags" role="tablist" aria-label="Режим поиска">
-        <button class="mk-tag search-mode-tag label is-active" type="button" data-search-mode="part" role="tab" aria-selected="true" aria-controls="search-suggestions">По детали</button>
-        <button class="mk-tag search-mode-tag label" type="button" data-search-mode="machine" role="tab" aria-selected="false" aria-controls="search-suggestions" tabindex="-1">По машине</button>
-        <button class="mk-tag search-mode-tag label" type="button" data-search-mode="engine" role="tab" aria-selected="false" aria-controls="search-suggestions" tabindex="-1">По двигателю</button>
       </div>
-      <section class="mk-search-suggestions search-suggestions" id="search-suggestions" aria-live="polite" aria-label="Подсказки поиска" hidden></section>
+      <div id="catalog-featured" class="mk-card-carousel-section catalog-featured" aria-label="Новинки"></div>
+    </div>
+    <main id="catalog">
+      <div class="mk-sticky-nav catalog-sticky-tabs-shell">
+        <nav class="mk-sticky-nav__list tabs" aria-label="Категории каталога"></nav>
       </div>
-    </div>
-  </div>
-  <div id="catalog-featured" class="mk-card-carousel-section catalog-featured" aria-label="Новинки"></div>
-  </div>
-  <main id="catalog">
-    <div class="mk-sticky-nav catalog-sticky-tabs-shell">
-      <nav class="mk-sticky-nav__list tabs" aria-label="Категории каталога"></nav>
-    </div>
-    <section class="catalog-section" id="body-interior" data-category="body interior parts"><aside class="section-label"><a href="#body-interior">Body &amp; Interior Parts</a></aside><div class="section-content"><div class="mosaic"><article class="tile tile--m-horizontal"><div class="tile-visual"></div><p class="tile-name">Кузовные детали</p></article><article class="tile tile--horizontal"><div class="tile-visual"></div><p class="tile-name">Стеклоочистители</p></article><article class="tile"><div class="tile-visual"></div><p class="tile-name">Замки</p></article><article class="tile tile--space"><div class="tile-visual"></div><p class="tile-name">Пустое пространство</p></article><article class="tile tile--horizontal"><div class="tile-visual"></div><p class="tile-name">Замки</p></article></div><div class="section-mark"><img src="assets/figma/masterkit.png" alt="Masterkit"></div></div></section>
-    <section class="catalog-section" id="braking" data-category="braking parts"><aside class="section-label"><a href="#braking">Braking Parts</a></aside><div class="section-content"><div><div class="mosaic"><article class="tile"><div class="tile-visual"></div><p class="tile-name">Колодки тормозные барабанные</p></article><article class="tile tile--space"><div class="tile-visual"></div><p class="tile-name">Пустое пространство</p></article><article class="tile"><div class="tile-visual"></div><p class="tile-name">Диск тормозной</p></article><article class="tile"><div class="tile-visual"></div><p class="tile-name">Колодки тормозные дисковые</p></article></div><table class="mk-table mk-table--catalog catalog-table" aria-label="Подкатегории каталога"><caption class="sr-only">Подкатегории каталога</caption><tbody><tr><th scope="row">Тормозные механизмы</th><td><ul class="mk-table__values"><li>Колодки тормозные дисковые</li><li>Колодки тормозные барабанные</li><li>Диск тормозной</li><li>Барабан тормозной</li><li>Электропривод стояночного тормоза</li></ul></td></tr><tr><th scope="row">Гидравлика</th><td><ul class="mk-table__values"><li>Цилиндр тормозной главный</li><li>Шланг тормозной</li></ul></td></tr><tr><th scope="row">Комплектующие</th><td><ul class="mk-table__values"><li>Скобы суппорта</li><li>Кожухи тормозных дисков</li><li>Ремкомплект тормозной системы</li></ul></td></tr></tbody></table></div><div class="section-mark"><img src="assets/figma/masterkit.png" alt="Masterkit"></div></div></section>
-    <section class="catalog-section" id="cooling" data-category="cooling system"><aside class="section-label"><a href="#cooling">Cooling System</a></aside><div class="section-content"><div class="mosaic"><article class="tile tile--m-horizontal"><div class="tile-visual"></div><p class="tile-name">Водяные насосы</p></article><article class="tile"><div class="tile-visual"></div><p class="tile-name">Термостаты</p></article><article class="tile tile--m-square"><div class="tile-visual"></div><p class="tile-name">Вентилятор системы охлаждения</p></article></div><div class="section-mark"><img src="assets/figma/masterkit.png" alt="Masterkit"></div></div></section>
-    <section class="catalog-section" id="electro" data-category="electro"><aside class="section-label"><a href="#electro">Electro</a></aside><div class="section-content"><div class="mosaic"><article class="tile tile--m-horizontal"><div class="tile-visual"></div><p class="tile-name">Генераторы</p></article><article class="tile tile--m-horizontal"><div class="tile-visual"></div><p class="tile-name">Стартеры</p></article><article class="tile tile--space"><div class="tile-visual"></div><p class="tile-name">Пустое пространство</p></article><article class="tile tile--vertical"><div class="tile-visual"></div><p class="tile-name">Топливный насос</p></article><article class="tile tile--horizontal"><div class="tile-visual"></div><p class="tile-name">Датчики ABS</p></article></div><table class="mk-table mk-table--catalog catalog-table" aria-label="Подкатегории каталога"><caption class="sr-only">Подкатегории каталога</caption><tbody><tr><th scope="row">Запуск и зарядка</th><td><ul class="mk-table__values"><li>Генераторы</li><li>Стартеры</li><li>Комплектующие стартеров и генераторов</li></ul></td></tr><tr><th scope="row">Топливо и смесь</th><td><ul class="mk-table__values"><li>Топливный насос</li><li>Регуляторы холостого хода</li><li>Лямбда зонды</li></ul></td></tr><tr><th scope="row">Датчики</th><td><ul class="mk-table__values"><li>Электронные датчики</li><li>Механические датчики</li><li>Датчики ABS</li></ul></td></tr></tbody></table><div class="section-mark"><img src="assets/figma/masterkit.png" alt="Masterkit"></div></div></section>
-    <section class="catalog-section" id="engine" data-category="engine parts"><aside class="section-label"><a href="#engine">Engine Parts</a></aside><div class="section-content"><div class="mosaic"><article class="tile tile--m-square"><div class="tile-visual"></div><p class="tile-name">Масляные насосы</p></article><article class="tile tile--space"><div class="tile-visual"></div><p class="tile-name">Пустое пространство</p></article><article class="tile tile--l"><div class="tile-visual"></div><p class="tile-name">Комплекты ремней ГРМ</p></article><article class="tile tile--m-horizontal"><div class="tile-visual"></div><p class="tile-name">Цепи ГРМ</p></article></div><table class="mk-table mk-table--catalog catalog-table" aria-label="Подкатегории каталога"><caption class="sr-only">Подкатегории каталога</caption><tbody><tr><th scope="row">ГРМ</th><td><ul class="mk-table__values"><li>Комплекты ремней ГРМ</li><li>Цепи ГРМ</li><li>Ролики и направляющие цепи</li></ul></td></tr><tr><th scope="row">Головка блока и клапаны</th><td><ul class="mk-table__values"><li>Головки блока цилиндров</li><li>Крышки клапанные</li><li>Клапаны</li></ul></td></tr><tr><th scope="row">Система смазки</th><td><ul class="mk-table__values"><li>Масляные насосы</li><li>Сальники и прокладки</li></ul></td></tr></tbody></table><div class="section-mark"><img src="assets/figma/masterkit.png" alt="Masterkit"></div></div></section>
-    <section class="catalog-section" id="steering" data-category="steering system"><aside class="section-label"><a href="#steering">Steering System</a></aside><div class="section-content"><div class="mosaic"><article class="tile tile--m-horizontal"><div class="tile-visual"></div><p class="tile-name">Рулевая рейка</p></article><article class="tile tile--m-horizontal"><div class="tile-visual"></div><p class="tile-name">Электрические рулевые рейки</p></article><article class="tile"><div class="tile-visual"></div><p class="tile-name">Насосы ГУР</p></article></div><div class="section-mark"><img src="assets/figma/masterkit.png" alt="Masterkit"></div></div></section>
-    <section class="catalog-section" id="suspension" data-category="suspension transmission parts"><aside class="section-label"><a href="#suspension">Suspension &amp; Transmission Parts</a></aside><div class="section-content"><div class="mosaic"><article class="tile tile--m-horizontal"><div class="tile-visual"></div><p class="tile-name">Вал привода в сборе</p></article><article class="tile tile--space"><div class="tile-visual"></div><p class="tile-name">Пустое пространство</p></article><article class="tile tile--m-square"><div class="tile-visual"></div><p class="tile-name">ШРУСы внутренние и наружные</p></article><article class="tile"><div class="tile-visual"></div><p class="tile-name">Ступицы</p></article></div><table class="mk-table mk-table--catalog catalog-table" aria-label="Подкатегории каталога"><caption class="sr-only">Подкатегории каталога</caption><tbody><tr><th scope="row">Привод колеса</th><td><ul class="mk-table__values"><li>Вал привода в сборе</li><li>ШРУСы внутренние и наружные</li></ul></td></tr><tr><th scope="row">Колесный узел</th><td><ul class="mk-table__values"><li>Ступицы</li><li>Подшипники ступиц</li></ul></td></tr></tbody></table><div class="section-mark"><img src="assets/figma/masterkit.png" alt="Masterkit"></div></div></section>
-  </main>
-  <main class="catalog parts-results-catalog" id="parts-results-shell" hidden>
-    <nav class="tabs" aria-label="Категории каталога"></nav>
-    <section class="right mk-catalog-results" aria-label="Каталог деталей"></section>
-    <div class="vehicle-bar" id="vehicle-bar"><span id="vehicle-label">Автомобиль не выбран</span><button id="reset-vehicle" type="button" hidden>Сбросить</button></div>
-  </main>
+      <section class="catalog-section" id="body-interior" data-category="body interior parts"
+        ><aside class="section-label"><a href="#body-interior">Body &amp; Interior Parts</a></aside
+        ><div class="section-content"
+          ><div class="mosaic"
+            ><article class="tile tile--m-horizontal"
+              ><div class="tile-visual"></div><p class="tile-name">Кузовные детали</p></article
+            ><article class="tile tile--horizontal"
+              ><div class="tile-visual"></div><p class="tile-name">Стеклоочистители</p></article
+            ><article class="tile"><div class="tile-visual"></div><p class="tile-name">Замки</p></article
+            ><article class="tile tile--space"
+              ><div class="tile-visual"></div><p class="tile-name">Пустое пространство</p></article
+            ><article class="tile tile--horizontal"
+              ><div class="tile-visual"></div><p class="tile-name">Замки</p></article
+            ></div
+          ><div class="section-mark"><img src="assets/figma/masterkit.png" alt="Masterkit" /></div></div
+      ></section>
+      <section class="catalog-section" id="braking" data-category="braking parts"
+        ><aside class="section-label"><a href="#braking">Braking Parts</a></aside
+        ><div class="section-content"
+          ><div
+            ><div class="mosaic"
+              ><article class="tile"
+                ><div class="tile-visual"></div><p class="tile-name">Колодки тормозные барабанные</p></article
+              ><article class="tile tile--space"
+                ><div class="tile-visual"></div><p class="tile-name">Пустое пространство</p></article
+              ><article class="tile"
+                ><div class="tile-visual"></div><p class="tile-name">Диск тормозной</p></article
+              ><article class="tile"
+                ><div class="tile-visual"></div><p class="tile-name">Колодки тормозные дисковые</p></article
+              ></div
+            ><table class="mk-table mk-table--catalog catalog-table" aria-label="Подкатегории каталога"
+              ><caption class="sr-only">Подкатегории каталога</caption
+              ><tbody
+                ><tr
+                  ><th scope="row">Тормозные механизмы</th
+                  ><td
+                    ><ul class="mk-table__values"
+                      ><li>Колодки тормозные дисковые</li
+                      ><li>Колодки тормозные барабанные</li
+                      ><li>Диск тормозной</li
+                      ><li>Барабан тормозной</li
+                      ><li>Электропривод стояночного тормоза</li></ul
+                    ></td
+                  ></tr
+                ><tr
+                  ><th scope="row">Гидравлика</th
+                  ><td
+                    ><ul class="mk-table__values"
+                      ><li>Цилиндр тормозной главный</li
+                      ><li>Шланг тормозной</li></ul
+                    ></td
+                  ></tr
+                ><tr
+                  ><th scope="row">Комплектующие</th
+                  ><td
+                    ><ul class="mk-table__values"
+                      ><li>Скобы суппорта</li
+                      ><li>Кожухи тормозных дисков</li
+                      ><li>Ремкомплект тормозной системы</li></ul
+                    ></td
+                  ></tr
+                ></tbody
+              ></table
+            ></div
+          ><div class="section-mark"><img src="assets/figma/masterkit.png" alt="Masterkit" /></div></div
+      ></section>
+      <section class="catalog-section" id="cooling" data-category="cooling system"
+        ><aside class="section-label"><a href="#cooling">Cooling System</a></aside
+        ><div class="section-content"
+          ><div class="mosaic"
+            ><article class="tile tile--m-horizontal"
+              ><div class="tile-visual"></div><p class="tile-name">Водяные насосы</p></article
+            ><article class="tile"><div class="tile-visual"></div><p class="tile-name">Термостаты</p></article
+            ><article class="tile tile--m-square"
+              ><div class="tile-visual"></div><p class="tile-name">Вентилятор системы охлаждения</p></article
+            ></div
+          ><div class="section-mark"><img src="assets/figma/masterkit.png" alt="Masterkit" /></div></div
+      ></section>
+      <section class="catalog-section" id="electro" data-category="electro"
+        ><aside class="section-label"><a href="#electro">Electro</a></aside
+        ><div class="section-content"
+          ><div class="mosaic"
+            ><article class="tile tile--m-horizontal"
+              ><div class="tile-visual"></div><p class="tile-name">Генераторы</p></article
+            ><article class="tile tile--m-horizontal"
+              ><div class="tile-visual"></div><p class="tile-name">Стартеры</p></article
+            ><article class="tile tile--space"
+              ><div class="tile-visual"></div><p class="tile-name">Пустое пространство</p></article
+            ><article class="tile tile--vertical"
+              ><div class="tile-visual"></div><p class="tile-name">Топливный насос</p></article
+            ><article class="tile tile--horizontal"
+              ><div class="tile-visual"></div><p class="tile-name">Датчики ABS</p></article
+            ></div
+          ><table class="mk-table mk-table--catalog catalog-table" aria-label="Подкатегории каталога"
+            ><caption class="sr-only">Подкатегории каталога</caption
+            ><tbody
+              ><tr
+                ><th scope="row">Запуск и зарядка</th
+                ><td
+                  ><ul class="mk-table__values"
+                    ><li>Генераторы</li
+                    ><li>Стартеры</li
+                    ><li>Комплектующие стартеров и генераторов</li></ul
+                  ></td
+                ></tr
+              ><tr
+                ><th scope="row">Топливо и смесь</th
+                ><td
+                  ><ul class="mk-table__values"
+                    ><li>Топливный насос</li
+                    ><li>Регуляторы холостого хода</li
+                    ><li>Лямбда зонды</li></ul
+                  ></td
+                ></tr
+              ><tr
+                ><th scope="row">Датчики</th
+                ><td
+                  ><ul class="mk-table__values"
+                    ><li>Электронные датчики</li
+                    ><li>Механические датчики</li
+                    ><li>Датчики ABS</li></ul
+                  ></td
+                ></tr
+              ></tbody
+            ></table
+          ><div class="section-mark"><img src="assets/figma/masterkit.png" alt="Masterkit" /></div></div
+      ></section>
+      <section class="catalog-section" id="engine" data-category="engine parts"
+        ><aside class="section-label"><a href="#engine">Engine Parts</a></aside
+        ><div class="section-content"
+          ><div class="mosaic"
+            ><article class="tile tile--m-square"
+              ><div class="tile-visual"></div><p class="tile-name">Масляные насосы</p></article
+            ><article class="tile tile--space"
+              ><div class="tile-visual"></div><p class="tile-name">Пустое пространство</p></article
+            ><article class="tile tile--l"
+              ><div class="tile-visual"></div><p class="tile-name">Комплекты ремней ГРМ</p></article
+            ><article class="tile tile--m-horizontal"
+              ><div class="tile-visual"></div><p class="tile-name">Цепи ГРМ</p></article
+            ></div
+          ><table class="mk-table mk-table--catalog catalog-table" aria-label="Подкатегории каталога"
+            ><caption class="sr-only">Подкатегории каталога</caption
+            ><tbody
+              ><tr
+                ><th scope="row">ГРМ</th
+                ><td
+                  ><ul class="mk-table__values"
+                    ><li>Комплекты ремней ГРМ</li
+                    ><li>Цепи ГРМ</li
+                    ><li>Ролики и направляющие цепи</li></ul
+                  ></td
+                ></tr
+              ><tr
+                ><th scope="row">Головка блока и клапаны</th
+                ><td
+                  ><ul class="mk-table__values"
+                    ><li>Головки блока цилиндров</li
+                    ><li>Крышки клапанные</li
+                    ><li>Клапаны</li></ul
+                  ></td
+                ></tr
+              ><tr
+                ><th scope="row">Система смазки</th
+                ><td
+                  ><ul class="mk-table__values"
+                    ><li>Масляные насосы</li
+                    ><li>Сальники и прокладки</li></ul
+                  ></td
+                ></tr
+              ></tbody
+            ></table
+          ><div class="section-mark"><img src="assets/figma/masterkit.png" alt="Masterkit" /></div></div
+      ></section>
+      <section class="catalog-section" id="steering" data-category="steering system"
+        ><aside class="section-label"><a href="#steering">Steering System</a></aside
+        ><div class="section-content"
+          ><div class="mosaic"
+            ><article class="tile tile--m-horizontal"
+              ><div class="tile-visual"></div><p class="tile-name">Рулевая рейка</p></article
+            ><article class="tile tile--m-horizontal"
+              ><div class="tile-visual"></div><p class="tile-name">Электрические рулевые рейки</p></article
+            ><article class="tile"
+              ><div class="tile-visual"></div><p class="tile-name">Насосы ГУР</p></article
+            ></div
+          ><div class="section-mark"><img src="assets/figma/masterkit.png" alt="Masterkit" /></div></div
+      ></section>
+      <section class="catalog-section" id="suspension" data-category="suspension transmission parts"
+        ><aside class="section-label"><a href="#suspension">Suspension &amp; Transmission Parts</a></aside
+        ><div class="section-content"
+          ><div class="mosaic"
+            ><article class="tile tile--m-horizontal"
+              ><div class="tile-visual"></div><p class="tile-name">Вал привода в сборе</p></article
+            ><article class="tile tile--space"
+              ><div class="tile-visual"></div><p class="tile-name">Пустое пространство</p></article
+            ><article class="tile tile--m-square"
+              ><div class="tile-visual"></div><p class="tile-name">ШРУСы внутренние и наружные</p></article
+            ><article class="tile"
+              ><div class="tile-visual"></div><p class="tile-name">Ступицы</p></article
+            ></div
+          ><table class="mk-table mk-table--catalog catalog-table" aria-label="Подкатегории каталога"
+            ><caption class="sr-only">Подкатегории каталога</caption
+            ><tbody
+              ><tr
+                ><th scope="row">Привод колеса</th
+                ><td
+                  ><ul class="mk-table__values"
+                    ><li>Вал привода в сборе</li
+                    ><li>ШРУСы внутренние и наружные</li></ul
+                  ></td
+                ></tr
+              ><tr
+                ><th scope="row">Колесный узел</th
+                ><td
+                  ><ul class="mk-table__values"
+                    ><li>Ступицы</li
+                    ><li>Подшипники ступиц</li></ul
+                  ></td
+                ></tr
+              ></tbody
+            ></table
+          ><div class="section-mark"><img src="assets/figma/masterkit.png" alt="Masterkit" /></div></div
+      ></section>
+    </main>
+    <main class="catalog parts-results-catalog" id="parts-results-shell" hidden>
+      <nav class="tabs" aria-label="Категории каталога"></nav>
+      <section class="right mk-catalog-results" aria-label="Каталог деталей"></section>
+      <div class="vehicle-bar" id="vehicle-bar"
+        ><span id="vehicle-label">Автомобиль не выбран</span
+        ><button id="reset-vehicle" type="button" hidden>Сбросить</button></div
+      >
+    </main>
 
-  <dialog class="compat-dialog" id="compat-dialog" aria-labelledby="compat-title">
-    <div class="compat-modal">
-      <div class="compat-top">
-      <header class="compat-header compat-header--classic">
-        <div class="compat-photo-frame"><img class="compat-photo" id="compat-photo" src="assets/catalog/product-10.png" alt=""></div>
-        <div class="compat-heading-copy"><h2 class="compat-title" id="compat-title"></h2><p class="compat-description" id="compat-description"></p></div>
-      </header>
-      <header class="compat-header compat-header--product" hidden>
-        <div class="compat-header-main">
-          <div class="compat-photo-frame"><img class="compat-photo" id="compat-product-photo" src="assets/catalog/product-10.png" alt=""></div>
-          <div class="compat-product-copy">
-            <div class="compat-heading-copy"><h2 class="compat-title" id="compat-product-title"></h2><p class="compat-description" id="compat-product-description"></p></div>
-            <div class="compat-product-tags" id="compat-product-tags" aria-label="Характеристики детали"></div>
-          </div>
-        </div>
-        <aside class="compat-header-aside">
-          <p class="compat-header-note">Продукция выпускается на 47 заводах с применением современных технологий и проходит строгий контроль качества на каждом этапе производства</p>
-          <div class="compat-specs" id="compat-specs"></div>
-        </aside>
-      </header>
-      <div class="compat-header-switcher" role="group" aria-label="Вариант шапки">
-        <button class="compat-header-switch is-active" type="button" data-compat-header="classic" aria-pressed="true">Старая</button>
-        <button class="compat-header-switch" type="button" data-compat-header="product" aria-pressed="false">Figma</button>
-      </div>
-      <div class="compat-search">
-        <p class="compat-fit-count" id="compat-fit-count">Подходит для 240+ автомобилей</p>
-        <div class="mk-catalog-search__field search-line compat-search-line" data-mk-search="vehicle" data-mk-search-size="m">
-          <img class="search-large-icon" src="assets/figma/search-large.svg" alt="">
-          <div class="search-input-wrap">
-            <div class="search-input-suggestion-layer" aria-hidden="true">
-              <span class="search-input-placeholder" id="compat-query-placeholder">Поиск по машине</span>
-              <span class="search-input-ghost" id="compat-query-ghost"></span>
+    <dialog class="compat-dialog" id="compat-dialog" aria-labelledby="compat-title">
+      <div class="compat-modal">
+        <div class="compat-top">
+          <header class="compat-header compat-header--classic">
+            <div class="compat-photo-frame"
+              ><img class="compat-photo" id="compat-photo" src="assets/catalog/product-10.png" alt=""
+            /></div>
+            <div class="compat-heading-copy"
+              ><h2 class="compat-title" id="compat-title"></h2
+              ><p class="compat-description" id="compat-description"></p
+            ></div>
+          </header>
+          <header class="compat-header compat-header--product" hidden>
+            <div class="compat-header-main">
+              <div class="compat-photo-frame"
+                ><img
+                  class="compat-photo"
+                  id="compat-product-photo"
+                  src="assets/catalog/product-10.png"
+                  alt=""
+              /></div>
+              <div class="compat-product-copy">
+                <div class="compat-heading-copy"
+                  ><h2 class="compat-title" id="compat-product-title"></h2
+                  ><p class="compat-description" id="compat-product-description"></p
+                ></div>
+                <div
+                  class="compat-product-tags"
+                  id="compat-product-tags"
+                  aria-label="Характеристики детали"
+                ></div>
+              </div>
             </div>
-            <input id="compat-query" class="search-input" type="search" placeholder="" aria-label="Поиск по машине" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <aside class="compat-header-aside">
+              <p class="compat-header-note"
+                >Продукция выпускается на 47 заводах с применением современных технологий и проходит строгий
+                контроль качества на каждом этапе производства</p
+              >
+              <div class="compat-specs" id="compat-specs"></div>
+            </aside>
+          </header>
+          <div class="compat-header-switcher" role="group" aria-label="Вариант шапки">
+            <button
+              class="compat-header-switch is-active"
+              type="button"
+              data-compat-header="classic"
+              aria-pressed="true"
+              >Старая</button
+            >
+            <button
+              class="compat-header-switch"
+              type="button"
+              data-compat-header="product"
+              aria-pressed="false"
+              >Figma</button
+            >
+          </div>
+          <div class="compat-search">
+            <p class="compat-fit-count" id="compat-fit-count">Подходит для 240+ автомобилей</p>
+            <div
+              class="mk-catalog-search__field search-line compat-search-line"
+              data-mk-search="vehicle"
+              data-mk-search-size="m"
+            >
+              <img class="search-large-icon" src="assets/figma/search-large.svg" alt="" />
+              <div class="search-input-wrap">
+                <div class="search-input-suggestion-layer" aria-hidden="true">
+                  <span class="search-input-placeholder" id="compat-query-placeholder">Поиск по машине</span>
+                  <span class="search-input-ghost" id="compat-query-ghost"></span>
+                </div>
+                <input
+                  id="compat-query"
+                  class="search-input"
+                  type="search"
+                  placeholder=""
+                  aria-label="Поиск по машине"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                />
+              </div>
+            </div>
+            <button
+              class="compat-view-toggle"
+              id="compat-view-toggle"
+              type="button"
+              aria-controls="compat-table-wrap"
+              aria-expanded="false"
+              >Развернуть</button
+            >
           </div>
         </div>
-        <button class="compat-view-toggle" id="compat-view-toggle" type="button" aria-controls="compat-table-wrap" aria-expanded="false">Развернуть</button>
-      </div>
-      </div>
-      <div class="compat-results" id="compat-results">
-        <div class="compat-summary" id="compat-summary" aria-label="Марки, модели и модификации"></div>
-        <div class="compat-table-wrap" id="compat-table-wrap" hidden>
-          <div class="compat-hover-band" id="compat-hover-band" aria-hidden="true"><span></span><span></span><span></span></div>
-          <table class="compat-table" aria-label="Применимость детали на автомобилях">
-            <colgroup><col class="compat-col--brand"><col class="compat-col--model"><col class="compat-col--modification"><col class="compat-col--body"><col class="compat-col--years"><col class="compat-col--engine-code"><col class="compat-col--power"><col class="compat-col--fuel"></colgroup>
-            <thead class="sr-only"><tr><th>Марка</th><th>Модель</th><th>Модификация</th><th>Кузов</th><th>Годы выпуска</th><th>Код двигателя</th><th>Мощность, л.с.</th><th>Топливо</th></tr></thead>
-            <tbody id="compat-table-body"></tbody>
-          </table>
+        <div class="compat-results" id="compat-results">
+          <div class="compat-summary" id="compat-summary" aria-label="Марки, модели и модификации"></div>
+          <div class="compat-table-wrap" id="compat-table-wrap" hidden>
+            <div class="compat-hover-band" id="compat-hover-band" aria-hidden="true"
+              ><span></span><span></span><span></span
+            ></div>
+            <table class="compat-table" aria-label="Применимость детали на автомобилях">
+              <colgroup
+                ><col class="compat-col--brand" /><col class="compat-col--model" /><col
+                  class="compat-col--modification" /><col class="compat-col--body" /><col
+                  class="compat-col--years" /><col class="compat-col--engine-code" /><col
+                  class="compat-col--power" /><col class="compat-col--fuel"
+              /></colgroup>
+              <thead class="sr-only"
+                ><tr
+                  ><th>Марка</th><th>Модель</th><th>Модификация</th><th>Кузов</th><th>Годы выпуска</th
+                  ><th>Код двигателя</th><th>Мощность, л.с.</th><th>Топливо</th></tr
+                ></thead
+              >
+              <tbody id="compat-table-body"></tbody>
+            </table>
+          </div>
+          <p class="compat-empty" id="compat-empty">Автомобили не найдены</p>
         </div>
-        <p class="compat-empty" id="compat-empty">Автомобили не найдены</p>
       </div>
-    </div>
-    <button class="compat-close" type="button" aria-label="Закрыть список моделей">×</button>
-  </dialog>
-  <script src="masterkit-product-groups.js"></script>
-  <script src="catalog-groups-page.js"></script>
-<script src="masterkit-components.js?v=search-group-popup-1"></script>
-<script src="masterkit-links.js?v=header-product-nav-1"></script>
-  <script src="masterkit-header.js?v=shared-scroll-all-breakpoints-3"></script>
-<script src="catalog-search.js?v=search-group-popup-1"></script>
-<script src="catalog-dev-mode.js?v=grid-editor-24"></script>
-<script src="masterkit-dev.js?v=1"></script>
-</body>
+      <button class="compat-close" type="button" aria-label="Закрыть список моделей">×</button>
+    </dialog>
+    <script src="masterkit-product-groups.js"></script>
+    <script src="catalog-groups-page.js"></script>
+    <script src="masterkit-components.js?v=search-group-popup-1"></script>
+    <script src="masterkit-links.js?v=header-product-nav-1"></script>
+    <script src="masterkit-header.js?v=shared-scroll-all-breakpoints-3"></script>
+    <script src="catalog-search.js?v=search-group-popup-1"></script>
+    <script src="catalog-dev-mode.js?v=grid-editor-24"></script>
+    <script src="masterkit-dev.js?v=1"></script>
+  </body>
 </html>

@@ -1,29 +1,45 @@
 <!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="preload" href="fonts/Stapel_VF.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="assets/fonts/Stapel_Semi-Expanded-Medium.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="assets/fonts/Stapel_Medium.ttf" as="font" type="font/ttf" crossorigin>
-  <title>MasterKit — Новости</title>
-  <link rel="stylesheet" href="masterkit-tokens.css?v=news-index-half-1&amp;type=heading-3-display-1">
-  <link rel="stylesheet" href="masterkit-components.css?v=shared-catalog-cta-2&amp;type=heading-3-display-1">
-  <link rel="stylesheet" href="masterkit-layout.css">
-  <link rel="stylesheet" href="masterkit-typography.css?v=body-tight-2&amp;type=heading-3-display-1">
-  <link rel="stylesheet" href="masterkit-pages-system.css?v=header-compact-1&amp;type=heading-3-display-1">
-  <link rel="stylesheet" href="masterkit-home.css?v=sticky-nav-hover-2">
-  <link rel="stylesheet" href="masterkit-home-system.css">
-  <link rel="stylesheet" href="masterkit-responsive.css?v=shared-search-button-1">
-  <link rel="stylesheet" href="masterkit-grid-system.css">
-  <link rel="stylesheet" href="masterkit-header.css?v=burger-align-1">
-  <link rel="stylesheet" href="masterkit-news.css?v=spotlight-progress-crossfade">
-</head>
-<body class="news-page">
-  <header class="mk-topbar on-light" aria-label="Шапка MasterKit">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href="fonts/Stapel_VF.woff" as="font" type="font/woff" crossorigin />
+    <link
+      rel="preload"
+      href="assets/fonts/Stapel_Semi-Expanded-Medium.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="preload" href="assets/fonts/Stapel_Medium.ttf" as="font" type="font/ttf" crossorigin />
+    <title>MasterKit — Новости</title>
+    <link rel="stylesheet" href="masterkit-tokens.css?v=news-index-half-1&amp;type=heading-3-display-1" />
+    <link
+      rel="stylesheet"
+      href="masterkit-components.css?v=shared-catalog-cta-2&amp;type=heading-3-display-1"
+    />
+    <link rel="stylesheet" href="masterkit-layout.css" />
+    <link rel="stylesheet" href="masterkit-typography.css?v=body-tight-2&amp;type=heading-3-display-1" />
+    <link
+      rel="stylesheet"
+      href="masterkit-pages-system.css?v=header-compact-1&amp;type=heading-3-display-1"
+    />
+    <link rel="stylesheet" href="masterkit-home.css?v=sticky-nav-hover-2" />
+    <link rel="stylesheet" href="masterkit-home-system.css" />
+    <link rel="stylesheet" href="masterkit-responsive.css?v=shared-search-button-1" />
+    <link rel="stylesheet" href="masterkit-grid-system.css" />
+    <link rel="stylesheet" href="masterkit-header.css?v=burger-align-1" />
+    <link rel="stylesheet" href="masterkit-news.css?v=spotlight-progress-crossfade" />
+  </head>
+  <body class="news-page">
+    <header class="mk-topbar on-light" aria-label="Шапка MasterKit">
       <div class="mk-brand">
-        <a class="mk-logo" href="masterkit-home.html" aria-label="MasterKit"><img src="assets/figma/logo-main.svg" alt="MasterKit"><img src="assets/figma/logo-dot.svg" alt=""></a>
-        <span class="mk-lang">RU <img src="assets/figma/chevron-red.svg" alt=""></span>
+        <a class="mk-logo" href="masterkit-home.html" aria-label="MasterKit"
+          ><img src="assets/figma/logo-main.svg" alt="MasterKit" /><img
+            src="assets/figma/logo-dot.svg"
+            alt=""
+        /></a>
+        <span class="mk-lang">RU <img src="assets/figma/chevron-red.svg" alt="" /></span>
       </div>
       <nav class="mk-nav" aria-label="Основная навигация">
         <a href="masterkit-about.html">О компании</a>
@@ -31,44 +47,76 @@
         <a href="masterkit-dealers.html">Где купить</a>
         <a href="masterkit-warranty.html">Гарантия</a>
       </nav>
-      <a class="mk-search" href="catalog-groups.third.html"><img src="assets/figma/search.svg" alt="">Поиск по каталогу</a>
-  </header>
+      <a class="mk-search" href="catalog-groups.third.html"
+        ><img src="assets/figma/search.svg" alt="" />Поиск по каталогу</a
+      >
+    </header>
 
-  <main id="main-content">
-    <div class="mk-page-header news-page-heading">
-      <h1 class="heading-1">Новости</h1>
-    </div>
-
-    <section class="news-mobile-home-news home-page" aria-label="Актуальные акции и новости компании" data-news-home-carousel></section>
-    <section class="news-leads" aria-label="Свежие публикации" data-news-leads></section>
-    <section class="news-spotlight" aria-label="Избранные публикации" data-news-spotlight>
-      <div data-news-slide></div>
-      <div class="mk-card-carousel__indicator news-spotlight__indicator" data-news-indicator role="progressbar" aria-label="Положение в списке публикаций" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="mk-card-carousel__thumb" data-news-indicator-thumb></span></div>
-      <span class="sr-only" role="status" data-news-position></span>
-    </section>
-    <p class="sr-only" role="status" data-news-status></p>
-    <div class="news-index-shell" data-news-index-shell>
-      <div class="section-tags news-index-filters" role="group" aria-label="Фильтр публикаций" hidden>
-        <button class="mk-tag label mk-tag--active" type="button" data-news-filter="all" aria-pressed="true"><span class="mk-tag__label">Все</span></button>
-        <button class="mk-tag label" type="button" data-news-filter="promotions" aria-pressed="false"><span class="mk-tag__label">Акции</span></button>
-        <button class="mk-tag label" type="button" data-news-filter="product" aria-pressed="false"><span class="mk-tag__label">Продукция</span></button>
-        <button class="mk-tag label" type="button" data-news-filter="guides" aria-pressed="false"><span class="mk-tag__label">Советы</span></button>
-        <button class="mk-tag label" type="button" data-news-filter="company" aria-pressed="false"><span class="mk-tag__label">О компании</span></button>
-        <button class="mk-tag label" type="button" data-news-filter="partners" aria-pressed="false"><span class="mk-tag__label">Партнёрам</span></button>
+    <main id="main-content">
+      <div class="mk-page-header news-page-heading">
+        <h1 class="heading-1">Новости</h1>
       </div>
-      <section class="news-index" aria-label="Лента публикаций" data-news-index></section>
-      <div class="load-more news-index-load-more" data-news-load-more hidden>
-        <button class="load-more-button search-mode-tag label" type="button" data-news-load-more-toggle aria-expanded="false">
-          <span class="mk-tag__label">Загрузить ещё</span>
-        </button>
-      </div>
-    </div>
-  </main>
 
-  <script src="masterkit-components.js?v=accordion-motion-6"></script>
-<script src="masterkit-links.js?v=header-product-nav-1"></script>
-  <script src="masterkit-header.js?v=footer-header-hide-1"></script>
-  <script src="masterkit-news.js?v=news-home-canonical-3"></script>
-  <script src="masterkit-dev.js?v=1"></script>
-</body>
+      <section
+        class="news-mobile-home-news home-page"
+        aria-label="Актуальные акции и новости компании"
+        data-news-home-carousel
+      ></section>
+      <section class="news-leads" aria-label="Свежие публикации" data-news-leads></section>
+      <section class="news-spotlight" aria-label="Избранные публикации" data-news-spotlight>
+        <div data-news-slide></div>
+        <div
+          class="mk-card-carousel__indicator news-spotlight__indicator"
+          data-news-indicator
+          role="progressbar"
+          aria-label="Положение в списке публикаций"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          ><span class="mk-card-carousel__thumb" data-news-indicator-thumb></span
+        ></div>
+        <span class="sr-only" role="status" data-news-position></span>
+      </section>
+      <p class="sr-only" role="status" data-news-status></p>
+      <div class="news-index-shell" data-news-index-shell>
+        <div class="section-tags news-index-filters" role="group" aria-label="Фильтр публикаций" hidden>
+          <button class="mk-tag label mk-tag--active" type="button" data-news-filter="all" aria-pressed="true"
+            ><span class="mk-tag__label">Все</span></button
+          >
+          <button class="mk-tag label" type="button" data-news-filter="promotions" aria-pressed="false"
+            ><span class="mk-tag__label">Акции</span></button
+          >
+          <button class="mk-tag label" type="button" data-news-filter="product" aria-pressed="false"
+            ><span class="mk-tag__label">Продукция</span></button
+          >
+          <button class="mk-tag label" type="button" data-news-filter="guides" aria-pressed="false"
+            ><span class="mk-tag__label">Советы</span></button
+          >
+          <button class="mk-tag label" type="button" data-news-filter="company" aria-pressed="false"
+            ><span class="mk-tag__label">О компании</span></button
+          >
+          <button class="mk-tag label" type="button" data-news-filter="partners" aria-pressed="false"
+            ><span class="mk-tag__label">Партнёрам</span></button
+          >
+        </div>
+        <section class="news-index" aria-label="Лента публикаций" data-news-index></section>
+        <div class="load-more news-index-load-more" data-news-load-more hidden>
+          <button
+            class="load-more-button search-mode-tag label"
+            type="button"
+            data-news-load-more-toggle
+            aria-expanded="false"
+          >
+            <span class="mk-tag__label">Загрузить ещё</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <script src="masterkit-components.js?v=accordion-motion-6"></script>
+    <script src="masterkit-links.js?v=header-product-nav-1"></script>
+    <script src="masterkit-header.js?v=footer-header-hide-1"></script>
+    <script src="masterkit-news.js?v=news-home-canonical-3"></script>
+    <script src="masterkit-dev.js?v=1"></script>
+  </body>
 </html>

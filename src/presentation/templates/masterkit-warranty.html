@@ -1,196 +1,498 @@
 <!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="preload" href="fonts/Stapel_VF.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="assets/fonts/Stapel_Semi-Expanded-Medium.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="assets/fonts/Stapel_Medium.ttf" as="font" type="font/ttf" crossorigin>
-  <title>MasterKit — Гарантия</title>
-  <link rel="stylesheet" href="masterkit-tokens.css?type=heading-3-display-1">
-  <link rel="stylesheet" href="masterkit-components.css?v=hero-dark-tags-1&amp;type=heading-3-display-1&amp;docs=body-1">
-  <link rel="stylesheet" href="masterkit-pages.css">
-  <link rel="stylesheet" href="masterkit-layout.css">
-  <link rel="stylesheet" href="masterkit-typography.css?type=heading-3-display-1">
-  <link rel="stylesheet" href="masterkit-pages-system.css?v=page-header-image-1&amp;type=heading-3-display-1">
-  <link rel="stylesheet" href="masterkit-responsive.css?v=shared-search-button-1">
-  <link rel="stylesheet" href="masterkit-grid-system.css">
-  <link rel="stylesheet" href="masterkit-warranty.css?v=appeal-linear-scroll-2">
-  <link rel="stylesheet" href="masterkit-header.css?v=mobile-menu-fixed-header-1">
-
-</head>
-<body class="warranty-page-shell">
-  <div class="mk-topbar on-dark" aria-label="Шапка MasterKit">
-    <div class="mk-brand">
-      <a class="mk-logo" href="masterkit-home.html" aria-label="MasterKit"><img src="assets/figma/logo-main.svg" alt="MasterKit"><img src="assets/figma/logo-dot.svg" alt=""></a>
-      <span class="mk-lang">RU <img src="assets/figma/chevron.svg" alt=""></span>
-    </div>
-    <nav class="mk-nav" aria-label="Основная навигация">
-      <a href="masterkit-about.html">О компании</a>
-      <a href="catalog-groups.third.html">Продукция</a>
-      <a href="masterkit-dealers.html">Где купить</a>
-      <a href="masterkit-warranty.html" aria-current="page">Гарантия</a>
-    </nav>
-    <a class="mk-search" href="catalog-groups.third.html"><img src="assets/figma/search.svg" alt="">Поиск по каталогу</a>
-  </div>
-
-  <header class="mk-page-header mk-page-header--on-image hero-image">
-    <img src="assets/photostyle/tryon/warranty-client.png" alt="Клиент за рулём припаркованного автомобиля">
-    <div class="hero-title-wrap">
-      <h1 class="page-title heading-1">Гарантия</h1>
-    </div>
-  </header>
-
-  <main class="warranty-page" id="main-content">
-    <aside class="warranty-sidebar">
-      <nav class="warranty-page-tags" aria-label="Разделы страницы гарантии">
-        <a class="mk-tag label" href="#terms">Сроки гарантии</a>
-        <a class="mk-tag label" href="#case">Гарантийный случай</a>
-        <a class="mk-tag label warranty-appeal-tab" href="#appeal">Как подать обращение</a>
-        <a class="mk-tag label" href="#documents">Документы</a>
-        <a class="mk-tag label" href="#faq">FAQ</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href="fonts/Stapel_VF.woff" as="font" type="font/woff" crossorigin />
+    <link
+      rel="preload"
+      href="assets/fonts/Stapel_Semi-Expanded-Medium.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="preload" href="assets/fonts/Stapel_Medium.ttf" as="font" type="font/ttf" crossorigin />
+    <title>MasterKit — Гарантия</title>
+    <link rel="stylesheet" href="masterkit-tokens.css?type=heading-3-display-1" />
+    <link
+      rel="stylesheet"
+      href="masterkit-components.css?v=hero-dark-tags-1&amp;type=heading-3-display-1&amp;docs=body-1"
+    />
+    <link rel="stylesheet" href="masterkit-pages.css" />
+    <link rel="stylesheet" href="masterkit-layout.css" />
+    <link rel="stylesheet" href="masterkit-typography.css?type=heading-3-display-1" />
+    <link
+      rel="stylesheet"
+      href="masterkit-pages-system.css?v=page-header-image-1&amp;type=heading-3-display-1"
+    />
+    <link rel="stylesheet" href="masterkit-responsive.css?v=shared-search-button-1" />
+    <link rel="stylesheet" href="masterkit-grid-system.css" />
+    <link rel="stylesheet" href="masterkit-warranty.css?v=appeal-linear-scroll-2" />
+    <link rel="stylesheet" href="masterkit-header.css?v=mobile-menu-fixed-header-1" />
+  </head>
+  <body class="warranty-page-shell">
+    <div class="mk-topbar on-dark" aria-label="Шапка MasterKit">
+      <div class="mk-brand">
+        <a class="mk-logo" href="masterkit-home.html" aria-label="MasterKit"
+          ><img src="assets/figma/logo-main.svg" alt="MasterKit" /><img
+            src="assets/figma/logo-dot.svg"
+            alt=""
+        /></a>
+        <span class="mk-lang">RU <img src="assets/figma/chevron.svg" alt="" /></span>
+      </div>
+      <nav class="mk-nav" aria-label="Основная навигация">
+        <a href="masterkit-about.html">О компании</a>
+        <a href="catalog-groups.third.html">Продукция</a>
+        <a href="masterkit-dealers.html">Где купить</a>
+        <a href="masterkit-warranty.html" aria-current="page">Гарантия</a>
       </nav>
-
-      <section class="warranty-section warranty-appeal" id="appeal">
-        <h3 class="body warranty-section-heading">Как подать обращение</h3>
-        <div class="warranty-step-grid">
-          <article class="mk-step warranty-step"><b class="mk-step__number warranty-step-number">01</b><h3 class="mk-step__title">Свяжитесь с дистрибьютором. Обратитесь туда, где купили изделие, и опишите проблему</h3></article>
-          <article class="mk-step warranty-step"><b class="mk-step__number warranty-step-number">02</b><h3 class="mk-step__title">Дистрибьютор оценит ситуацию. Определит, нужен ли специалист MasterKit и нужно ли направить изделие в техцентр.</h3></article>
-          <article class="mk-step warranty-step"><b class="mk-step__number warranty-step-number">03</b><h3 class="mk-step__title">Проверка в техцентре MasterKit. Мы проверяем изделие и определяем, обосновано ли обращение</h3></article>
-          <article class="mk-step warranty-step"><b class="mk-step__number warranty-step-number">04</b><h3 class="mk-step__title">Компенсация в упрощённом или полном порядке. Вид компенсации зависит от комплекта документов.</h3></article>
-        </div>
-      </section>
-
-    </aside>
-    <div class="warranty-content">
-      <section class="warranty-section warranty-terms" id="terms">
-        <div class="warranty-terms-heading">
-          <h2 class="heading-2 display-title warranty-section-heading">Сроки</h2>
-          <div class="warranty-lead">
-            <p class="heading-3 warranty-lead-copy">Срок гарантии отсчитывается с момента установки детали</p>
-          </div>
-        </div>
-        <div class="warranty-table">
-          <div class="warranty-row">
-            <div class="body warranty-term"><span>2 года</span><span class="warranty-term-slash">/</span><span>60 000 км пробега</span></div>
-            <div class="body warranty-term-products">
-              <div><span>Цепи</span><span>Натяжители</span><span>Успокоители</span><span>Направляющие</span><span>Шестерни</span></div>
-              <span>Механизмы изменения фаз газораспределения (фазорегуляторы)</span>
-              <span>Насосы системы смазки двигателя</span>
-              <span>Распределительные валы</span>
-              <div><span>Направляющие клапанов</span><span>Клапаны газораспределения (впускные и выпускные)</span></div>
-              <span>Крышки двигателя</span>
-            </div>
-          </div>
-          <div class="warranty-row">
-            <div class="body warranty-term"><span>6 мес</span><span class="warranty-term-slash">/</span><span>15 000 км пробега</span></div>
-            <div class="body">Ремонтные комплекты гидравлической системы тормозов (ремкомплекты суппортов)</div>
-          </div>
-          <div class="warranty-row">
-            <div class="body warranty-term"><span>1 год</span><span class="warranty-term-slash">/</span><span>30 000 км пробега</span></div>
-            <div class="body">Остальная продукция</div>
-          </div>
-        </div>
-        <p class="mk-document-note mk-document-note--warranty warranty-note">Действует показатель, который наступит раньше: срок или пробег.</p>
-      </section>
-
-      <section class="warranty-section" id="case">
-        <div class="mk-card warranty-card">
-          <h2 class="heading-2 display-title warranty-section-heading warranty-card-title">Гарантийный случай</h2>
-          <div class="warranty-benefit-layout">
-            <p class="body warranty-benefit-label">Гарантия действует, если</p>
-            <div class="accordion warranty-benefit-list">
-              <details class="mk-details mk-details--compact" open><summary><span class="mk-disclosure-icon warranty-benefit-icon" aria-hidden="true">+</span><span>Квалифицированная установка</span></summary><div class="mk-disclosure-panel warranty-benefit-panel"><p class="body">Установка выполнена квалифицированно и с соблюдением требований производителя.</p></div></details>
-              <details class="mk-details mk-details--compact"><summary><span class="mk-disclosure-icon warranty-benefit-icon" aria-hidden="true">+</span><span>Срок гарантии не истёк</span></summary><div class="mk-disclosure-panel warranty-benefit-panel"><p class="body">Обращение подано в пределах установленного гарантийного срока.</p></div></details>
-              <details class="mk-details mk-details--compact"><summary><span class="mk-disclosure-icon warranty-benefit-icon" aria-hidden="true">+</span><span>Соблюдение инструкций и техобслуживания</span></summary><div class="mk-disclosure-panel warranty-benefit-panel"><p class="body">Выполнены инструкции по установке и условия обслуживания оригинальных изделий и продукции MasterKit, а автомобиль обслуживался квалифицированно.</p></div></details>
-              <details class="mk-details mk-details--compact"><summary><span class="mk-disclosure-icon warranty-benefit-icon" aria-hidden="true">+</span><span>Правильный подбор и полный комплект деталей</span></summary><div class="mk-disclosure-panel warranty-benefit-panel"><p class="body">Подобраны совместимые детали, а комплект поставлен полностью.</p></div></details>
-            </div>
-          </div>
-          <div class="warranty-benefit-layout warranty-benefit-layout-negative">
-            <p class="body warranty-benefit-label">Гарантия не действует, если</p>
-            <div class="accordion warranty-benefit-list">
-              <details class="mk-details mk-details--compact"><summary><span class="mk-disclosure-icon warranty-benefit-icon" aria-hidden="true">+</span><span>Состояние изделия</span></summary><div class="mk-disclosure-panel warranty-benefit-panel"><p class="body">Изделие имеет повреждения или признаки ненадлежащего использования.</p></div></details>
-              <details class="mk-details mk-details--compact"><summary><span class="mk-disclosure-icon warranty-benefit-icon" aria-hidden="true">+</span><span>Нарушены условия эксплуатации и хранения</span></summary><div class="mk-disclosure-panel warranty-benefit-panel warranty-benefit-panel-list">
-                <ul>
-                  <li class="body">Нарушены условия транспортировки и хранения</li>
-                  <li class="body">Ненадлежащие условия эксплуатации: изменение конструкции автомобиля, спортивные мероприятия, боевые действия и т. п.</li>
-                  <li class="body">Загрязнение инородными предметами, включениями, материалами, агрессивными жидкостями</li>
-                  <li class="body">Авария, стихийное бедствие, действия третьих лиц и другие форс-мажорные обстоятельства</li>
-                </ul>
-              </div></details>
-              <details class="mk-details mk-details--compact"><summary><span class="mk-disclosure-icon warranty-benefit-icon" aria-hidden="true">+</span><span>Использованы сторонние детали и материалы</span></summary><div class="mk-disclosure-panel warranty-benefit-panel"><p class="body">Использование сторонних деталей и материалов исключает гарантийное обслуживание.</p></div></details>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="warranty-section warranty-documents" id="documents">
-        <h2 class="heading-2 display-title warranty-section-heading">Документы</h2>
-        <div class="warranty-document-grid">
-          <div class="mk-document-group warranty-document-column warranty-document-column-short">
-            <h2 class="mk-document-group__title">Необходимые документы<br>для компенсации стоимости товара</h2>
-            <ol class="mk-document-list warranty-document-list">
-              <li>
-                <div>Акт дефектовки <a class="warranty-document-download" href="assets/documents/akt-defektovki.pdf" download aria-label="Скачать акт дефектовки">Скачать <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5V10m0 0 3-3m-3 3L5 7M2.5 12.5h11v1h-11z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/></svg></a></div>
-                <p>Можно использовать форму из открытых источников, если в ней есть все пункты акта MasterKit</p>
-              </li>
-              <li><div>Фото изделия и маркировки</div></li>
-            </ol>
-          </div>
-
-          <div class="mk-document-group warranty-document-column warranty-document-column-full">
-            <h2 class="mk-document-group__title">Необходимые документы для полной компенсации: стоимость товара, работ и расходных материалов</h2>
-            <ol class="mk-document-list warranty-document-list">
-              <li>
-                <div>Акт дефектовки <a class="warranty-document-download" href="assets/documents/akt-defektovki.pdf" download aria-label="Скачать акт дефектовки">Скачать <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5V10m0 0 3-3m-3 3L5 7M2.5 12.5h11v1h-11z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/></svg></a></div>
-                <p>В акте должно быть описание дефекта/заказ-наряд с таким же описанием, заверенный печатью СТО</p>
-              </li>
-              <li><div>Заявление владельца с претензией, заверенное торгующей организацией</div></li>
-              <li><div>Фото изделия и маркировки и фото неисправности/повреждений</div></li>
-              <li><div>Распечатка/фото экрана ошибок со сканера, если в обращении указаны ошибки в работе системы</div></li>
-              <li><div>Кассовый чек или платёжное поручение с датой покупки розничным клиентом</div></li>
-              <li>
-                <div>Заказ-наряд на установку рекламационных деталей с печатью СТО и подписями</div>
-                <p>Заказ-наряды принимаются только заполненными, с верными артикулами производителей</p>
-              </li>
-              <li><div>Гарантийный заказ-наряд на замену с печатью, подписями, закупочными ценами и артикулами производителей</div></li>
-              <li>
-                <div>Накладная о поступлении всех запчастей и расходных материалов из гарантийного заказ-наряда</div>
-                <p>В гарантийный заказ-наряд не должны входить работы и материалы, не связанные с ремонтом</p>
-              </li>
-            </ol>
-            <p class="mk-document-note mk-document-note--warranty warranty-document-note">Если какого-то документа нет или он заполнен частично,<br>обращение рассматривается в упрощённом порядке</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="mk-card warranty-section warranty-faq" id="faq">
-        <div class="warranty-faq-layout">
-          <h2 class="heading-2 display-title warranty-section-heading warranty-faq-label">FAQ</h2>
-          <div class="warranty-faq-list accordion">
-            <details class="mk-details"><summary><span class="mk-disclosure-icon warranty-faq-icon" aria-hidden="true">+</span><span>На какие детали распространяется гарантия?</span></summary><div class="mk-disclosure-panel"><p class="body">Гарантия распространяется на продукцию MasterKit при правильном подборе, установке и соблюдении условий эксплуатации.</p></div></details>
-            <details class="mk-details"><summary><span class="mk-disclosure-icon warranty-faq-icon" aria-hidden="true">+</span><span>Какой срок гарантии на детали?</span></summary><div class="mk-disclosure-panel"><p class="body">Срок зависит от категории детали: до 2 лет или 60 000 км для ряда компонентов ГРМ, 1 год или 30 000 км для остальной продукции и 6 месяцев или 15 000 км для ремкомплектов суппортов. Учитывается показатель, который наступит раньше.</p></div></details>
-            <details class="mk-details"><summary><span class="mk-disclosure-icon warranty-faq-icon" aria-hidden="true">+</span><span>Куда обращаться при обнаружении неисправности?</span></summary><div class="mk-disclosure-panel"><p class="body">Обратитесь к дистрибьютору или продавцу, у которого приобрели деталь. Он зарегистрирует обращение и подскажет следующий шаг.</p></div></details>
-            <details class="mk-details"><summary><span class="mk-disclosure-icon warranty-faq-icon" aria-hidden="true">+</span><span>Какие документы нужны для обращения?</span></summary><div class="mk-disclosure-panel"><p class="body">Подготовьте акт дефектовки, документы о покупке и установке, фотографии детали и маркировки, а также описание неисправности. Полный список зависит от вида компенсации.</p></div></details>
-            <details class="mk-details"><summary><span class="mk-disclosure-icon warranty-faq-icon" aria-hidden="true">+</span><span>Что делать, если комплектация детали неполная?</span></summary><div class="mk-disclosure-panel"><p class="body">Зафиксируйте недостающие элементы на фото и сообщите об этом продавцу до установки. Не используйте деталь, если неполная комплектация может повлиять на безопасность или результат ремонта.</p></div></details>
-            <details class="mk-details"><summary><span class="mk-disclosure-icon warranty-faq-icon" aria-hidden="true">+</span><span>Компенсируются ли работы по замене детали?</span></summary><div class="mk-disclosure-panel"><p class="body">Стоимость работ и расходных материалов может быть компенсирована при подтверждённом гарантийном случае и наличии полного комплекта документов от автосервиса.</p></div></details>
-            <details class="mk-details"><summary><span class="mk-disclosure-icon warranty-faq-icon" aria-hidden="true">+</span><span>Как подтверждается квалифицированная установка?</span></summary><div class="mk-disclosure-panel"><p class="body">Предоставьте заказ-наряд с артикулами детали, перечнем работ, датой установки, печатью и подписями автосервиса. Для отдельных изделий могут потребоваться дополнительные записи о регулировке.</p></div></details>
-            <details class="mk-details"><summary><span class="mk-disclosure-icon warranty-faq-icon" aria-hidden="true">+</span><span>В каких случаях гарантия не действует?</span></summary><div class="mk-disclosure-panel"><p class="body">Гарантия не применяется при неправильном подборе или установке, нарушении условий хранения и эксплуатации, использовании сторонних материалов, изменении конструкции автомобиля и повреждениях после аварии.</p></div></details>
-            <details class="mk-details"><summary><span class="mk-disclosure-icon warranty-faq-icon" aria-hidden="true">+</span><span>Можно ли обратиться без оригинала чека?</span></summary><div class="mk-disclosure-panel"><p class="body">Да, если покупку можно подтвердить другим документом: накладной, платёжным поручением или данными продавца. Чем полнее подтверждение покупки и установки, тем быстрее рассматривается обращение.</p></div></details>
-            <details class="mk-details"><summary><span class="mk-disclosure-icon warranty-faq-icon" aria-hidden="true">+</span><span>Сколько времени рассматривается обращение?</span></summary><div class="mk-disclosure-panel"><p class="body">Срок зависит от полноты документов и необходимости проверки в техцентре. Дистрибьютор сообщит статус после регистрации обращения и запросит недостающие материалы, если они понадобятся.</p></div></details>
-          </div>
-        </div>
-      </section>
-
+      <a class="mk-search" href="catalog-groups.third.html"
+        ><img src="assets/figma/search.svg" alt="" />Поиск по каталогу</a
+      >
     </div>
-  </main>
 
-  <h2 class="heading-2 warranty-contact" id="question">По всем вопросам гарантии обращайтесь на <a href="mailto:warranty@masterkit.it">warranty@masterkit.it</a></h2>
+    <header class="mk-page-header mk-page-header--on-image hero-image">
+      <img
+        src="assets/photostyle/tryon/warranty-client.png"
+        alt="Клиент за рулём припаркованного автомобиля"
+      />
+      <div class="hero-title-wrap">
+        <h1 class="page-title heading-1">Гарантия</h1>
+      </div>
+    </header>
 
-  <script src="masterkit-components.js?v=accordion-motion-4"></script>
-  <script src="masterkit-warranty.js?v=mobile-hero-tags-1"></script>
-  <script src="masterkit-links.js?v=header-product-nav-1"></script>
-  <script src="masterkit-header.js?v=mobile-menu-fixed-header-1"></script>
-<script src="masterkit-dev.js?v=1"></script>
-</body>
+    <main class="warranty-page" id="main-content">
+      <aside class="warranty-sidebar">
+        <nav class="warranty-page-tags" aria-label="Разделы страницы гарантии">
+          <a class="mk-tag label" href="#terms">Сроки гарантии</a>
+          <a class="mk-tag label" href="#case">Гарантийный случай</a>
+          <a class="mk-tag label warranty-appeal-tab" href="#appeal">Как подать обращение</a>
+          <a class="mk-tag label" href="#documents">Документы</a>
+          <a class="mk-tag label" href="#faq">FAQ</a>
+        </nav>
+
+        <section class="warranty-section warranty-appeal" id="appeal">
+          <h3 class="body warranty-section-heading">Как подать обращение</h3>
+          <div class="warranty-step-grid">
+            <article class="mk-step warranty-step"
+              ><b class="mk-step__number warranty-step-number">01</b
+              ><h3 class="mk-step__title"
+                >Свяжитесь с дистрибьютором. Обратитесь туда, где купили изделие, и опишите проблему</h3
+              ></article
+            >
+            <article class="mk-step warranty-step"
+              ><b class="mk-step__number warranty-step-number">02</b
+              ><h3 class="mk-step__title"
+                >Дистрибьютор оценит ситуацию. Определит, нужен ли специалист MasterKit и нужно ли направить
+                изделие в техцентр.</h3
+              ></article
+            >
+            <article class="mk-step warranty-step"
+              ><b class="mk-step__number warranty-step-number">03</b
+              ><h3 class="mk-step__title"
+                >Проверка в техцентре MasterKit. Мы проверяем изделие и определяем, обосновано ли
+                обращение</h3
+              ></article
+            >
+            <article class="mk-step warranty-step"
+              ><b class="mk-step__number warranty-step-number">04</b
+              ><h3 class="mk-step__title"
+                >Компенсация в упрощённом или полном порядке. Вид компенсации зависит от комплекта
+                документов.</h3
+              ></article
+            >
+          </div>
+        </section>
+      </aside>
+      <div class="warranty-content">
+        <section class="warranty-section warranty-terms" id="terms">
+          <div class="warranty-terms-heading">
+            <h2 class="heading-2 display-title warranty-section-heading">Сроки</h2>
+            <div class="warranty-lead">
+              <p class="heading-3 warranty-lead-copy"
+                >Срок гарантии отсчитывается с момента установки детали</p
+              >
+            </div>
+          </div>
+          <div class="warranty-table">
+            <div class="warranty-row">
+              <div class="body warranty-term"
+                ><span>2 года</span><span class="warranty-term-slash">/</span
+                ><span>60 000 км пробега</span></div
+              >
+              <div class="body warranty-term-products">
+                <div
+                  ><span>Цепи</span><span>Натяжители</span><span>Успокоители</span><span>Направляющие</span
+                  ><span>Шестерни</span></div
+                >
+                <span>Механизмы изменения фаз газораспределения (фазорегуляторы)</span>
+                <span>Насосы системы смазки двигателя</span>
+                <span>Распределительные валы</span>
+                <div
+                  ><span>Направляющие клапанов</span
+                  ><span>Клапаны газораспределения (впускные и выпускные)</span></div
+                >
+                <span>Крышки двигателя</span>
+              </div>
+            </div>
+            <div class="warranty-row">
+              <div class="body warranty-term"
+                ><span>6 мес</span><span class="warranty-term-slash">/</span
+                ><span>15 000 км пробега</span></div
+              >
+              <div class="body"
+                >Ремонтные комплекты гидравлической системы тормозов (ремкомплекты суппортов)</div
+              >
+            </div>
+            <div class="warranty-row">
+              <div class="body warranty-term"
+                ><span>1 год</span><span class="warranty-term-slash">/</span
+                ><span>30 000 км пробега</span></div
+              >
+              <div class="body">Остальная продукция</div>
+            </div>
+          </div>
+          <p class="mk-document-note mk-document-note--warranty warranty-note"
+            >Действует показатель, который наступит раньше: срок или пробег.</p
+          >
+        </section>
+
+        <section class="warranty-section" id="case">
+          <div class="mk-card warranty-card">
+            <h2 class="heading-2 display-title warranty-section-heading warranty-card-title"
+              >Гарантийный случай</h2
+            >
+            <div class="warranty-benefit-layout">
+              <p class="body warranty-benefit-label">Гарантия действует, если</p>
+              <div class="accordion warranty-benefit-list">
+                <details class="mk-details mk-details--compact" open
+                  ><summary
+                    ><span class="mk-disclosure-icon warranty-benefit-icon" aria-hidden="true">+</span
+                    ><span>Квалифицированная установка</span></summary
+                  ><div class="mk-disclosure-panel warranty-benefit-panel"
+                    ><p class="body"
+                      >Установка выполнена квалифицированно и с соблюдением требований производителя.</p
+                    ></div
+                  ></details
+                >
+                <details class="mk-details mk-details--compact"
+                  ><summary
+                    ><span class="mk-disclosure-icon warranty-benefit-icon" aria-hidden="true">+</span
+                    ><span>Срок гарантии не истёк</span></summary
+                  ><div class="mk-disclosure-panel warranty-benefit-panel"
+                    ><p class="body">Обращение подано в пределах установленного гарантийного срока.</p></div
+                  ></details
+                >
+                <details class="mk-details mk-details--compact"
+                  ><summary
+                    ><span class="mk-disclosure-icon warranty-benefit-icon" aria-hidden="true">+</span
+                    ><span>Соблюдение инструкций и техобслуживания</span></summary
+                  ><div class="mk-disclosure-panel warranty-benefit-panel"
+                    ><p class="body"
+                      >Выполнены инструкции по установке и условия обслуживания оригинальных изделий и
+                      продукции MasterKit, а автомобиль обслуживался квалифицированно.</p
+                    ></div
+                  ></details
+                >
+                <details class="mk-details mk-details--compact"
+                  ><summary
+                    ><span class="mk-disclosure-icon warranty-benefit-icon" aria-hidden="true">+</span
+                    ><span>Правильный подбор и полный комплект деталей</span></summary
+                  ><div class="mk-disclosure-panel warranty-benefit-panel"
+                    ><p class="body">Подобраны совместимые детали, а комплект поставлен полностью.</p></div
+                  ></details
+                >
+              </div>
+            </div>
+            <div class="warranty-benefit-layout warranty-benefit-layout-negative">
+              <p class="body warranty-benefit-label">Гарантия не действует, если</p>
+              <div class="accordion warranty-benefit-list">
+                <details class="mk-details mk-details--compact"
+                  ><summary
+                    ><span class="mk-disclosure-icon warranty-benefit-icon" aria-hidden="true">+</span
+                    ><span>Состояние изделия</span></summary
+                  ><div class="mk-disclosure-panel warranty-benefit-panel"
+                    ><p class="body"
+                      >Изделие имеет повреждения или признаки ненадлежащего использования.</p
+                    ></div
+                  ></details
+                >
+                <details class="mk-details mk-details--compact"
+                  ><summary
+                    ><span class="mk-disclosure-icon warranty-benefit-icon" aria-hidden="true">+</span
+                    ><span>Нарушены условия эксплуатации и хранения</span></summary
+                  ><div class="mk-disclosure-panel warranty-benefit-panel warranty-benefit-panel-list">
+                    <ul>
+                      <li class="body">Нарушены условия транспортировки и хранения</li>
+                      <li class="body"
+                        >Ненадлежащие условия эксплуатации: изменение конструкции автомобиля, спортивные
+                        мероприятия, боевые действия и т. п.</li
+                      >
+                      <li class="body"
+                        >Загрязнение инородными предметами, включениями, материалами, агрессивными
+                        жидкостями</li
+                      >
+                      <li class="body"
+                        >Авария, стихийное бедствие, действия третьих лиц и другие форс-мажорные
+                        обстоятельства</li
+                      >
+                    </ul>
+                  </div></details
+                >
+                <details class="mk-details mk-details--compact"
+                  ><summary
+                    ><span class="mk-disclosure-icon warranty-benefit-icon" aria-hidden="true">+</span
+                    ><span>Использованы сторонние детали и материалы</span></summary
+                  ><div class="mk-disclosure-panel warranty-benefit-panel"
+                    ><p class="body"
+                      >Использование сторонних деталей и материалов исключает гарантийное обслуживание.</p
+                    ></div
+                  ></details
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="warranty-section warranty-documents" id="documents">
+          <h2 class="heading-2 display-title warranty-section-heading">Документы</h2>
+          <div class="warranty-document-grid">
+            <div class="mk-document-group warranty-document-column warranty-document-column-short">
+              <h2 class="mk-document-group__title"
+                >Необходимые документы<br />для компенсации стоимости товара</h2
+              >
+              <ol class="mk-document-list warranty-document-list">
+                <li>
+                  <div
+                    >Акт дефектовки
+                    <a
+                      class="warranty-document-download"
+                      href="assets/documents/akt-defektovki.pdf"
+                      download
+                      aria-label="Скачать акт дефектовки"
+                      >Скачать
+                      <svg viewBox="0 0 16 16" aria-hidden="true">
+                        <path
+                          d="M8 2.5V10m0 0 3-3m-3 3L5 7M2.5 12.5h11v1h-11z"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="square"
+                          stroke-linejoin="miter"
+                        /></svg></a
+                  ></div>
+                  <p
+                    >Можно использовать форму из открытых источников, если в ней есть все пункты акта
+                    MasterKit</p
+                  >
+                </li>
+                <li><div>Фото изделия и маркировки</div></li>
+              </ol>
+            </div>
+
+            <div class="mk-document-group warranty-document-column warranty-document-column-full">
+              <h2 class="mk-document-group__title"
+                >Необходимые документы для полной компенсации: стоимость товара, работ и расходных
+                материалов</h2
+              >
+              <ol class="mk-document-list warranty-document-list">
+                <li>
+                  <div
+                    >Акт дефектовки
+                    <a
+                      class="warranty-document-download"
+                      href="assets/documents/akt-defektovki.pdf"
+                      download
+                      aria-label="Скачать акт дефектовки"
+                      >Скачать
+                      <svg viewBox="0 0 16 16" aria-hidden="true">
+                        <path
+                          d="M8 2.5V10m0 0 3-3m-3 3L5 7M2.5 12.5h11v1h-11z"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="square"
+                          stroke-linejoin="miter"
+                        /></svg></a
+                  ></div>
+                  <p
+                    >В акте должно быть описание дефекта/заказ-наряд с таким же описанием, заверенный печатью
+                    СТО</p
+                  >
+                </li>
+                <li><div>Заявление владельца с претензией, заверенное торгующей организацией</div></li>
+                <li><div>Фото изделия и маркировки и фото неисправности/повреждений</div></li>
+                <li
+                  ><div
+                    >Распечатка/фото экрана ошибок со сканера, если в обращении указаны ошибки в работе
+                    системы</div
+                  ></li
+                >
+                <li><div>Кассовый чек или платёжное поручение с датой покупки розничным клиентом</div></li>
+                <li>
+                  <div>Заказ-наряд на установку рекламационных деталей с печатью СТО и подписями</div>
+                  <p>Заказ-наряды принимаются только заполненными, с верными артикулами производителей</p>
+                </li>
+                <li
+                  ><div
+                    >Гарантийный заказ-наряд на замену с печатью, подписями, закупочными ценами и артикулами
+                    производителей</div
+                  ></li
+                >
+                <li>
+                  <div
+                    >Накладная о поступлении всех запчастей и расходных материалов из гарантийного
+                    заказ-наряда</div
+                  >
+                  <p
+                    >В гарантийный заказ-наряд не должны входить работы и материалы, не связанные с
+                    ремонтом</p
+                  >
+                </li>
+              </ol>
+              <p class="mk-document-note mk-document-note--warranty warranty-document-note"
+                >Если какого-то документа нет или он заполнен частично,<br />обращение рассматривается в
+                упрощённом порядке</p
+              >
+            </div>
+          </div>
+        </section>
+
+        <section class="mk-card warranty-section warranty-faq" id="faq">
+          <div class="warranty-faq-layout">
+            <h2 class="heading-2 display-title warranty-section-heading warranty-faq-label">FAQ</h2>
+            <div class="warranty-faq-list accordion">
+              <details class="mk-details"
+                ><summary
+                  ><span class="mk-disclosure-icon warranty-faq-icon" aria-hidden="true">+</span
+                  ><span>На какие детали распространяется гарантия?</span></summary
+                ><div class="mk-disclosure-panel"
+                  ><p class="body"
+                    >Гарантия распространяется на продукцию MasterKit при правильном подборе, установке и
+                    соблюдении условий эксплуатации.</p
+                  ></div
+                ></details
+              >
+              <details class="mk-details"
+                ><summary
+                  ><span class="mk-disclosure-icon warranty-faq-icon" aria-hidden="true">+</span
+                  ><span>Какой срок гарантии на детали?</span></summary
+                ><div class="mk-disclosure-panel"
+                  ><p class="body"
+                    >Срок зависит от категории детали: до 2 лет или 60 000 км для ряда компонентов ГРМ, 1 год
+                    или 30 000 км для остальной продукции и 6 месяцев или 15 000 км для ремкомплектов
+                    суппортов. Учитывается показатель, который наступит раньше.</p
+                  ></div
+                ></details
+              >
+              <details class="mk-details"
+                ><summary
+                  ><span class="mk-disclosure-icon warranty-faq-icon" aria-hidden="true">+</span
+                  ><span>Куда обращаться при обнаружении неисправности?</span></summary
+                ><div class="mk-disclosure-panel"
+                  ><p class="body"
+                    >Обратитесь к дистрибьютору или продавцу, у которого приобрели деталь. Он зарегистрирует
+                    обращение и подскажет следующий шаг.</p
+                  ></div
+                ></details
+              >
+              <details class="mk-details"
+                ><summary
+                  ><span class="mk-disclosure-icon warranty-faq-icon" aria-hidden="true">+</span
+                  ><span>Какие документы нужны для обращения?</span></summary
+                ><div class="mk-disclosure-panel"
+                  ><p class="body"
+                    >Подготовьте акт дефектовки, документы о покупке и установке, фотографии детали и
+                    маркировки, а также описание неисправности. Полный список зависит от вида компенсации.</p
+                  ></div
+                ></details
+              >
+              <details class="mk-details"
+                ><summary
+                  ><span class="mk-disclosure-icon warranty-faq-icon" aria-hidden="true">+</span
+                  ><span>Что делать, если комплектация детали неполная?</span></summary
+                ><div class="mk-disclosure-panel"
+                  ><p class="body"
+                    >Зафиксируйте недостающие элементы на фото и сообщите об этом продавцу до установки. Не
+                    используйте деталь, если неполная комплектация может повлиять на безопасность или
+                    результат ремонта.</p
+                  ></div
+                ></details
+              >
+              <details class="mk-details"
+                ><summary
+                  ><span class="mk-disclosure-icon warranty-faq-icon" aria-hidden="true">+</span
+                  ><span>Компенсируются ли работы по замене детали?</span></summary
+                ><div class="mk-disclosure-panel"
+                  ><p class="body"
+                    >Стоимость работ и расходных материалов может быть компенсирована при подтверждённом
+                    гарантийном случае и наличии полного комплекта документов от автосервиса.</p
+                  ></div
+                ></details
+              >
+              <details class="mk-details"
+                ><summary
+                  ><span class="mk-disclosure-icon warranty-faq-icon" aria-hidden="true">+</span
+                  ><span>Как подтверждается квалифицированная установка?</span></summary
+                ><div class="mk-disclosure-panel"
+                  ><p class="body"
+                    >Предоставьте заказ-наряд с артикулами детали, перечнем работ, датой установки, печатью и
+                    подписями автосервиса. Для отдельных изделий могут потребоваться дополнительные записи о
+                    регулировке.</p
+                  ></div
+                ></details
+              >
+              <details class="mk-details"
+                ><summary
+                  ><span class="mk-disclosure-icon warranty-faq-icon" aria-hidden="true">+</span
+                  ><span>В каких случаях гарантия не действует?</span></summary
+                ><div class="mk-disclosure-panel"
+                  ><p class="body"
+                    >Гарантия не применяется при неправильном подборе или установке, нарушении условий
+                    хранения и эксплуатации, использовании сторонних материалов, изменении конструкции
+                    автомобиля и повреждениях после аварии.</p
+                  ></div
+                ></details
+              >
+              <details class="mk-details"
+                ><summary
+                  ><span class="mk-disclosure-icon warranty-faq-icon" aria-hidden="true">+</span
+                  ><span>Можно ли обратиться без оригинала чека?</span></summary
+                ><div class="mk-disclosure-panel"
+                  ><p class="body"
+                    >Да, если покупку можно подтвердить другим документом: накладной, платёжным поручением или
+                    данными продавца. Чем полнее подтверждение покупки и установки, тем быстрее
+                    рассматривается обращение.</p
+                  ></div
+                ></details
+              >
+              <details class="mk-details"
+                ><summary
+                  ><span class="mk-disclosure-icon warranty-faq-icon" aria-hidden="true">+</span
+                  ><span>Сколько времени рассматривается обращение?</span></summary
+                ><div class="mk-disclosure-panel"
+                  ><p class="body"
+                    >Срок зависит от полноты документов и необходимости проверки в техцентре. Дистрибьютор
+                    сообщит статус после регистрации обращения и запросит недостающие материалы, если они
+                    понадобятся.</p
+                  ></div
+                ></details
+              >
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <h2 class="heading-2 warranty-contact" id="question"
+      >По всем вопросам гарантии обращайтесь на
+      <a href="mailto:warranty@masterkit.it">warranty@masterkit.it</a></h2
+    >
+
+    <script src="masterkit-components.js?v=accordion-motion-4"></script>
+    <script src="masterkit-warranty.js?v=mobile-hero-tags-1"></script>
+    <script src="masterkit-links.js?v=header-product-nav-1"></script>
+    <script src="masterkit-header.js?v=mobile-menu-fixed-header-1"></script>
+    <script src="masterkit-dev.js?v=1"></script>
+  </body>
 </html>
