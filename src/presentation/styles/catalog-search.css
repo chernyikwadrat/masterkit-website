@@ -244,7 +244,7 @@ body.catalog-page-shell .machine-suggestion-scroll-frame .machine-suggestion-lab
   .search-suggestions{margin-top:var(--mk-space-20);width:calc(100% + (var(--mk-page-gutter) * 2));margin-left:calc(var(--mk-page-gutter) * -1)}
   .search-suggestions-note{margin-left:var(--mk-page-gutter);margin-right:var(--mk-page-gutter)}
   .search-suggestions-loader{margin-left:var(--mk-space-16);margin-right:var(--mk-space-16)}
-  .search-suggestion-row{grid-template-columns:var(--mk-space-32) minmax(0,1fr) max-content;gap:var(--mk-space-0) var(--mk-space-16);padding-left:var(--mk-space-16);padding-right:var(--mk-space-16);min-height:var(--mk-search-suggestion-row-min-height)}
+  .search-suggestion-row{grid-template-columns:var(--mk-space-32) minmax(0,1fr) max-content;gap:var(--mk-space-0) var(--mk-space-16);padding-left:var(--mk-space-0);padding-right:var(--mk-space-0);min-height:var(--mk-search-suggestion-row-min-height)}
   .search-suggestion-rows.has-overflow{max-height:calc(var(--mk-search-suggestion-row-min-height) * 4)}
   .search-suggestion-rows.has-overflow::after{height:var(--mk-search-suggestion-fade-height)}
   .search-suggestion-thumb{width:var(--mk-space-32);height:var(--mk-space-32);padding:var(--mk-search-suggestion-thumb-padding)}
