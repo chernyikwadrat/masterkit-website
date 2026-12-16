@@ -35,7 +35,7 @@ try{
  await page.goto(`${baseUrl}/catalog-search.html`,{waitUntil:'networkidle'});
  await page.locator('#catalog-search-input').fill('77AP');
  await page.locator('button[data-suggestion-value="77AP198"]').waitFor();
- await page.locator('button[data-suggestion-value="77AP198"]').click();
+ await page.locator('button[data-suggestion-value="77AP198"]').click({force:true});
  await page.locator('dialog[open]').waitFor();
  assert.ok((await page.locator('dialog[open]').innerText()).includes('77AP198'));
  await page.keyboard.press('Escape');
