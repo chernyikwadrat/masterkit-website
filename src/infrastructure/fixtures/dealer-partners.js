@@ -22,5 +22,10 @@ export const dealerPartners = {
     { name: 'МоторЛэнд', website: 'motorland.ru', type: 'Оптовые' },
     { name: 'Запчасть-Сервис', website: 'zapchast-service.ru', type: 'Розничные' }
   ],
-  marketplaces: ['Wildberries', 'Ozon', 'Яндекс Маркет']
+  marketplaces: ['Wildberries', 'Ozon', 'Яндекс Маркет'],
+  marketplaceLinks: [
+    { name: 'Wildberries', url: 'https://www.wildberries.ru/seller/250100838' },
+    { name: 'Ozon', url: 'https://www.ozon.ru/brand/masterkit-87169124/' },
+    { name: 'Яндекс Маркет', url: 'https://market.yandex.ru/business--masterkit/216474209' }
+  ]
 };

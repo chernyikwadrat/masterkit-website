@@ -63,8 +63,8 @@ try{
  await page.goto(`${baseUrl}/masterkit-news.html`,{waitUntil:'networkidle'});
  await page.locator('[data-news-load-more-toggle]').click();
  await page.waitForFunction(()=>document.querySelector('[data-news-load-more]').hidden);
- await page.locator('[data-news-step="1"]').click();
- assert.equal(await page.locator('[data-news-position]').textContent(),'2/3');
+ assert.match(await page.locator('[data-news-position]').textContent(),/^1\/\d+$/);
+ assert.equal(await page.locator('[data-news-indicator]').getAttribute('role'),'progressbar');
  await page.locator('.mk-site-footer__email input').fill('reader@example.test');
  await page.locator('.mk-site-footer__email button').click();
  assert.match(await page.locator('.mk-site-footer__email [role="status"]:visible').innerText(),/пока недоступна/);

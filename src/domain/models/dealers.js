@@ -19,5 +19,6 @@
  * @property {{email: string, phone: string, phoneLabel: string}} contacts
  * @property {DealerNetwork[]} networks
  * @property {string[]} marketplaces
+ * @property {{name: string, url: string}[]} [marketplaceLinks] Optional verified marketplace destinations.
  */
 export {};

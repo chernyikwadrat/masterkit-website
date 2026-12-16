@@ -44,6 +44,29 @@ body.mk-fonts-ready::after {
   transition-delay: 0s, var(--mk-motion-page-loader);
 }
 
+/* Keep the shared mobile control present while a menu link hands off to the
+ * next document. The existing page-loader surface provides the same visual
+ * handoff on the destination page, so the navigation never exposes a blank
+ * or half-closed header state. */
+body.mk-page-exiting::before,
+body.mk-page-exiting::after {
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+body.mk-page-exiting .mk-topbar {
+  position: relative;
+  z-index: calc(var(--mk-page-loader-z-index) + 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.mk-page-exiting::before,
+  body.mk-page-exiting::after { transition-duration: var(--mk-motion-none); }
+  body.mk-page-exiting::after { animation: none; }
+}
+
 @keyframes mk-page-loader-spin {
   to { transform: translate(-50%, -50%) rotate(360deg); }
 }
@@ -715,6 +738,8 @@ body.mk-mobile-menu-open {
     display: flex;
     flex-direction: column;
     gap: var(--mk-space-12);
+    align-self: stretch;
+    box-sizing: border-box;
     height: 0;
     overflow: hidden;
     padding-block: var(--mk-space-12);
@@ -733,6 +758,14 @@ body.mk-mobile-menu-open {
 
   .mk-mobile-catalog__panel a:hover,
   .mk-mobile-catalog__panel a:focus-visible { color: var(--mk-red); }
+
+  .mk-mobile-menu .mk-disclosure-icon {
+    line-height: var(--mk-type-icon-line);
+  }
+
+  .mk-mobile-menu a {
+    text-decoration: none;
+  }
 
   .mk-mobile-menu__nav .mk-tag--header {
     justify-content: flex-start;

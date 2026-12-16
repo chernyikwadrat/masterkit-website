@@ -138,6 +138,7 @@ export const decodePartners = shape({
   }),
   networks: list(shape({ name: nonEmpty, website: dealerWebsite, type: dealerType })),
   marketplaces: list(nonEmpty),
+  marketplaceLinks: optional(list(shape({ name: nonEmpty, url: assetPath }))),
 });
 
 function isoDay(value, path) {

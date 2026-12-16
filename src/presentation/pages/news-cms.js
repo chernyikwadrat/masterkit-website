@@ -1,7 +1,7 @@
 import { escapeHtml } from '../components/html-escape.js';
 
 const categoryLabels = { promotions: 'Акции', product: 'Продукция', guides: 'Советы', company: 'О компании', partners: 'Партнёрам' };
-const statusLabels = { published: 'Опубликовано', draft: 'Черновик' };
+const statusLabels = { published: 'Опубликовано', draft: 'Черновик', archived: 'В архиве' };
 
 function formatDate(value) {
   return new Intl.DateTimeFormat('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' }).format(new Date(value));
@@ -30,7 +30,7 @@ export function mountNewsCms(repository) {
   function render() {
     const visible = filteredStories();
     document.querySelector('[data-cms-count]').textContent = stories.length;
-    for (const key of ['all', 'published', 'draft']) {
+    for (const key of ['all', 'published', 'draft', 'archived']) {
       const target = document.querySelector(`[data-cms-stat="${key}"]`);
       if (target) target.textContent = key === 'all' ? stories.length : stories.filter(story => story.status === key).length;
     }
@@ -59,6 +59,7 @@ export function mountNewsCms(repository) {
       field.value = Array.isArray(value)
         ? value.join(field.name === 'bodyParagraphs' ? '\n\n' : '\n')
         : value ?? defaultValue;
+      if (field.type === 'checkbox') field.checked = value === true;
     }
     dialog.showModal();
     form.elements.title.focus();
@@ -71,10 +72,15 @@ export function mountNewsCms(repository) {
   document.querySelector('[data-cms-close]').addEventListener('click', () => dialog.close());
   document.querySelector('[data-cms-delete]').addEventListener('click', async () => {
     if (!editingId || !window.confirm('Удалить публикацию без возможности восстановления?')) return;
-    await repository.remove(editingId);
-    dialog.close();
-    await load();
-    status('Публикация удалена');
+    try {
+      await repository.remove(editingId);
+      dialog.close();
+      await load();
+      status('Публикация удалена');
+    } catch (error) {
+      console.error('MasterKit news delete failed', error);
+      status('Не удалось удалить публикацию. Попробуйте ещё раз.');
+    }
   });
   list.addEventListener('click', event => {
     const button = event.target.closest('[data-cms-edit]');
@@ -88,15 +94,21 @@ export function mountNewsCms(repository) {
   document.querySelector('[data-cms-search]').addEventListener('input', event => { query = event.target.value; render(); });
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    const data = Object.fromEntries(new FormData(form));
-    data.id = editingId ?? data.id;
-    data.bodyParagraphs = data.bodyParagraphs.split(/\n\s*\n/).map(item => item.trim()).filter(Boolean);
-    data.listItems = data.listItems.split('\n').map(item => item.trim()).filter(Boolean);
-    const previous = stories.find(story => story.id === editingId);
-    await repository.save({ ...previous, ...data });
-    dialog.close();
-    await load();
-    status('Сохранено');
+    try {
+      const data = Object.fromEntries(new FormData(form));
+      data.id = editingId ?? data.id;
+      data.featuredOnHome = form.elements.featuredOnHome.checked;
+      data.bodyParagraphs = data.bodyParagraphs.split(/\n\s*\n/).map(item => item.trim()).filter(Boolean);
+      data.listItems = data.listItems.split('\n').map(item => item.trim()).filter(Boolean);
+      const previous = stories.find(story => story.id === editingId);
+      await repository.save({ ...previous, ...data });
+      dialog.close();
+      await load();
+      status('Сохранено');
+    } catch (error) {
+      console.error('MasterKit news save failed', error);
+      status(error?.issues?.join(' · ') ?? 'Не удалось сохранить публикацию. Проверьте поля и попробуйте снова.');
+    }
   });
   document.querySelector('[data-cms-export]').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(stories, null, 2)], { type: 'application/json' });

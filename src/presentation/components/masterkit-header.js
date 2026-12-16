@@ -412,7 +412,36 @@
     };
     catalogLabel.addEventListener('click', showCatalog);
     catalogScreenLabel.addEventListener('click', showMain);
-    menu.addEventListener('click', event => { if (event.target.closest('a')) close(); });
+    let isNavigatingFromMenu = false;
+    const navigateFromMenu = link => {
+      if (isNavigatingFromMenu) return;
+      const href = link.href;
+      if (!href || link.target === '_blank' || link.hasAttribute('download')) return;
+      const destination = new URL(href, window.location.href);
+      if (destination.origin !== window.location.origin || destination.pathname === window.location.pathname && destination.hash) return;
+
+      isNavigatingFromMenu = true;
+      close();
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const menuDuration = reducedMotion
+        ? 0
+        : parseFloat(getComputedStyle(menu).transitionDuration) * 1000;
+      const pageTransitionDuration = reducedMotion
+        ? 0
+        : parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mk-motion-page-transition')) * 1000;
+      const closeDuration = Number.isFinite(menuDuration) ? menuDuration : 0;
+      const handoffDuration = Number.isFinite(pageTransitionDuration) ? pageTransitionDuration : 0;
+      window.setTimeout(() => {
+        document.body.classList.add('mk-page-exiting');
+        window.setTimeout(() => { window.location.href = href; }, handoffDuration);
+      }, closeDuration);
+    };
+    menu.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (!link) return;
+      event.preventDefault();
+      navigateFromMenu(link);
+    });
     document.addEventListener('keydown', event => { if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') close({ restoreFocus: true }); });
     mobileBreakpoint.addEventListener('change', event => { if (!event.matches) close(); });
   });
@@ -534,7 +563,7 @@
   const mobileQuery = window.matchMedia('(max-width: 650px)');
   const footer = document.querySelector('.mk-site-footer');
   const footerBoundary = document.querySelector('.mk-site-footer__boundary');
-  if (!page || document.querySelector('.home-search-compact-button')) return;
+  if (!page || page.classList.contains('dealers-page') || document.querySelector('.home-search-compact-button')) return;
 
   const compactButton = document.createElement('a');
   compactButton.className = 'mk-tag body home-search-compact-button';

@@ -216,6 +216,10 @@
       "source": "src/bootstrap/legacy-entries/masterkit-news.js",
       "scope": "production"
     },
+    "masterkit-news-store.js": {
+      "source": "src/bootstrap/legacy-entries/masterkit-news-store.js",
+      "scope": "production"
+    },
     "masterkit-pages-system.css": {
       "source": "src/presentation/styles/masterkit-pages-system.css",
       "scope": "production"

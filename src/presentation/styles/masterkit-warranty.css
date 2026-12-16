@@ -717,6 +717,9 @@ html body.warranty-page-shell .warranty-benefit-layout-negative {
   .warranty-step { padding-right: var(--mk-space-16); }
   .warranty-contact { padding: var(--mk-space-32) var(--mk-page) var(--mk-space-80); }
   .warranty-content > .warranty-documents { margin-top: 0; }
+  .warranty-content > .warranty-documents + .warranty-faq {
+    margin-top: calc(-1 * (var(--mk-space-48) + var(--mk-space-48) + var(--mk-space-24)));
+  }
   .warranty-document-grid { padding-inline: var(--mk-space-0); }
   .warranty-document-column { padding-inline: var(--mk-space-0); }
   .warranty-document-column-short,
@@ -855,6 +858,8 @@ html body.warranty-page-shell .warranty-benefit-layout-negative {
     margin-top: var(--mk-space-0);
     translate: var(--mk-space-0) calc(-1 * var(--mk-space-1));
   }
+  .warranty-faq-icon { translate: var(--mk-space-0) var(--mk-space-0); }
+  .warranty-faq-icon { line-height: var(--mk-type-icon-line); }
 
   .warranty-benefit-icon {
     translate: var(--mk-space-0) calc(-1 * var(--mk-space-2));
@@ -938,7 +943,7 @@ html body.warranty-page-shell .warranty-benefit-layout-negative {
 
   .warranty-benefit-list .mk-details > summary,
   .warranty-faq-list .mk-details > summary {
-    gap: var(--mk-space-16);
+    gap: var(--mk-space-8);
     min-height: var(--mk-control-height-mobile);
     padding-block: var(--mk-space-8);
   }

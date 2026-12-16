@@ -305,14 +305,12 @@ body.catalog-page-shell .tile-name {
     color:var(--mk-color-muted-strong)
   }
 
-  body.catalog-page-shell .tile:not(.tile--space):hover .tile-actions,
-  body.catalog-page-shell .tile:not(.tile--space):focus-visible .tile-actions {
+  body.catalog-page-shell .tile:not(.tile--space):hover .tile-actions {
     opacity:1;
     pointer-events:auto
   }
 
-  body.catalog-page-shell .tile:not(.tile--space):has(.tile-actions):hover .tile-name,
-  body.catalog-page-shell .tile:not(.tile--space):has(.tile-actions):focus-visible .tile-name {
+  body.catalog-page-shell .tile:not(.tile--space):has(.tile-actions):hover .tile-name {
     -webkit-mask-image:linear-gradient(to right,var(--mk-ink) 0,var(--mk-ink) calc(100% - var(--mk-space-160)),transparent calc(100% - var(--mk-space-96)),transparent 100%);
     mask-image:linear-gradient(to right,var(--mk-ink) 0,var(--mk-ink) calc(100% - var(--mk-space-160)),transparent calc(100% - var(--mk-space-96)),transparent 100%)
   }

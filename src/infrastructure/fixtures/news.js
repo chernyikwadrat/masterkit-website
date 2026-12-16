@@ -2,6 +2,9 @@
 export const newsStories = [
   {
     "id": "winter-promo",
+    "featuredOnHome": true,
+    "homeOrder": 1,
+    "homeImage": "promo-detail-brake-portrait.png",
     "category": "promotions",
     "date": "2026-12-01",
     "image": "tryon-winter.png",
@@ -18,6 +21,9 @@ export const newsStories = [
   },
   {
     "id": "service-promo",
+    "featuredOnHome": true,
+    "homeOrder": 2,
+    "homeImage": "tryon-service-daylight.png",
     "category": "promotions",
     "date": "2026-11-25",
     "image": "tryon-service-daylight.png",
@@ -50,6 +56,9 @@ export const newsStories = [
   },
   {
     "id": "winter-check",
+    "featuredOnHome": true,
+    "homeOrder": 3,
+    "homeImage": "tryon-winter-suspension.png",
     "category": "guides",
     "date": "2026-11-18",
     "image": "tryon-winter-suspension.png",
@@ -91,6 +100,9 @@ export const newsStories = [
   },
   {
     "id": "packaging",
+    "featuredOnHome": true,
+    "homeOrder": 4,
+    "homeImage": "tryon-packaging.png",
     "category": "company",
     "date": "2026-11-06",
     "image": "tryon-packaging.png",

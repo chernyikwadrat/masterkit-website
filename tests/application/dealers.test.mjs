@@ -49,3 +49,18 @@ test('partner and dealer data remain isolated between repository consumers', asy
   list[0].name = 'changed';
   assert.equal((await repository.list())[0].name, 'Сеть');
 });
+
+test('marketplace destinations remain optional and flow through the partner contract', async () => {
+  const repository = new MockDealerRepository({
+    dealers: records,
+    partners: {
+      contacts: { email: 'info@example.test', phone: '+70000000000', phoneLabel: '+7 000 000 00 00' },
+      networks: [],
+      marketplaces: ['Wildberries'],
+      marketplaceLinks: [{ name: 'Wildberries', url: 'https://example.test/wildberries' }],
+    },
+  });
+  const { dealers } = createApplication({ dealerRepository: repository });
+  const cards = await dealers.getPartnerCards('Официальная витрина.');
+  assert.deepEqual(cards.sets.marketplaces, [{ name: 'Wildberries', description: 'Официальная витрина.', url: 'https://example.test/wildberries' }]);
+});

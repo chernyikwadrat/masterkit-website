@@ -105,8 +105,8 @@ export function mountAbout(partnerData) {
     hideMapTag();
     carousel.classList.remove('partner-cards--static');
     control?.removeAttribute('hidden');
-    carousel.innerHTML = cardsForTwoScrolls.map(({ name, description, website, mapQuery, mapType }, index) => (
-      `<article class="partner-card${isMarketplaceSet ? ' partner-card--marketplace' : ''}"${mapQuery ? ` data-map-href="masterkit-dealers.html?q=${encodeURIComponent(mapQuery)}&type=${encodeURIComponent(mapType)}&view=dealers#map"` : ''}><strong class="heading-3">${escapeHtml(name)}</strong><p class="body body--tight">${website ? renderPartnerContacts(website) : escapeHtml(description)}</p>${isMarketplaceSet ? `<img class="mk-card__media partner-card__media" src="${marketplaceImages[index]}" alt="" loading="lazy">` : ''}</article>`
+    carousel.innerHTML = cardsForTwoScrolls.map(({ name, description, website, url, mapQuery, mapType }, index) => (
+      `<article class="partner-card${isMarketplaceSet ? ' partner-card--marketplace' : ''}"${mapQuery ? ` data-map-href="masterkit-dealers.html?q=${encodeURIComponent(mapQuery)}&type=${encodeURIComponent(mapType)}&view=dealers#map"` : ''}><strong class="heading-3">${escapeHtml(name)}</strong><p class="body body--tight">${website ? renderPartnerContacts(website) : url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noreferrer">${escapeHtml(url)}</a>` : escapeHtml(description)}</p>${isMarketplaceSet ? `<img class="mk-card__media partner-card__media" src="${marketplaceImages[index]}" alt="" loading="lazy">` : ''}</article>`
     )).join('');
     carousel.scrollLeft = 0;
     carousel.dispatchEvent(new Event('scroll'));

@@ -45,7 +45,10 @@ async function capture(version, viewport, scenario) {
     await page.locator('[data-news-load-more-toggle]').click();
     await page.waitForFunction(() => document.querySelector('[data-news-load-more]').hidden);
   }
-  if (scenario === 'slide-next') await page.locator('[data-news-step="1"]').click();
+  if (scenario === 'slide-next') {
+    await page.locator('[data-news-position]').waitFor();
+    assert.match(await page.locator('[data-news-position]').textContent(), /^1\/\d+$/);
+  }
   if (scenario === 'filter-product') {
     // The existing filter controls are hidden in the source markup. Exercise
     // their registered handler without making new controls visible to users.

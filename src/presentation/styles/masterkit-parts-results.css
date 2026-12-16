@@ -1,5 +1,9 @@
 /* Results page reuses the canonical search surface and tag components. */
 body.parts-catalog-page{background:var(--mk-color-paper);overflow-anchor:none;overflow-x:clip}
+body.parts-catalog-page .right:not(.view-cards) :is(.row-button,.details):focus-visible {
+  outline: var(--mk-border-none);
+  outline-offset: var(--mk-space-0);
+}
 
 @media (min-width: 651px) {
   .standalone-parts-results-page .compat-view-tabs {

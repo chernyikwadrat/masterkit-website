@@ -1,4 +1,5 @@
 import { escapeHtml } from '../components/html-escape.js';
+import { selectHomeNews } from '../../domain/rules/news-home.js';
 
 function newsImagePath(file) {
   return file?.startsWith('https://') || file?.startsWith('/') ? file : `assets/figma/pages/${file}`;
@@ -247,37 +248,17 @@ export function mountNews({ listing, article, categories, messages, dateConfig }
     animation.addEventListener('finish', finishReveal, { once: true });
   }
 
-  const homeNewsIds = ['winter-promo', 'service-promo', 'winter-check', 'packaging'];
-  const homeNewsPresentation = {
-    'winter-promo': {
-      summary: 'До 31 декабря — специальные цены на детали для сезонного ТО.',
-      image: 'assets/figma/pages/promo-detail-brake-portrait.png'
-    },
-    'service-promo': {
-      summary: 'Как подготовить заявку от сервисной станции: указать автомобиль, перечень работ и артикулы, разделить срочные и плановые позиции. Рассказываем, какие данные помогут согласовать комплектность и условия поставки.',
-      image: 'assets/figma/pages/tryon-service-daylight.png'
-    },
-    'winter-check': {
-      summary: 'Пыльники ШРУСов, втулки стабилизатора, шаровые опоры и крепёж: что включить в список для диагностики перед холодным сезоном. Разбираем признаки износа и вопросы, которые стоит обсудить с мастером.',
-      image: 'assets/figma/pages/tryon-winter-suspension.png'
-    },
-    packaging: {
-      summary: 'Где найти артикул и номер партии, как сверить содержимое комплекта и какие фотографии сохранить до установки. Объясняем, какая информация понадобится при подборе детали или обращении в поддержку.',
-      image: 'assets/figma/pages/tryon-packaging.png'
-    }
-  };
-
   function homeNewsCard(story) {
-    const presentation = homeNewsPresentation[story.id] ?? {};
-    const isPromotion = story.id === 'winter-promo';
+    const isPromotion = story.layout === 'promotion' || story.category === 'promotions';
+    const image = story.homeImage ?? story.image;
     const media = isPromotion
-      ? `<img class="mk-promo-card__media" src="${escapeHtml(presentation.image)}" alt="" loading="lazy">`
+      ? `<img class="mk-promo-card__media" src="${escapeHtml(newsImagePath(image))}" alt="" loading="lazy">`
       : '';
     const body = `
       <div class="mk-card__body copy">
         <div class="home-news-card-copy">
           <h3 class="mk-card__title heading-3">${escapeHtml(story.title)}</h3>
-          <p class="body">${escapeHtml(presentation.summary ?? story.summary ?? '')}</p>
+          <p class="body">${escapeHtml(story.summary ?? story.detail ?? '')}</p>
         </div>
         <time class="mk-card__meta home-news-card__date label" datetime="${escapeHtml(story.date)}">${formatDate(story)}</time>
         <a class="mk-card__meta home-news-card__more label" href="masterkit-news-article.html?id=${encodeURIComponent(story.id)}">Подробнее</a>
@@ -288,7 +269,7 @@ export function mountNews({ listing, article, categories, messages, dateConfig }
   function renderMobileHomeNews() {
     if (!mobileHomeNews) return;
     const storiesById = new Map([...listing.leads, ...(listing.indices.all ?? [])].map(story => [story.id, story]));
-    const stories = homeNewsIds.map(id => storiesById.get(id)).filter(Boolean);
+    const stories = selectHomeNews([...storiesById.values()]);
     if (!stories.length) {
       mobileHomeNews.replaceChildren();
       return;
@@ -311,7 +292,8 @@ export function mountNews({ listing, article, categories, messages, dateConfig }
       if (card.classList.contains('mk-promo-card')) return;
       const articleLink = card.querySelector('a[href^="masterkit-news-article.html?"]');
       const storyId = articleLink ? new URL(articleLink.href).searchParams.get('id') : null;
-      const source = homeNewsPresentation[storyId]?.image;
+      const sourceStory = storiesById.get(storyId);
+      const source = newsImagePath(sourceStory?.homeImage ?? sourceStory?.image);
       if (!source) return;
       const media = document.createElement('img');
       media.className = 'home-news-card__media';

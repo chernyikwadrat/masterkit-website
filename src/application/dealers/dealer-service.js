@@ -47,12 +47,13 @@ export function createDealerService(repository) {
     async getPartnerCards(marketplaceDescription) {
       const partners = await repository.getPartners();
       const card = ({ name, website, type }) => ({ name, website, mapQuery: name, mapType: type });
+    const marketplaceLinks = new Map((partners.marketplaceLinks ?? []).map(item => [item.name, item.url]));
       return {
         contacts: partners.contacts,
         sets: {
           wholesale: partners.networks.filter(({ type }) => type === 'Оптовые').map(card),
           retail: partners.networks.filter(({ type }) => type === 'Розничные').map(card),
-          marketplaces: partners.marketplaces.map(name => ({ name, description: marketplaceDescription })),
+          marketplaces: partners.marketplaces.map(name => ({ name, description: marketplaceDescription, url: marketplaceLinks.get(name) ?? '' })),
         },
       };
     },

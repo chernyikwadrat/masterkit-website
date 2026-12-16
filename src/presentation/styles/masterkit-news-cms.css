@@ -55,6 +55,8 @@ body.news-cms-page { min-block-size: 100vh; margin: var(--mk-space-0); backgroun
 .news-cms-close { min-width: var(--mk-cms-control-height); min-height: var(--mk-cms-control-height); border: 0; background: transparent; color: var(--mk-color-ink); cursor: pointer; font-size: var(--mk-type-heading-2-size); line-height: var(--mk-type-heading-2-line); }
 .news-cms-form-grid { display: grid; gap: var(--mk-space-20); }
 .news-cms-field { display: grid; gap: var(--mk-space-8); }
+.news-cms-field--check { align-content: start; }
+.news-cms-field--check input { inline-size: var(--mk-space-24); block-size: var(--mk-space-24); accent-color: var(--mk-color-red); }
 .news-cms-field textarea { resize: vertical; }
 .news-cms-field--wide { grid-column: 1 / -1; }
 .news-cms-status { margin: var(--mk-space-0); color: var(--mk-color-muted); }

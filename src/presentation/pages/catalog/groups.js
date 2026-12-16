@@ -455,8 +455,20 @@ export function mountCatalogGroups({productGroups,config,development}) {
     };
     Object.values(sectionBrandMap).forEach(brand => { const preload = new Image(); preload.src = brand.src; });
     let activeTabIndex = 0;
-    const setActiveTab = index => {
+    let hasActiveTab = false;
+    const scrollActiveTabIntoView = index => {
+      const tab = sectionTabs[index];
+      if (!tab || !tabNav) return;
+      const maxScrollLeft = Math.max(0, tabNav.scrollWidth - tabNav.clientWidth);
+      const centeredScrollLeft = tab.offsetLeft - (tabNav.clientWidth - tab.offsetWidth) / 2;
+      const left = Math.max(0, Math.min(maxScrollLeft, centeredScrollLeft));
+      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      tabNav.scrollTo({ left, behavior });
+    };
+    const setActiveTab = (index, { scroll = false } = {}) => {
+      const changed = !hasActiveTab || activeTabIndex !== index;
       activeTabIndex = index;
+      hasActiveTab = true;
       sectionTabs.forEach((tab, tabIndex) => {
         const active = tabIndex === index;
         tab.classList.toggle('active', active);
@@ -465,6 +477,7 @@ export function mountCatalogGroups({productGroups,config,development}) {
         if (active) tab.setAttribute('aria-current', 'location');
         else tab.removeAttribute('aria-current');
       });
+      if (scroll && changed) scrollActiveTabIntoView(index);
     };
     const updateTabOffset = () => {
       const tabHeight = Math.ceil(tabNav.getBoundingClientRect().height);
@@ -478,7 +491,7 @@ export function mountCatalogGroups({productGroups,config,development}) {
       event.preventDefault();
       const index = sectionTabs.indexOf(tab);
       const target = sections[index];
-      setActiveTab(index);
+      setActiveTab(index, { scroll: true });
       target?.scrollIntoView({behavior:'smooth', block:'start'});
     });
     const setTileDescriptionState = (tile, open) => {
@@ -660,7 +673,7 @@ export function mountCatalogGroups({productGroups,config,development}) {
           if (beforeCatalog || afterCatalog) sectionBrand?.classList.remove('is-visible');
           return;
         }
-        setActiveTab(sections.indexOf(active));
+        setActiveTab(sections.indexOf(active), { scroll: true });
         setSectionBrand(active.id);
         sectionBrand?.classList.add('is-visible');
       };

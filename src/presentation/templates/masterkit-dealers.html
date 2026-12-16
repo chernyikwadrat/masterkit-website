@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MasterKit — Дистрибьюторы и партнёры</title><link rel="stylesheet" href="masterkit-tokens.css?v=dealer-map-font-1&amp;type=heading-3-display-1"><link rel="stylesheet" href="masterkit-components.css?v=dealer-table-13&amp;type=heading-3-display-1"><link rel="stylesheet" href="masterkit-pages.css"><link rel="stylesheet" href="masterkit-layout.css"><link rel="stylesheet" href="masterkit-typography.css?type=heading-3-display-1"><link rel="stylesheet" href="masterkit-pages-system.css?type=heading-3-display-1"><link rel="stylesheet" href="masterkit-responsive.css?v=shared-search-button-1"><link rel="stylesheet" href="masterkit-grid-system.css?v=map-overlay-1"><link rel="stylesheet" href="masterkit-home.css?v=footer-canonical-1"><link rel="stylesheet" href="masterkit-about.css?v=page-hero-canonical-1"><link rel="stylesheet" href="masterkit-dealers.css?v=marketplace-parallax-7"><script src="https://api-maps.yandex.ru/v3/?apikey=11cb3d6b-ef8a-4ff2-9d89-5e62f291c1b4&amp;lang=ru_RU"></script><link rel="stylesheet" href="masterkit-header.css?v=burger-align-1"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MasterKit — Дистрибьюторы и партнёры</title><link rel="stylesheet" href="masterkit-tokens.css?v=dealer-list-only-1&amp;type=heading-3-display-1"><link rel="stylesheet" href="masterkit-components.css?v=dealer-table-13&amp;type=heading-3-display-1"><link rel="stylesheet" href="masterkit-pages.css"><link rel="stylesheet" href="masterkit-layout.css"><link rel="stylesheet" href="masterkit-typography.css?type=heading-3-display-1"><link rel="stylesheet" href="masterkit-pages-system.css?type=heading-3-display-1"><link rel="stylesheet" href="masterkit-responsive.css?v=shared-search-button-1"><link rel="stylesheet" href="masterkit-grid-system.css?v=dealer-list-only-1"><link rel="stylesheet" href="masterkit-home.css?v=footer-canonical-1"><link rel="stylesheet" href="masterkit-about.css?v=page-hero-canonical-1"><link rel="stylesheet" href="masterkit-dealers.css?v=dealer-list-only-1"><link rel="stylesheet" href="masterkit-header.css?v=burger-align-1"></head>
 <body class="dealers-page">
   <link rel="preload" href="fonts/Stapel_VF.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/fonts/Stapel_Semi-Expanded-Medium.ttf" as="font" type="font/ttf" crossorigin>
@@ -12,20 +12,8 @@
   </header>
   <div class="mk-page-header page-hero" id="dealers">
     <h1 class="heading-1">Где купить</h1>
-    <nav class="section-tags" aria-label="Разделы страницы"><a class="mk-tag label" href="#map"><span class="mk-tag__label">Карта</span></a><a class="mk-tag label" href="#dealer-search"><span class="mk-tag__label">Поиск</span></a><a class="mk-tag label" href="#list"><span class="mk-tag__label">Дистрибьюторы</span></a><a class="mk-tag label" href="#marketplaces"><span class="mk-tag__label">Маркетплейсы</span></a></nav>
+    <nav class="section-tags" aria-label="Разделы страницы"><a class="mk-tag label" href="#dealer-search"><span class="mk-tag__label">Поиск</span></a><a class="mk-tag label" href="#list"><span class="mk-tag__label">Дистрибьюторы</span></a><a class="mk-tag label" href="#marketplaces"><span class="mk-tag__label">Маркетплейсы</span></a></nav>
   </div>
-  <section class="map-wrap" id="map" aria-label="Карта точек продаж">
-    <div class="dealer-map-layout">
-      <section class="dealer-map-panel" aria-labelledby="dealer-map-title">
-        <h2 class="heading-3" id="dealer-map-title">Точки продаж</h2>
-        <div class="dealer-map-panel-content" id="dealer-map-results"></div>
-      </section>
-      <div class="dealer-map-stage">
-        <div class="dealer-open-map" id="dealer-open-map" data-map-center="95,61" data-map-zoom="4" aria-label="Интерактивная карта точек продаж"></div>
-        <div class="dealer-map-fallback"><img src="assets/figma/pages/dealers-map.png" alt="Карта точек продаж"><p class="body">Карта недоступна. Адрес можно выбрать в списке.</p></div>
-      </div>
-    </div>
-  </section>
   <main id="main-content">
     <form class="mk-catalog-search catalog-search-form dealer-search-form" id="dealer-search-form" role="search" aria-label="Поиск продавца или локации" autocomplete="off">
       <div class="mk-catalog-search__field search-line" data-mk-search="dealer" data-mk-search-size="l">
@@ -33,10 +21,6 @@
         <div class="search-input-wrap"><div class="search-input-suggestion-layer" aria-hidden="true"><span class="search-input-placeholder">Поиск по локации/продавцу</span><span class="search-input-ghost"></span></div><label class="sr-only" for="dealer-search-input">Поиск по локации или продавцу</label><input class="search-input" id="dealer-search-input" type="search" placeholder="" aria-label="Поиск по локации или продавцу" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div><button class="search-clear-button" type="button" aria-label="Очистить поиск"></button>
       </div>
     </form>
-    <button class="mk-button mk-button--primary home-catalog-link" id="dealer-list-cta" type="button" aria-controls="list" hidden>
-      <span class="home-catalog-link__label label">Показать все точки продаж списком</span>
-      <span class="home-arrow" aria-hidden="true"><span class="home-arrow__track"><span>→</span><span>→</span></span></span>
-    </button>
     <section class="search-stage dealer-search" id="dealer-search" aria-labelledby="dealer-search-title">
       <div class="search-content dealer-search-content">
         <div class="dealer-search-heading">

@@ -21,6 +21,8 @@ function readStories() {
   }
 }
 
+export function readNewsStoriesSnapshot() { return clone(readStories()); }
+
 export function writeNewsStories(stories) {
   if (typeof window === 'undefined') return;
   window.localStorage.setItem(NEWS_STORAGE_KEY, JSON.stringify(validateNewsStories(stories)));

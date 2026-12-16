@@ -4,26 +4,66 @@
   const thumb = control?.querySelector('.mk-card-carousel__thumb');
   if (!carousel || !control || !thumb) return;
 
-  const newsImages = {
-    'service-promo': 'assets/figma/pages/tryon-service-daylight.png',
-    'winter-check': 'assets/figma/pages/tryon-winter-suspension.png',
-    packaging: 'assets/figma/pages/tryon-packaging.png'
+  const newsImagePath = (file) => file?.startsWith('https://') || file?.startsWith('/')
+    ? file
+    : file ? `assets/figma/pages/${file}` : '';
+  const hydrateHomeNewsFromCms = (snapshot) => {
+    try {
+      const stories = snapshot;
+      const cards = [...carousel.children];
+      if (!stories.length) {
+        cards.forEach(card => { card.hidden = true; });
+        carousel.hidden = true;
+        if (control) control.hidden = true;
+        return;
+      }
+      carousel.hidden = false;
+      if (control) control.hidden = false;
+      stories.forEach((story, index) => {
+        const card = cards[index];
+        if (!card) return;
+        const title = card.querySelector('.mk-card__title');
+        const summary = card.querySelector('.home-news-card-copy .body');
+        const date = card.querySelector('.home-news-card__date');
+        const link = card.querySelector('.home-news-card__more');
+        const image = newsImagePath(story.homeImage || story.image);
+        if (title) title.textContent = story.title;
+        if (summary) summary.textContent = story.summary || story.detail || '';
+        if (date) { date.dateTime = story.date; date.textContent = new Intl.DateTimeFormat('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${story.date}T00:00:00Z`)); }
+        if (link) link.href = `masterkit-news-article.html?id=${encodeURIComponent(story.id)}`;
+        const isPromotion = story.layout === 'promotion' || story.category === 'promotions';
+        card.classList.toggle('mk-promo-card', isPromotion);
+        let media = card.querySelector('.mk-promo-card__media');
+        if (isPromotion) card.querySelector('.home-news-card__media')?.remove();
+        else card.querySelector('.mk-promo-card__media')?.remove();
+        if (isPromotion && image && !media) {
+          media = document.createElement('img');
+          media.className = 'mk-promo-card__media';
+          media.alt = '';
+          media.loading = 'lazy';
+          card.prepend(media);
+        }
+        if (!card.classList.contains('mk-promo-card') && image && !card.querySelector('.home-news-card__media')) {
+          media = document.createElement('img');
+          media.className = 'home-news-card__media';
+          media.alt = '';
+          media.loading = 'lazy';
+          card.append(media);
+        }
+        if (media && image) media.src = image;
+      });
+      cards.forEach((card, index) => { card.hidden = index >= stories.length; });
+    } catch (error) {
+      console.error('MasterKit homepage news hydration failed', error);
+    }
   };
+  const storeReady = window.masterkitNewsStoreReady ?? import('./src/infrastructure/repositories/browser/news-repository.js')
+    .then(({ readNewsStoriesSnapshot }) => readNewsStoriesSnapshot());
+  window.masterkitNewsStoreReady = storeReady;
+  Promise.all([storeReady, import('./src/domain/rules/news-home.js')])
+    .then(([snapshot, { selectHomeNews }]) => hydrateHomeNewsFromCms(selectHomeNews(snapshot)))
+    .catch(error => console.error('MasterKit homepage news hydration failed', error));
   const initialCards = [...carousel.children];
-  initialCards.forEach((card) => {
-    if (card.classList.contains('mk-promo-card')) return;
-    const articleLink = card.querySelector('a[href^="masterkit-news-article.html?"]');
-    const storyId = articleLink ? new URL(articleLink.href).searchParams.get('id') : null;
-    const source = newsImages[storyId];
-    if (!source) return;
-    const media = document.createElement('img');
-    media.className = 'home-news-card__media';
-    media.src = source;
-    media.alt = '';
-    media.loading = 'lazy';
-    card.append(media);
-  });
-
   initialCards.slice(0, 3).forEach((card) => {
     carousel.append(card.cloneNode(true));
   });
@@ -68,6 +108,7 @@
   let frame = 0;
   let activeIndex = 0;
   let resetTimer = 0;
+  let autoAdvance = 0;
 
   const syncProgress = () => {
     frame = 0;
@@ -101,11 +142,30 @@
     });
   };
   const advance = () => goTo(activeIndex === slideCount - 1 ? slideCount : activeIndex + 1);
-  const autoAdvance = window.setInterval(advance, 4200);
+  const startAutoAdvance = () => {
+    if (autoAdvance || reducedMotion.matches) return;
+    autoAdvance = window.setInterval(advance, 4200);
+  };
+  const stopAutoAdvance = () => {
+    if (!autoAdvance) return;
+    window.clearInterval(autoAdvance);
+    autoAdvance = 0;
+  };
 
   carousel.addEventListener('scroll', scheduleProgress, { passive: true });
   window.addEventListener('resize', scheduleProgress);
+  carousel.scrollTo({ left: 0, behavior: 'auto' });
   window.requestAnimationFrame(syncProgress);
+
+  if ('IntersectionObserver' in window) {
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) startAutoAdvance();
+      else stopAutoAdvance();
+    }, { threshold: 0.15 });
+    visibilityObserver.observe(carousel);
+  } else {
+    startAutoAdvance();
+  }
 })();
 
 (function () {

@@ -146,6 +146,7 @@
       .philosophy{min-height:var(--mk-full-viewport-height);margin:0;padding:var(--mk-page)}.philosophy-copy{width:100%}.philosophy-card{min-height:var(--mk-space-160);padding:var(--mk-space-16)}.philosophy-mark{width:var(--mk-space-120);height:var(--mk-space-48)}
       .quality-heading{margin-bottom:var(--mk-space-24);padding:0}.accordion{margin-bottom:0}.partner-label,.numbers-label{margin-bottom:var(--mk-space-24);padding:0;text-align:left}.partner-label .mk-tag{margin:0}.partner-content > .display-title{padding:0}.region-tags{margin:var(--mk-space-32) 0 var(--mk-space-16)}.logo-strip{margin-left:calc(var(--mk-page) * -1);margin-right:calc(var(--mk-page) * -1)}.contact-brand{padding:0 0 var(--mk-space-24)}.contact-content{padding:0}.contact-form{grid-template-columns:1fr;gap:var(--mk-space-12)}.field-wide,.submit-wrap{grid-column:auto}.contact-cards{margin-top:var(--mk-space-32)}
       .partner-card{flex-basis:100%}.partner-card,.contact-card{padding:var(--mk-card-padding-mobile)}.contact-card{min-height:var(--mk-space-160)}
+      .about-page #quality .mk-details > summary::after{font-size:var(--mk-space-24);line-height:var(--mk-space-24)}
     }
     /* Tablet: rebind the about page to the 4-column responsive grid instead of
        carrying desktop column starts into the tablet layout. */

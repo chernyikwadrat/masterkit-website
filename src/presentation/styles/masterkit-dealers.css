@@ -438,8 +438,20 @@ html:has(.dealer-table-wrap > .mk-disclosure-panel[style*="overflow: hidden"]) {
 }
 
 .dealers-page .dealer-table .compat-group-disclosure {
+  flex-basis: var(--mk-space-16);
+  width: var(--mk-space-16);
+  height: var(--mk-space-16);
   background: var(--mk-color-surface-control);
   color: var(--mk-ink);
+}
+.dealers-page .dealer-table .compat-group-toggle {
+  width: var(--mk-space-16);
+  height: var(--mk-space-16);
+}
+.dealers-page .dealer-city-table__trigger .compat-group-disclosure {
+  flex-basis: var(--mk-space-16);
+  width: var(--mk-space-16);
+  height: var(--mk-space-16);
 }
 .dealers-page .dealer-city-table__panel:not([hidden]) {
   padding-block-end: var(--mk-space-8);
@@ -588,6 +600,7 @@ html:has(.dealer-table-wrap > .mk-disclosure-panel[style*="overflow: hidden"]) {
   .dealers-page .dealer-city-table__trigger { grid-area: 1 / 1; }
   .dealers-page .dealer-city-table__panel { grid-area: 2 / 1; }
   .dealers-page .dealer-city-table__trigger[aria-expanded="true"] { width: 100%; }
+  .dealers-page .dealer-city-table__trigger[aria-expanded="true"] { padding-block-end: var(--mk-space-4); }
   .dealers-page .mk-machine-row-showcase__details-table .dealer-table tr[data-dealer-group] {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -666,7 +679,8 @@ html:has(.dealer-table-wrap > .mk-disclosure-panel[style*="overflow: hidden"]) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--mk-space-4);
+    column-gap: var(--mk-space-4);
+    row-gap: var(--mk-space-4);
     padding-block-start: var(--mk-space-32);
     padding-block-end: var(--mk-space-16);
   }
@@ -913,6 +927,8 @@ html:has(.dealer-table-wrap > .mk-disclosure-panel[style*="overflow: hidden"]) {
   .dealers-page { --mk-dealer-search-stack-height: calc(var(--mk-dealer-search-field-height) + var(--mk-space-48) + var(--mk-tag-height) + var(--mk-space-24) + var(--mk-space-24)); }
   .dealers-page .dealer-search-heading { align-items: flex-start; flex-wrap: wrap; }
   .dealers-page .dealer-search-heading .dealer-search-modes { margin-inline-start: var(--mk-space-0); }
+  .dealers-page .dealer-list-view-modes { gap: var(--mk-space-0); }
+  .dealers-page .dealer-list-view-modes .search-mode-tag:first-child::after { margin-inline-start: var(--mk-space-0); }
   .dealers-page .page-hero {
     display: flex;
     flex-direction: column;

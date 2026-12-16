@@ -58,6 +58,9 @@ export function normalizeNewsStory(input) {
   if (!NEWS_STATUSES.includes(status)) issues.push(issue('status', 'unknown status'));
   const layout = story.layout ?? (category === 'promotions' ? 'promotion' : 'standard');
   if (!NEWS_LAYOUTS.includes(layout)) issues.push(issue('layout', 'unknown layout'));
+  if ((category === 'promotions') !== (layout === 'promotion')) {
+    issues.push(issue('layout', 'promotion layout must use promotions category and vice versa'));
+  }
   const date = requiredString(story.date, 'date', issues);
   if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) issues.push(issue('date', 'expected YYYY-MM-DD'));
   const parsedDate = date ? new Date(`${date}T00:00:00Z`) : null;
@@ -76,7 +79,11 @@ export function normalizeNewsStory(input) {
     articleImage: asset(story.articleImage, 'articleImage', issues),
     spotlightImage: asset(story.spotlightImage, 'spotlightImage', issues),
     promoImage: asset(story.promoImage, 'promoImage', issues),
+    homeImage: asset(story.homeImage, 'homeImage', issues),
+    featuredOnHome: story.featuredOnHome === true,
+    homeOrder: story.homeOrder == null || story.homeOrder === '' ? 0 : Number(story.homeOrder),
   };
+  if (!Number.isInteger(normalized.homeOrder) || normalized.homeOrder < 0) issues.push(issue('homeOrder', 'expected a non-negative integer'));
   if (story.listAfterParagraphs != null && (!Number.isInteger(story.listAfterParagraphs) || story.listAfterParagraphs < 0)) {
     issues.push(issue('listAfterParagraphs', 'expected a non-negative integer'));
   }

@@ -18,6 +18,7 @@ test('news validation rejects malformed stories before persistence', () => {
   assert.throws(() => normalizeNewsStory({ ...validStory, id: 'Duplicate ID' }), NewsValidationError);
   assert.throws(() => normalizeNewsStory({ ...validStory, date: 'yesterday' }), NewsValidationError);
   assert.throws(() => normalizeNewsStory({ ...validStory, image: 'http://unsafe.example/image.jpg' }), NewsValidationError);
+  assert.throws(() => normalizeNewsStory({ ...validStory, category: 'guides', layout: 'promotion' }), NewsValidationError);
 });
 
 test('news snapshots reject duplicate ids atomically', () => {

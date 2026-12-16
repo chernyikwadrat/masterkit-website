@@ -20,5 +20,8 @@
  * @property {string} [spotlightImage] Background photo for the spotlight carousel.
  * @property {string} [articleImage] Complementary photo for the standard article.
  * @property {string} [promoImage] Optional wide photo for the promotion article.
+ * @property {string} [homeImage] Optional image used by the homepage news card.
+ * @property {boolean} [featuredOnHome]
+ * @property {number} [homeOrder]
  */
 export {};
