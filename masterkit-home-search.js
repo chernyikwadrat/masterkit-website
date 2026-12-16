@@ -8,9 +8,11 @@
   if (!form || !input || !placeholder || !contextualPlaceholder || !modeTags.length) return;
 
   const initialSearchParams = new URLSearchParams(window.location.search);
-  let searchMode = ['part', 'machine', 'engine'].includes(initialSearchParams.get('mode'))
+  const hasExplicitSearchMode = ['part', 'machine', 'engine'].includes(initialSearchParams.get('mode'));
+  let searchMode = hasExplicitSearchMode
     ? initialSearchParams.get('mode')
     : 'part';
+  let searchModeLocked = hasExplicitSearchMode;
   const machinePrefixes = ['AU', 'VO', 'VW', 'BM', 'TO', 'FO', 'ME', 'SK', 'KI', 'HY', 'RE', 'PE', 'CI', 'OP', 'MA', 'HO', 'NI', 'LE', 'CH', 'PO', 'JA', 'JE', 'LA', 'MI', 'SU', 'TE', 'SA', 'SE', 'DA', 'FI', 'GE', 'HA', 'IN', 'IS', 'IZ', 'GA', 'DO', 'DS', 'EX', 'FA', 'FE', 'AL', 'AR', 'AS', 'BE', 'BU', 'CA', 'DE', 'LI', 'LO', 'MA', 'MO', 'RO', 'TA', 'TR', 'TV', 'ZA'];
   const enginePrefixes = ['CM', 'BK', 'BW', 'CD', 'CC', 'AX'];
   const russianBrandAliases = new Map([
@@ -36,6 +38,7 @@
       const isActive = tag.dataset.searchMode === searchMode;
       tag.classList.toggle('is-active', isActive);
       tag.setAttribute('aria-selected', String(isActive));
+      tag.tabIndex = isActive ? 0 : -1;
     });
   };
 
@@ -159,7 +162,9 @@
         ? '77A2281'
         : getPlaceholderValues().find((example) => {
           const normalizedExample = example.toLocaleUpperCase('ru');
-          return value.length >= 2 && normalizedExample.startsWith(normalizedValue) && example.length > value.length;
+          return value.length >= (searchMode === 'engine' ? 1 : 2)
+            && normalizedExample.startsWith(normalizedValue)
+            && example.length > value.length;
         }) || '';
     }
   });
@@ -178,13 +183,20 @@
   };
 
   modeTags.forEach((tag) => tag.addEventListener('click', () => {
+    searchModeLocked = true;
     setSearchMode(tag.dataset.searchMode);
-    if (input.value) mainSearchMotion.sync();
-    else mainSearchMotion.reset();
+    input.value = '';
+    mainSearchMotion.reset();
   }));
   input.addEventListener('input', () => {
     normalizeInput();
-    setSearchMode(detectSearchMode(input.value));
+    if (!searchModeLocked) {
+      const detectedMode = detectSearchMode(input.value);
+      if (detectedMode !== searchMode) {
+        searchModeLocked = true;
+        setSearchMode(detectedMode);
+      }
+    }
     mainSearchMotion.sync();
   });
   input.addEventListener('keydown', (event) => {
@@ -198,7 +210,34 @@
   });
 
   const initialQuery = initialSearchParams.get('q')?.trim() || '';
+  if (initialQuery && !hasExplicitSearchMode) {
+    const detectedMode = detectSearchMode(initialQuery);
+    if (detectedMode !== searchMode) {
+      searchMode = detectedMode;
+      searchModeLocked = true;
+    }
+  }
   setSearchMode(searchMode);
   if (initialQuery) input.value = initialQuery;
   mainSearchMotion.sync();
+
+  const dealerForm = document.querySelector('.home-cta-search');
+  const dealerInput = dealerForm?.querySelector('.search-input');
+  const dealerPlaceholder = dealerForm?.querySelector('.search-input-placeholder');
+  const dealerClear = dealerForm?.querySelector('.home-cta-search__clear');
+  if (dealerForm && dealerInput && dealerPlaceholder) {
+    const syncDealerSearchField = () => {
+      const hasValue = Boolean(dealerInput.value.trim());
+      dealerForm.toggleAttribute('data-has-value', hasValue);
+      dealerPlaceholder.classList.toggle('is-hidden', hasValue || document.activeElement === dealerInput);
+    };
+
+    ['focus', 'blur', 'input'].forEach((event) => dealerInput.addEventListener(event, syncDealerSearchField));
+    dealerClear?.addEventListener('click', () => {
+      dealerInput.value = '';
+      syncDealerSearchField();
+      dealerInput.focus();
+    });
+    syncDealerSearchField();
+  }
 })();

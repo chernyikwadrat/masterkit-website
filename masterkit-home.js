@@ -4,17 +4,21 @@
   const thumb = control?.querySelector('.mk-card-carousel__thumb');
   if (!carousel || !control || !thumb) return;
 
-  const newsImages = [
-    'assets/figma/home/raw_image_18.png',
-    'assets/figma/home/raw_image_19.png',
-    'assets/figma/home/raw_image_20.png',
-    'assets/figma/home/raw_image_8.png'
-  ];
+  const newsImages = {
+    'service-promo': 'assets/figma/pages/tryon-service-daylight.png',
+    'winter-check': 'assets/figma/pages/tryon-winter-suspension.png',
+    packaging: 'assets/figma/pages/tryon-packaging.png'
+  };
   const initialCards = [...carousel.children];
-  initialCards.forEach((card, index) => {
+  initialCards.forEach((card) => {
+    if (card.classList.contains('mk-promo-card')) return;
+    const articleLink = card.querySelector('a[href^="masterkit-news-article.html?"]');
+    const storyId = articleLink ? new URL(articleLink.href).searchParams.get('id') : null;
+    const source = newsImages[storyId];
+    if (!source) return;
     const media = document.createElement('img');
     media.className = 'home-news-card__media';
-    media.src = newsImages[index % newsImages.length];
+    media.src = source;
     media.alt = '';
     media.loading = 'lazy';
     card.append(media);
@@ -42,11 +46,110 @@
   carousel.addEventListener('scroll', scheduleProgress, { passive: true });
   window.addEventListener('resize', scheduleProgress);
   window.requestAnimationFrame(syncProgress);
+
 })();
 
 (function () {
-  // Homepage disclosures use the shared native `.accordion details` contract.
-  // `masterkit-components.js` owns their state, motion and accessibility.
+  const carousel = document.querySelector('.home-about-mobile-slider');
+  const control = document.querySelector('.home-about-mobile-slider-control');
+  const thumb = control?.querySelector('.mk-card-carousel__thumb');
+  if (!carousel || !control || !thumb) return;
+
+  const slides = [...carousel.children];
+  const slideCount = slides.length;
+  if (slideCount < 2) return;
+
+  const loopSlide = slides[0].cloneNode(true);
+  loopSlide.setAttribute('aria-hidden', 'true');
+  carousel.append(loopSlide);
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0;
+  let activeIndex = 0;
+  let resetTimer = 0;
+
+  const syncProgress = () => {
+    frame = 0;
+    const slideWidth = carousel.clientWidth;
+    const rawIndex = slideWidth ? Math.round(carousel.scrollLeft / slideWidth) : activeIndex;
+    const logicalIndex = rawIndex >= slideCount ? 0 : Math.min(rawIndex, slideCount - 1);
+    const viewportRatio = 1 / slideCount;
+    const progressRatio = slideCount > 1 ? logicalIndex / (slideCount - 1) : 0;
+    thumb.style.setProperty('--mk-carousel-thumb-width', `${viewportRatio * 100}%`);
+    thumb.style.setProperty('--mk-carousel-thumb-offset', `${progressRatio * (100 - viewportRatio * 100)}%`);
+    control.setAttribute('aria-valuenow', String(Math.round(progressRatio * 100)));
+
+    if (rawIndex >= slideCount && !resetTimer) {
+      resetTimer = window.setTimeout(() => {
+        resetTimer = 0;
+        activeIndex = 0;
+        carousel.scrollTo({ left: 0, behavior: 'auto' });
+        scheduleProgress();
+      }, reducedMotion.matches ? 0 : 420);
+    }
+  };
+  const scheduleProgress = () => {
+    if (frame) return;
+    frame = window.requestAnimationFrame(syncProgress);
+  };
+  const goTo = (index) => {
+    activeIndex = index;
+    carousel.scrollTo({
+      left: carousel.clientWidth * index,
+      behavior: reducedMotion.matches ? 'auto' : 'smooth'
+    });
+  };
+  const advance = () => goTo(activeIndex === slideCount - 1 ? slideCount : activeIndex + 1);
+  const autoAdvance = window.setInterval(advance, 4200);
+
+  carousel.addEventListener('scroll', scheduleProgress, { passive: true });
+  window.addEventListener('resize', scheduleProgress);
+  window.requestAnimationFrame(syncProgress);
+})();
+
+(function () {
+  // The shared controller owns disclosure states and motion. Reserve layout space
+  // separately so opening, switching or closing a panel never moves the next section.
+  const group = document.querySelector('.home-accordions');
+  if (!group) return;
+  let lastWidth = 0;
+  const reserveHeight = () => {
+    const width = group.getBoundingClientRect().width;
+    if (!width) return;
+    lastWidth = width;
+    const measure = group.cloneNode(true);
+    measure.classList.remove('home-scroll-reveal-item');
+    measure.setAttribute('data-home-accordion-measure', '');
+    measure.setAttribute('aria-hidden', 'true');
+    measure.inert = true;
+    measure.style.width = `${width}px`;
+    measure.querySelectorAll('[id]').forEach((element) => element.removeAttribute('id'));
+    const items = [...measure.querySelectorAll(':scope > details')];
+    items.forEach((item) => {
+      item.open = false;
+      item.classList.remove('is-open', 'is-pending');
+      const panel = item.querySelector('.mk-disclosure-panel');
+      if (panel) {
+        panel.removeAttribute('style');
+        panel.hidden = false;
+      }
+    });
+    group.after(measure);
+    let height = 0;
+    items.forEach((item) => {
+      item.open = true;
+      height = Math.max(height, measure.getBoundingClientRect().height);
+      item.open = false;
+    });
+    measure.remove();
+    group.style.setProperty('--mk-home-accordion-reserved-height', `${Math.ceil(height)}px`);
+  };
+  reserveHeight();
+  new ResizeObserver(() => {
+    if (group.getBoundingClientRect().width !== lastWidth) reserveHeight();
+  }).observe(group);
+  document.fonts.ready.then(reserveHeight);
+  document.fonts.addEventListener('loadingdone', reserveHeight);
 })();
 
 (function () {
@@ -67,7 +170,7 @@
     '.home-footer'
   ];
   let observer;
-  let catalogObserver;
+  let countersObserver;
   let scheduled = false;
   let lastScrollY = window.scrollY;
   let headerHidden = false;
@@ -184,32 +287,9 @@
   const prepareRevealItems = (section) => {
     const delayValue = getComputedStyle(document.documentElement).getPropertyValue('--mk-motion-scroll-reveal-delay').trim();
     const delay = Number.parseFloat(delayValue) * (delayValue.endsWith('ms') ? 1 : 1000);
-    const catalogTileDelayValue = getComputedStyle(document.documentElement).getPropertyValue('--mk-motion-load-more-delay').trim();
-    const catalogTileDelay = Number.parseFloat(catalogTileDelayValue) * (catalogTileDelayValue.endsWith('ms') ? 1 : 1000);
-    const catalogRevealStepValue = getComputedStyle(document.documentElement).getPropertyValue('--mk-home-catalog-grid-reveal-step').trim();
-    const catalogRevealStep = Number.parseFloat(catalogRevealStepValue) * (catalogRevealStepValue.endsWith('ms') ? 1 : 1000);
-    const catalogLeadValue = getComputedStyle(document.documentElement).getPropertyValue('--mk-home-catalog-grid-reveal-lead').trim();
-    const catalogLead = Number.parseFloat(catalogLeadValue) * (catalogLeadValue.endsWith('ms') ? 1 : 1000);
-    const catalogTagCount = section.matches('.home-catalog') ? section.querySelectorAll('.home-catalog-tags .mk-tag').length : 0;
-    const catalogStep = Number.isFinite(catalogRevealStep) ? catalogRevealStep : catalogTileDelay;
-    let catalogTileIndex = 0;
-    let catalogTagIndex = 0;
     getRevealItems(section).filter(Boolean).forEach((item, index) => {
       item.classList.add('home-scroll-reveal-item');
       item.classList.toggle('home-scroll-reveal-media', item.matches('.home-about-media, .home-news-card'));
-      const isCatalogTag = section.matches('.home-catalog') && item.matches('.home-catalog-tags .mk-tag');
-      if (isCatalogTag) {
-        item.style.setProperty('--mk-home-scroll-reveal-item-delay', `${catalogLead + catalogTagIndex * catalogStep}ms`);
-        catalogTagIndex += 1;
-        return;
-      }
-      const isCatalogTile = section.matches('.home-catalog') && item.matches('.home-catalog-mosaic .tile:not(.tile--space)');
-      if (isCatalogTile) {
-        item.classList.add('home-scroll-reveal-catalog-tile');
-        item.style.setProperty('--mk-home-scroll-reveal-item-delay', `${catalogLead + catalogTagCount * catalogStep + catalogTileIndex * catalogStep}ms`);
-        catalogTileIndex += 1;
-        return;
-      }
       item.style.setProperty('--mk-home-scroll-reveal-item-delay', `${Math.min(index, 4) * delay}ms`);
     });
   };
@@ -219,12 +299,13 @@
     if (mobileHeaderQuery.matches) {
       const currentScrollY = window.scrollY;
       const hysteresis = readNumberToken('--mk-home-header-sticky-hysteresis', 24);
+      const stickyLead = readNumberToken('--mk-home-header-sticky-lead', 16);
       const wasPastHero = headerStuck;
       if (!headerStuck) {
-        stickyThreshold = hero.offsetHeight;
+        stickyThreshold = Math.max(hero.offsetHeight - stickyLead, 0);
         if (currentScrollY >= stickyThreshold) headerStuck = true;
       }
-      if (headerStuck && currentScrollY <= Math.max(stickyThreshold - hysteresis, 0)) headerStuck = false;
+      if (headerStuck && currentScrollY <= Math.max(hero.offsetHeight - hysteresis, 0)) headerStuck = false;
       const isPastHero = headerStuck;
       const delta = currentScrollY - lastScrollY;
       const direction = delta > 0 ? 1 : delta < 0 ? -1 : 0;
@@ -340,21 +421,32 @@
   const stopReveals = () => {
     observer?.disconnect();
     observer = undefined;
-    catalogObserver?.disconnect();
-    catalogObserver = undefined;
+    countersObserver?.disconnect();
+    countersObserver = undefined;
     page.classList.remove('has-home-scroll-motion');
     page.classList.remove('is-home-reveal-ready');
     page.classList.remove('is-home-reveal-hydrating');
     document.querySelectorAll('.home-scroll-reveal').forEach((element) => element.classList.remove('home-scroll-reveal', 'is-in-view'));
     document.querySelectorAll('.home-scroll-reveal-item').forEach((element) => {
       element.classList.remove('home-scroll-reveal-item', 'home-scroll-reveal-media');
-      element.classList.remove('home-scroll-reveal-catalog-tile');
       element.style.removeProperty('--mk-home-scroll-reveal-item-delay');
     });
   };
 
   const startReveals = () => {
     stopReveals();
+    const stats = page.querySelector('.home-stats');
+    if (stats && !reducedMotionQuery.matches) {
+      // Count when the numbers themselves enter the viewport, on every screen size.
+      countersObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          startCounters(entry.target);
+          countersObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+      countersObserver.observe(stats);
+    }
     if (!desktopQuery.matches || reducedMotionQuery.matches) return;
     const targets = revealTargets.map((selector) => document.querySelector(selector)).filter(Boolean);
     targets.forEach((element) => {
@@ -366,37 +458,19 @@
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         entry.target.classList.add('is-in-view');
-        if (entry.target.matches('.home-about')) startCounters(entry.target);
         observer.unobserve(entry.target);
       });
     }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
-    targets.filter((element) => !element.matches('.home-catalog')).forEach((element) => observer.observe(element));
-    const catalog = targets.find((element) => element.matches('.home-catalog'));
-    const catalogHeading = catalog?.querySelector('.home-catalog-heading');
-    if (catalog && catalogHeading) {
-      catalogObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          catalog.classList.add('is-in-view');
-          catalogObserver.unobserve(entry.target);
-        });
-      }, { threshold: 0, rootMargin: '0px 0px -50% 0px' });
-      catalogObserver.observe(catalogHeading);
-    }
+    targets.forEach((element) => observer.observe(element));
 
     const revealRestoredViewport = () => {
       const viewportHeight = window.innerHeight;
-      targets.filter((element) => !element.matches('.home-catalog')).forEach((element) => {
+      targets.forEach((element) => {
         const rect = element.getBoundingClientRect();
         if (rect.bottom > 0 && rect.top < viewportHeight) {
           element.classList.add('is-in-view');
-          if (element.matches('.home-about')) startCounters(element);
         }
       });
-      if (catalog && catalogHeading) {
-        const rect = catalogHeading.getBoundingClientRect();
-        if (rect.bottom > 0 && rect.top <= viewportHeight * 0.5) catalog.classList.add('is-in-view');
-      }
     };
 
     page.classList.add('is-home-reveal-hydrating');
@@ -432,6 +506,7 @@
   const mobileQuery = window.matchMedia('(max-width: 650px)');
   const searchGroup = document.querySelector('.home-hero-search-group');
   const hero = document.querySelector('.home-hero');
+  const locationSearch = document.querySelector('.home-cta');
   if (!searchGroup || !hero) return;
 
   let frame = 0;
@@ -454,7 +529,14 @@
   });
   const update = () => {
     frame = 0;
-    compactButton.hidden = !(mobileQuery.matches && hero.getBoundingClientRect().bottom <= 0);
+    const heroPassed = hero.getBoundingClientRect().bottom <= 0;
+    const locationSearchVisible = locationSearch && (() => {
+      const bounds = locationSearch.getBoundingClientRect();
+      return bounds.top < window.innerHeight && bounds.bottom > 0;
+    })();
+    const footer = document.querySelector('.mk-site-footer');
+    const footerVisible = footer && footer.getBoundingClientRect().top < window.innerHeight;
+    compactButton.hidden = !(mobileQuery.matches && heroPassed && (!locationSearchVisible || footerVisible));
   };
   const requestUpdate = () => {
     if (!frame) frame = window.requestAnimationFrame(update);
@@ -524,7 +606,7 @@
 
     const searchLink = document.createElement('a');
     searchLink.className = 'mk-tag mk-cursor-action home-catalog-cursor-search';
-    searchLink.href = 'catalog-search.html';
+    searchLink.href = 'catalog-groups.third.html';
     searchLink.setAttribute('aria-label', 'Подобрать деталь');
     searchLink.textContent = 'Подобрать деталь';
     document.body.append(searchLink);
@@ -627,7 +709,7 @@
 
   mosaic.addEventListener('click', (event) => {
     const tile = event.target.closest('.tile:not(.tile--space)');
-    if (tile) window.location.href = 'catalog-search.html';
+    if (tile) window.location.href = 'catalog-groups.third.html';
   });
 
   mosaic.addEventListener('keydown', (event) => {
@@ -635,7 +717,7 @@
     const tile = event.target.closest('.tile:not(.tile--space)');
     if (!tile || event.target !== tile) return;
     event.preventDefault();
-    window.location.href = 'catalog-search.html';
+    window.location.href = 'catalog-groups.third.html';
   });
 
   desktopQuery.addEventListener('change', setupCursorSearch);

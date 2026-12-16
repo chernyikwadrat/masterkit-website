@@ -1,0 +1,462 @@
+/* Results page reuses the canonical search surface and tag components. */
+body.parts-catalog-page{background:var(--mk-color-paper);overflow-anchor:none;overflow-x:clip}
+
+@media (min-width: 651px) {
+  .standalone-parts-results-page .compat-view-tabs {
+    display: none;
+  }
+
+  .standalone-parts-results-page .compat-dialog > .compat-close {
+    inset-block-start: var(--mk-space-0);
+    inset-inline-end: var(--mk-space-8);
+    inline-size: var(--mk-tag-height);
+    block-size: var(--mk-tag-height);
+    color: var(--mk-color-white);
+  }
+}
+
+body.standalone-parts-results-page .parts-results-search,
+.parts-results-viewport > .catalog{transition:opacity var(--mk-motion-search-state) var(--mk-ease-page-transition),transform var(--mk-motion-search-state) var(--mk-ease-page-transition)}
+.parts-results-viewport > .catalog{transition-delay:calc(var(--mk-motion-accordion-close-lead) * 2)}
+body.standalone-parts-results-page.parts-results-entering .parts-results-search,
+body.standalone-parts-results-page.parts-results-entering .parts-results-viewport > .catalog{opacity:0;transform:translateY(var(--mk-space-8))}
+@media(prefers-reduced-motion:reduce){body.standalone-parts-results-page .parts-results-search,.parts-results-viewport > .catalog{transition:none}}
+.parts-results-viewport {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  background: var(--mk-color-paper);
+}
+.parts-results-viewport > .catalog {
+  flex: 1 0 auto;
+}
+body.standalone-parts-results-page .parts-results-viewport > .catalog > .right {
+  padding-block-end: var(--mk-space-80);
+}
+::view-transition-group(root){animation:none}
+::view-transition-old(root){animation:mk-parts-results-page-out var(--mk-motion-page) cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(root){animation:mk-parts-results-page-in var(--mk-motion-page) cubic-bezier(.2,.8,.2,1) both}
+@keyframes mk-parts-results-page-out{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(calc(-1 * var(--mk-space-2)))}}
+@keyframes mk-parts-results-page-in{from{opacity:0;transform:translateY(var(--mk-space-2))}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation-duration:0.01ms!important}}
+body.parts-catalog-page.parts-results-pending .parts-results-catalog{visibility:hidden}
+body.standalone-parts-results-page .parts-results-search{min-height:0;padding:var(--mk-space-120) var(--mk-page-gutter) var(--mk-space-16);background:var(--mk-color-white)}
+body.standalone-parts-results-page .parts-results-search .search-content{max-width:none}
+.parts-results-search .search-suggestions{display:none}
+.parts-results-search .search-static-tags{display:none}
+.parts-results-search .search-mode-tag{appearance:none;-webkit-appearance:none}
+.parts-results-search .search-mode-tag.is-active{cursor:default}
+.parts-results-search .search-mode-tag:not(.is-active){cursor:pointer}
+.parts-results-sticky-region{position:sticky;top:0;z-index:7;display:flex;flex-direction:column;gap:var(--mk-space-16);width:100%;margin-top:0;padding:0 var(--mk-page-gutter) var(--mk-space-16);background:linear-gradient(to bottom,var(--mk-color-paper) 0%,var(--mk-color-paper) 55%,transparent 100%);overflow-anchor:none}
+.parts-results-sticky-region .search-static-tags{display:none}
+body.parts-catalog-page .parts-results-sticky-region > .catalog-search-form{width:calc(100% + (2 * var(--mk-page-gutter)));margin-inline:calc(-1 * var(--mk-page-gutter));padding-inline:var(--mk-page-gutter);background:var(--mk-color-white)}
+body.parts-catalog-page .catalog,
+body.parts-catalog-page .catalog .right,
+body.parts-catalog-page .catalog .catalog-section{background:var(--mk-color-paper);overflow-anchor:none}
+body.parts-catalog-page .catalog{min-height:0}
+body.parts-catalog-page .catalog .catalog-section{min-height:0}
+body.parts-catalog-page .catalog .catalog-section.is-tab-active-section{margin-block-start:0}
+body.parts-catalog-page .catalog .vehicle-bar{display:none}
+body.parts-catalog-page .catalog{margin-top:var(--mk-space-48)}
+body.parts-catalog-page .catalog > .right{margin-top:0;background:var(--mk-color-paper)}
+body.parts-catalog-page .parts-results-sticky-region .search-line{box-sizing:border-box;border-bottom:0;transition:none}
+body.parts-catalog-page .parts-results-sticky-region .search-line:hover,
+body.parts-catalog-page .parts-results-sticky-region .search-line:focus-within{border-bottom:0}
+body.parts-catalog-page .parts-results-sticky-region > .tabs{position:static;top:auto;z-index:auto;display:flex;flex:1 1 auto;gap:var(--mk-grid-gap);width:100%;min-width:0;padding:0;background:transparent}
+body.parts-catalog-page .parts-results-sticky-region > .tabs .search-mode-tag{gap:var(--mk-space-4)}
+body.parts-catalog-page .parts-results-sticky-region > .tabs .search-mode-tag .tab-count{display:inline;min-inline-size:0;color:var(--mk-color-text-muted-42);text-align:end;font-variant-numeric:tabular-nums}
+body.parts-catalog-page .parts-results-sticky-region > .tabs .search-mode-tag.is-active{padding-inline:var(--mk-tag-padding-inline)}
+body.parts-catalog-page .parts-results-sticky-region > .tabs .search-mode-tag.is-active .tab-count{color:var(--mk-color-on-dark-muted)}
+body.parts-catalog-page .catalog .load-more-button.search-mode-tag{
+  background:var(--mk-color-surface-detail);
+  color:var(--mk-color-muted-strong);
+  font:var(--mk-weight-medium) var(--mk-type-body-sm-size)/var(--mk-type-body-sm-line) var(--mk-font-body);
+  font-variation-settings:normal;
+  transition:background-color var(--mk-motion-fast) ease,color var(--mk-motion-fast) ease,transform var(--mk-motion-fast) ease
+}
+
+@media (max-width: 650px) {
+  /* The legacy catalog stylesheet gives every mobile section a fixed
+     minimum height. Results sections should size to their rows and footer;
+     the fade remains, but the unused space before it must not. */
+  body.parts-catalog-page .catalog .catalog-section {
+    min-height: 0;
+  }
+
+  /* Start the fade after the sixth visible row, not over its content. */
+  body.parts-catalog-page .catalog .products-shell::after {
+    bottom: calc(-1 * var(--mk-space-120));
+    height: var(--mk-space-120);
+  }
+
+  /* Closed mobile rows must keep their SKU and summary in normal flow.
+     The shared component's desktop transition uses absolute SKU values;
+     that positioning creates an empty hoverable row on narrow screens. */
+  body.parts-catalog-page .right:not(.view-cards) .item:not(.is-open) .row-button {
+    height: auto;
+    grid-template-rows: auto auto;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards) .item:not(.is-open) .sku-cell .sku-small {
+    position: static;
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards) .item:not(.is-open) .row-button::before {
+    display: none;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards) .row-button::before {
+    display: none;
+  }
+
+  /* Mobile results table: a self-contained stacked row contract. */
+  body.parts-catalog-page .catalog > .right:not(.view-cards) {
+    --mk-results-mobile: 1;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards) .row-button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    min-height: var(--mk-control-height-mobile);
+    height: auto;
+    padding: var(--mk-space-16);
+    align-items: center;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards) .row-title {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: var(--mk-space-12);
+  }
+
+  body.parts-catalog-page .right:not(.view-cards) .row-title .product-name {
+    min-width: 0;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards) .sku-cell {
+    position: static;
+    grid-area: 2 / 1;
+    display: block;
+    min-width: 0;
+    padding: 0;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards) .sku-cell .sku-small {
+    position: static;
+    display: block;
+    height: auto;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards) .row-button .specs {
+    grid-area: 3 / 1;
+    min-width: 0;
+    padding: 0 var(--mk-space-24) 0 0;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards) .item:not(.has-name-divider):not(.is-open) .row-title {
+    display: none;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards) .item:not(.has-name-divider):not(.is-open) .sku-cell {
+    grid-row: 1;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards) .item:not(.has-name-divider):not(.is-open) .row-button .specs {
+    grid-row: 2;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards) .item.is-open .row-button {
+    grid-template-rows: var(--mk-tag-height);
+    min-height: var(--mk-tag-height);
+    padding: 0;
+    background: var(--mk-color-surface-open);
+    color: var(--mk-color-ink);
+  }
+
+  body.parts-catalog-page .right:not(.view-cards) .item.is-open .row-title,
+  body.parts-catalog-page .right:not(.view-cards) .item.is-open .sku-cell,
+  body.parts-catalog-page .right:not(.view-cards) .item.is-open .row-button .specs {
+    grid-area: 1 / 1;
+    align-self: center;
+    padding-block: 0;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards) .item.is-open .row-title {
+    padding-inline: var(--mk-space-16);
+  }
+
+  body.parts-catalog-page .right:not(.view-cards) .item.is-open .sku-cell {
+    justify-self: end;
+    padding-inline-end: var(--mk-space-48);
+  }
+
+  body.parts-catalog-page .right:not(.view-cards) .item.is-open .row-button .specs {
+    display: none;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards) .item.is-open .details {
+    display: block;
+    min-height: var(--mk-catalog-expanded-detail-min-height-mobile);
+    width: 100%;
+    margin: 0;
+    padding: var(--mk-space-16);
+    background: var(--mk-color-surface-open);
+    transform: none;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards) .item.is-open .mk-catalog-result__details-shell {
+    position: static;
+    inset: auto;
+    z-index: auto;
+    transform: none;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards) .item.is-open .detail-main,
+  body.parts-catalog-page .right:not(.view-cards) .item.is-open .detail-specs {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    transform: none;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards) .item.is-open .detail-specs {
+    margin-top: var(--mk-space-24);
+    padding-top: var(--mk-space-16);
+    border-top: var(--mk-border-light);
+  }
+
+  /* Mobile results use a solid header while the desktop underlay is inactive. */
+  body.parts-catalog-page .mk-catalog-results:not(.view-cards) {
+    --mk-catalog-result-open-trigger-background: var(--mk-color-surface-open);
+  }
+
+  body.parts-catalog-page .mk-catalog-results:not(.view-cards) .mk-catalog-result__trigger::before,
+  body.parts-catalog-page .mk-catalog-results:not(.view-cards) .mk-catalog-result--open .mk-catalog-result__trigger::before {
+    display: none !important;
+    opacity: 0 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  body.parts-catalog-page .mk-catalog-results:not(.view-cards) .mk-catalog-result--open .mk-catalog-result__title,
+  body.parts-catalog-page .mk-catalog-results:not(.view-cards) .mk-catalog-result--open .mk-catalog-result__sku,
+  body.parts-catalog-page .mk-catalog-results:not(.view-cards) .mk-catalog-result--open .mk-catalog-result__trigger .mk-catalog-result__summary {
+    grid-area: 1 / 1;
+    align-self: center;
+    padding-block: 0;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  body.parts-catalog-page .mk-catalog-results:not(.view-cards) .mk-catalog-result--open .mk-catalog-result__title {
+    display: flex;
+    padding-inline: var(--mk-space-16);
+  }
+
+  body.parts-catalog-page .mk-catalog-results:not(.view-cards) .mk-catalog-result--open .mk-catalog-result__sku {
+    justify-self: end;
+    padding-inline-end: var(--mk-space-48);
+  }
+
+  body.parts-catalog-page .mk-catalog-results:not(.view-cards) .mk-catalog-result--open .mk-catalog-result__sku .mk-catalog-cell__value {
+    display: block;
+    position: static;
+    color: var(--mk-color-ink) !important;
+    transform: none !important;
+  }
+
+  body.parts-catalog-page .mk-catalog-results:not(.view-cards) .mk-catalog-result--open .mk-catalog-result__trigger .mk-catalog-result__summary {
+    display: none;
+  }
+
+}
+body.parts-catalog-page .catalog .load-more-button.search-mode-tag:hover,
+body.parts-catalog-page .catalog .load-more-button.search-mode-tag:focus-visible{
+  background:var(--mk-color-surface-hover);
+  color:var(--mk-ink);
+  transform:scale(var(--mk-tag-hover-scale))
+}
+
+/* Result-row behavior lives in masterkit-components.css. */
+.parts-results-catalog[hidden]{display:none}
+
+/* Vehicle-results tablet composition is intentionally last in the cascade:
+   the shared component supplies the base columns, while this page owns the
+   tablet detail span. */
+@media (min-width: 651px) and (max-width: 1023px) {
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) {
+    --mk-results-tablet: 1;
+    --mk-catalog-detail-column-start: calc(66.666% + (var(--mk-grid-gap) / 2));
+  }
+
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-open,
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-closing {
+    overflow: hidden;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .row-button,
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .details {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--mk-grid-gap);
+  }
+
+  /* Tablet keeps the compact row's vertical breathing room when expanded.
+     Desktop intentionally keeps its staged open trigger at padding: 0. */
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-open .row-button,
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-closing .row-button {
+    padding-block: var(--mk-space-12);
+  }
+
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item:not(.is-open) .row-button {
+    align-items: center;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item:not(.is-open) .row-title,
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item:not(.is-open) .sku-cell,
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item:not(.is-open) .row-button .specs {
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item:not(.is-open) .row-title {
+    grid-column: 1;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item:not(.is-open) .sku-cell {
+    grid-column: 2;
+    justify-self: start;
+    text-align: left;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item:not(.is-open) .row-button .specs {
+    grid-column: 3;
+    padding-inline: 0;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-open .details {
+    align-items: start;
+    min-height: 0;
+    padding: var(--mk-space-16) 0 var(--mk-space-32);
+  }
+
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-open,
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-open .row-button,
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-open .details {
+    background: linear-gradient(to right, var(--mk-color-surface-open) 0 var(--mk-catalog-detail-column-start), var(--mk-color-surface-detail) var(--mk-catalog-detail-column-start) 100%) !important;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-open .detail-main {
+    display: block;
+    grid-column: 1 / span 2;
+    min-width: 0;
+    padding: 0 var(--mk-page-gutter);
+  }
+
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-open .detail-specs {
+    display: block;
+    grid-column: 3;
+    min-width: 0;
+    padding: 0 var(--mk-page-gutter);
+    border-top: 0;
+    border-inline-start: 0;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-open .mk-catalog-result__details-shell,
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-closing .mk-catalog-result__details-shell {
+    position: static;
+    inset: auto;
+    z-index: auto;
+    overflow: hidden;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .row-button::before {
+    display: none !important;
+  }
+
+  /* Keep the compact header in place while only the detail shell grows. */
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-open .row-button {
+    grid-template-rows: var(--mk-tag-height);
+    min-height: var(--mk-tag-height);
+    pointer-events: auto;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-open .row-title,
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-open .sku-cell,
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-open .row-button .specs {
+    grid-row: 1;
+    align-self: center;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-open .row-title {
+    grid-area: 1 / 1 / 2 / 2;
+    padding-block: 0;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-open .sku-cell {
+    grid-area: 1 / 2 / 2 / 3;
+    justify-self: start;
+    padding-block: 0;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-open .row-button .specs {
+    grid-area: 1 / 3 / 2 / 4;
+    padding-block: 0;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-open .sku-cell .sku-small {
+    display: block;
+    color: var(--mk-color-ink);
+  }
+
+  /* Tablet uses the compact header in both states; only the details shell
+     changes height. This prevents the desktop SKU/title choreography from
+     reflowing the header on the first animation frame. */
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-open .sku-cell .sku-large,
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-closing .sku-cell .sku-large {
+    display: none;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-closing .row-button {
+    align-items: center;
+    grid-template-rows: var(--mk-tag-height);
+    min-height: var(--mk-tag-height);
+  }
+
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-closing .row-title,
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-closing .sku-cell,
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-closing .row-button .specs {
+    grid-row: 1;
+    align-self: center;
+    padding-block: 0;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-open .mk-disclosure {
+    inset-block-start: calc(var(--mk-tag-height) / 2);
+    transform: translateY(-50%) scale(1);
+    transition: none !important;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-closing .mk-disclosure {
+    inset-block-start: calc(var(--mk-tag-height) / 2);
+    transform: translateY(-50%) scale(1);
+    opacity: 1;
+    transition: none !important;
+  }
+
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-open .row-title,
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-open .sku-cell,
+  body.parts-catalog-page .right:not(.view-cards):not(#parts-results-shell *) .item.is-open .row-button .specs {
+    transition: none !important;
+  }
+
+}

@@ -1,0 +1,369 @@
+/* Shared typography roles. Values live in masterkit-tokens.css. */
+body {
+  font-family: var(--mk-font-body);
+  font-weight: var(--mk-weight-body);
+}
+
+/* Catalog compatibility popup inherits one base text contract. */
+.compat-dialog {
+  font-family: var(--mk-font-body);
+  font-weight: var(--mk-weight-medium);
+  font-size: var(--mk-type-body-size);
+  line-height: var(--mk-type-body-line);
+}
+
+button {
+  font: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: var(--mk-font-body);
+  font-weight: var(--mk-weight-medium);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+strong,
+b { font-weight: var(--mk-weight-medium); }
+
+.display,
+.page-title,
+.display-title,
+.hero-search input,
+.sticky-search-selection,
+.marketplaces .stat,
+.marketplaces .stat > span,
+.numbers-list strong,
+.big-stat strong,
+.contact-info {
+  font-family: var(--mk-font-display);
+  font-weight: var(--mk-weight-medium);
+}
+
+.stat-number {
+  display: block;
+  font-family: var(--mk-font-display);
+  font-size: var(--mk-type-stat-number-size);
+  font-weight: var(--mk-weight-medium);
+  line-height: var(--mk-type-stat-number-line);
+  letter-spacing: 0;
+}
+
+@media (max-width: 650px) {
+  .stat-number {
+    font-size: var(--mk-type-stat-number-mobile-size);
+  }
+}
+
+/* Catalog typography roles. Component CSS owns only layout and states. */
+.search-eyebrow,
+.compat-fit-count { font-size: var(--mk-type-body-sm-size); line-height: var(--mk-type-body-line); font-weight: var(--mk-weight-medium); }
+.search-input-ghost,
+body.search-page-shell .search-input-ghost { font-family: var(--mk-font-display); font-weight: var(--mk-weight-medium); font-size: var(--mk-type-input-size); line-height: var(--mk-type-input-line); }
+.search-suggestions-note,
+.search-suggestion-group,
+.search-suggestion-code,
+.machine-configurations-cell,
+.search-note,
+.search-column-label,
+.search-product p { font-size: var(--mk-type-body-size); line-height: var(--mk-type-body-line); }
+.search-suggestion-empty,
+.compat-product-tag,
+.compat-header-switch,
+.compat-empty,
+.search-table-cell { font-size: var(--mk-type-body-sm-size); line-height: var(--mk-type-body-line); }
+.machine-suggestion-option,
+.search-option { font-family: var(--mk-font-display); font-weight: var(--mk-weight-medium); font-size: var(--mk-type-heading-2-size); line-height: var(--mk-type-heading-2-line); }
+.machine-configurations-modification { font-family: var(--mk-font-display); }
+.compat-product-tag,
+.compat-header-switch,
+.compat-fit-count,
+.compat-empty { font-family: var(--mk-font-body); font-weight: var(--mk-weight-medium); }
+
+/* Legacy catalog roles kept during migration to semantic markup. */
+.hero-search-title,
+.heading h1 { font-family: var(--mk-font-display); font-weight: var(--mk-weight-medium); }
+.hero-search-title { font-size: var(--mk-type-heading-1-size); line-height: var(--mk-type-body-line); }
+.heading h1 { font-size: var(--mk-type-heading-1-size); line-height: var(--mk-type-heading-1-line); }
+.product-heading strong { font-size: var(--mk-type-heading-2-size); line-height: var(--mk-type-heading-2-line); }
+.product-heading small { font-size: var(--mk-type-body-sm-size); line-height: var(--mk-type-body-line); }
+.sku-large { font-size: var(--mk-type-heading-2-size); line-height: var(--mk-type-input-line); }
+.view-cards .item:not(.is-open) .sku-small { font-family: var(--mk-font-display); font-size: var(--mk-type-heading-3-size); line-height: var(--mk-type-body-line); }
+.view-cards .item:not(.is-open) .row-title,
+.view-cards .item:not(.is-open) .specs,
+.view-cards .item.is-open .row-button .specs { font-size: var(--mk-type-body-sm-size); line-height: var(--mk-type-body-line); }
+.sticky-search-selection { font-size: var(--mk-type-heading-3-size); line-height: var(--mk-type-body-line); }
+.sticky-search-link,
+.sticky-search-reset,
+.vehicle-bar,
+.vehicle-bar button,
+.view-option,
+.load-more-button { font-size: var(--mk-type-body-sm-size); line-height: var(--mk-type-body-line); }
+.compat-search input { font-family: var(--mk-font-display); font-weight: var(--mk-weight-medium); font-size: var(--mk-type-input-size); line-height: var(--mk-type-input-line); }
+.compat-search-icon,
+.collapse-icon,
+.collapse-button { font-size: var(--mk-type-icon-size); line-height: var(--mk-type-body-line); }
+
+/* Parts catalog result roles. */
+.mk-catalog-result__trigger,
+.mk-catalog-result__title,
+.mk-catalog-result__name,
+.mk-catalog-result__sku .mk-catalog-cell__value,
+.mk-catalog-result__summary,
+.detail-product .mk-catalog-result__name,
+.mk-catalog-result__quality-note,
+.fit-status-mobile,
+.detail-spec-summary p,
+.measurements {
+  font-size: var(--mk-type-body-size);
+  line-height: var(--mk-type-body-line);
+  font-weight: var(--mk-weight-body);
+}
+.mk-catalog-result__fit,
+.fit-list,
+.fit-empty,
+.mk-catalog-result__specs {
+  font-size: var(--mk-type-body-sm-size);
+  line-height: var(--mk-type-body-line);
+  font-weight: var(--mk-weight-body);
+}
+.fit-status-mark { font-size: var(--mk-type-heading-3-size); line-height: var(--mk-type-heading-3-line); }
+.compat-header--product .compat-title { font-size: var(--mk-type-input-size); line-height: var(--mk-type-input-line); }
+.compat-header--product .compat-description { font-size: var(--mk-type-input-size); line-height: var(--mk-type-input-line); }
+.compat-title { font-size: var(--mk-type-heading-2-size); line-height: var(--mk-type-heading-2-line); }
+.compat-description { font-size: var(--mk-type-body-sm-size); line-height: var(--mk-type-body-line); }
+.compat-header--product .compat-description.is-mobile { font-size: var(--mk-type-heading-2-size); line-height: var(--mk-type-heading-2-line); }
+.compat-hover-band span { font-size: var(--mk-type-body-sm-size); line-height: var(--mk-type-body-line); }
+.compat-table-wrap.is-years-wrapped .compat-years-value { line-height: var(--mk-type-body-line); }
+.compat-header--product .compat-header-note,
+.compat-header--product .compat-specs { font-size: var(--mk-type-body-sm-size); line-height: var(--mk-type-body-line); }
+.search-note,
+.search-column-label,
+.search-product p { font-size: var(--mk-type-body-size); line-height: var(--mk-type-body-line); }
+.search-product p { font-weight: var(--mk-weight-medium); }
+.search-table-cell,
+.search-table-head .search-table-cell {
+  font-size: var(--mk-type-body-sm-size);
+  line-height: var(--mk-type-body-line);
+  font-weight: var(--mk-weight-body);
+}
+.search-suggestion-title,
+.search-suggestion-code { font-size: var(--mk-type-body-size); line-height: var(--mk-type-body-line); }
+.compat-table thead th { font-size: var(--mk-type-body-size); line-height: var(--mk-type-body-line); }
+.compat-table tbody td { font-weight: var(--mk-weight-body); }
+.compat-group-disclosure::after { line-height: var(--mk-type-body-line); }
+.row-button,
+.row-button .specs {
+  font-size: var(--mk-type-body-sm-size);
+  line-height: var(--mk-type-body-line);
+  font-weight: var(--mk-weight-body);
+}
+.row-button .specs:after { font-size: var(--mk-type-body-size); }
+.fit-list,
+.fit-status,
+.fit-search,
+.fit-empty,
+.detail-specs,
+.image-missing { font-size: var(--mk-type-body-sm-size); line-height: var(--mk-type-body-line); }
+.view-all,
+.tab,
+.site-language,
+.site-nav,
+.site-search { font-size: var(--mk-type-body-size); line-height: var(--mk-type-body-line); }
+.catalog h1 { font-size: var(--mk-type-heading-1-size); line-height: var(--mk-type-heading-1-line); }
+.search-input { text-transform: uppercase; }
+.compat-search .search-input { text-transform: none; }
+
+@media (max-width: 650px) {
+  .site-search { font-size: 0; }
+}
+
+@media (max-width: 1200px) {
+  .hero-search-title { font-size: clamp(30px, 3.3vw, 48px); }
+  .heading h1 { font-size: clamp(34px, 3.4vw, 48px); }
+}
+@media (max-width: 650px) {
+  .hero-search-title { font-size: clamp(24px, 6vw, 36px); }
+  .catalog-section-title {
+    font-size: var(--mk-type-heading-1-mobile-size);
+    line-height: var(--mk-type-heading-1-mobile-line);
+  }
+}
+
+.body {
+  font-size: var(--mk-type-body-size);
+  line-height: var(--mk-type-body-line);
+  text-wrap: pretty;
+}
+
+.heading-2 {
+  font-family: var(--mk-font-display);
+  font-weight: var(--mk-weight-medium);
+  font-size: var(--mk-type-heading-2-size);
+  line-height: var(--mk-type-heading-2-line);
+  text-wrap: pretty;
+}
+
+.heading-3 {
+  font-family: var(--mk-type-heading-3-font);
+  font-weight: var(--mk-weight-medium);
+  font-size: var(--mk-type-heading-3-size);
+  line-height: var(--mk-type-heading-3-line);
+  text-wrap: pretty;
+}
+
+.heading-1 {
+  font-family: var(--mk-font-display);
+  font-weight: var(--mk-weight-medium);
+  font-size: var(--mk-type-heading-1-size);
+  line-height: var(--mk-type-heading-1-line);
+  text-wrap: pretty;
+}
+
+.label {
+  font-weight: var(--mk-weight-medium);
+  font-size: var(--mk-type-label-size);
+  line-height: var(--mk-type-label-line);
+}
+
+.body--tight {
+  line-height: var(--mk-type-body-tight-line);
+}
+
+.body-sm {
+  font-size: var(--mk-type-body-sm-size);
+  line-height: var(--mk-type-body-line);
+}
+
+.meta {
+  font-size: var(--mk-type-label-size);
+  line-height: var(--mk-type-label-line);
+}
+
+/* Shared textual-page compatibility selectors. Layout files must not own type. */
+body:not(.home-page) .mk-nav,
+body:not(.home-page) .site-nav,
+body:not(.home-page) .nav,
+body:not(.home-page) .mk-search,
+body:not(.home-page) .site-search,
+body:not(.home-page) .search-link {
+  font-family: var(--mk-font-body);
+  font-size: var(--mk-type-body-size);
+  line-height: var(--mk-type-body-line);
+}
+
+body:not(.home-page) .page-title,
+body:not(.home-page) .display,
+body:not(.home-page) .display-title,
+body:not(.home-page) .hero-search input,
+body:not(.home-page) .sticky-search-selection {
+  font-family: var(--mk-font-display);
+  font-weight: var(--mk-weight-medium);
+  letter-spacing: 0;
+}
+
+body:not(.home-page) .page-title,
+body:not(.home-page) .display-title { line-height: var(--mk-type-heading-1-line); }
+
+body:not(.home-page) .body-copy,
+body:not(.home-page) .body,
+body:not(.home-page) .article-content p,
+body:not(.home-page) .promo-content p {
+  font-family: var(--mk-font-body);
+  line-height: var(--mk-type-body-line);
+}
+
+body:not(.home-page) select { font-family: inherit; }
+body:not(.home-page) .hero-search input { font-size: var(--mk-type-input-size); line-height: var(--mk-type-input-line); }
+body:not(.home-page):not(.catalog-page-shell) .section-label a {
+  font-family: var(--mk-font-display);
+  font-weight: var(--mk-weight-medium);
+  line-height: var(--mk-type-heading-2-line);
+}
+body:not(.home-page):not(.catalog-page-shell) .tile-name {
+  font-family: var(--mk-font-body);
+  font-size: var(--mk-type-body-size);
+  line-height: var(--mk-type-body-line);
+}
+
+.catalog-section-title {
+  font-family: var(--mk-font-display);
+  font-weight: var(--mk-weight-medium);
+  font-size: var(--mk-type-heading-1-size);
+  line-height: var(--mk-type-heading-1-line);
+}
+
+.catalog-tile-name {
+  font-family: var(--mk-font-body);
+  font-size: var(--mk-type-body-sm-size);
+  font-weight: var(--mk-weight-medium);
+  line-height: var(--mk-type-body-tight-line);
+}
+
+.catalog-card-action {
+  font-family: var(--mk-font-body);
+  font-size: var(--mk-type-body-sm-size);
+  font-weight: var(--mk-weight-medium);
+  line-height: var(--mk-type-body-tight-line);
+}
+
+.mk-catalog-card__title {
+  font-family: var(--mk-font-body);
+  font-size: var(--mk-type-heading-2-size);
+  font-weight: var(--mk-weight-medium);
+  line-height: var(--mk-type-heading-2-line);
+}
+
+.mk-catalog-card__title--compact {
+  font-family: var(--mk-type-heading-3-font);
+  font-size: var(--mk-type-heading-3-size);
+  line-height: var(--mk-type-heading-3-line);
+}
+
+.mk-catalog-card__copy {
+  font-family: var(--mk-font-body);
+  font-size: var(--mk-type-body-sm-size);
+  font-weight: var(--mk-weight-medium);
+  line-height: var(--mk-type-body-line);
+}
+body:not(.home-page) .table-row { line-height: var(--mk-type-body-line); }
+
+.home-footer {
+  font-size: var(--mk-type-body-size);
+  line-height: var(--mk-type-body-line);
+}
+
+@media (max-width: 650px) {
+  body:not(.home-page) .mk-nav,
+  body:not(.home-page) .site-nav,
+  body:not(.home-page) .nav,
+  body:not(.home-page) .mk-search,
+  body:not(.home-page) .site-search,
+  body:not(.home-page) .search-link {
+    font-size: var(--mk-type-body-sm-size);
+    line-height: var(--mk-type-body-line);
+  }
+  body:not(.home-page) .hero-search input { font-size: var(--mk-type-input-size); }
+}
+
+.dealer-row .city,
+.dealer-row .dealer-name,
+.dealer-row a { font-size: var(--mk-type-body-size); line-height: var(--mk-type-body-line); }
+
+.marketplaces .stat {
+  font-size: var(--mk-type-heading-1-size);
+  line-height: var(--mk-type-heading-1-line);
+}
+
+.marketplaces .stat small { font-weight: var(--mk-weight-medium); }
+
+@media (max-width: 650px) {
+  .marketplaces .stat { font-size: var(--mk-type-heading-1-size); }
+}

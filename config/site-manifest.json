@@ -1,0 +1,309 @@
+{
+  "files": {
+    "catalog-dev-mode.css": {
+      "source": "tools/browser/catalog-dev-mode.css",
+      "scope": "development"
+    },
+    "catalog-dev-mode.js": {
+      "source": "tools/browser/catalog-dev-mode.js",
+      "scope": "development"
+    },
+    "catalog-groups.third.css": {
+      "source": "src/presentation/styles/catalog-groups.third.css",
+      "scope": "production"
+    },
+    "catalog-groups.third.html": {
+      "source": "src/presentation/templates/catalog-groups.third.html",
+      "scope": "production"
+    },
+    "catalog-groups.third.overrides.css": {
+      "source": "src/presentation/styles/catalog-groups.third.overrides.css",
+      "scope": "production"
+    },
+    "catalog-search-popup-v2.js": {
+      "source": "src/bootstrap/legacy-entries/catalog-search-popup-v2.js",
+      "scope": "production"
+    },
+    "catalog-search.css": {
+      "source": "src/presentation/styles/catalog-search.css",
+      "scope": "production"
+    },
+    "catalog-search.html": {
+      "source": "src/presentation/templates/catalog-search.html",
+      "scope": "production"
+    },
+    "catalog-search.js": {
+      "source": "src/bootstrap/legacy-entries/catalog-search.js",
+      "scope": "production"
+    },
+    "chevron-red.svg": {
+      "source": "public/media/chevron-red.svg",
+      "scope": "production"
+    },
+    "chevron.svg": {
+      "source": "public/media/chevron.svg",
+      "scope": "production"
+    },
+    "demo-parts-photo.png": {
+      "source": "public/media/demo-parts-photo.png",
+      "scope": "production"
+    },
+    "logo-dot.svg": {
+      "source": "public/media/logo-dot.svg",
+      "scope": "production"
+    },
+    "logo-main.svg": {
+      "source": "public/media/logo-main.svg",
+      "scope": "production"
+    },
+    "masterkit-about.css": {
+      "source": "src/presentation/styles/masterkit-about.css",
+      "scope": "production"
+    },
+    "masterkit-about.html": {
+      "source": "src/presentation/templates/masterkit-about.html",
+      "scope": "production"
+    },
+    "masterkit-about.js": {
+      "source": "src/bootstrap/legacy-entries/masterkit-about.js",
+      "scope": "production"
+    },
+    "masterkit-applicability-data.js": {
+      "source": "src/infrastructure/fixtures/applicability.js",
+      "scope": "development",
+      "global": "masterkitApplicabilityData",
+      "exportName": "applicabilityFixture"
+    },
+    "masterkit-catalog-data.js": {
+      "source": "src/infrastructure/fixtures/catalog.js",
+      "scope": "development",
+      "global": "masterkitCatalogData",
+      "exportName": "catalogFixture"
+    },
+    "masterkit-catalog-popup-v2.js": {
+      "source": "src/bootstrap/legacy-entries/masterkit-catalog-popup-v2.js",
+      "scope": "production"
+    },
+    "masterkit-catalog-reference.png": {
+      "source": "public/media/masterkit-catalog-reference.png",
+      "scope": "production"
+    },
+    "masterkit-catalog-results.css": {
+      "source": "src/presentation/styles/masterkit-catalog-results.css",
+      "scope": "production"
+    },
+    "masterkit-catalog.js": {
+      "source": "src/bootstrap/legacy-entries/masterkit-catalog.js",
+      "scope": "production"
+    },
+    "masterkit-components.css": {
+      "source": "src/presentation/styles/masterkit-components.css",
+      "scope": "production"
+    },
+    "masterkit-components.js": {
+      "source": "src/presentation/components/masterkit-components.js",
+      "scope": "production"
+    },
+    "masterkit-dealers.css": {
+      "source": "src/presentation/styles/masterkit-dealers.css",
+      "scope": "production"
+    },
+    "masterkit-dealers.html": {
+      "source": "src/presentation/templates/masterkit-dealers.html",
+      "scope": "production"
+    },
+    "masterkit-dealers.js": {
+      "source": "src/bootstrap/legacy-entries/masterkit-dealers.js",
+      "scope": "production"
+    },
+    "masterkit-dev.css": {
+      "source": "tools/browser/masterkit-dev.css",
+      "scope": "development"
+    },
+    "masterkit-dev.js": {
+      "source": "tools/browser/masterkit-dev.js",
+      "scope": "development"
+    },
+    "masterkit-footer.css": {
+      "source": "src/presentation/styles/masterkit-footer.css",
+      "scope": "production"
+    },
+    "masterkit-grid-system.css": {
+      "source": "src/presentation/styles/masterkit-grid-system.css",
+      "scope": "production"
+    },
+    "masterkit-header.css": {
+      "source": "src/presentation/styles/masterkit-header.css",
+      "scope": "production"
+    },
+    "masterkit-header.js": {
+      "source": "src/presentation/components/masterkit-header.js",
+      "scope": "production"
+    },
+    "masterkit-home-search.js": {
+      "source": "masterkit-home-search.js",
+      "scope": "production"
+    },
+    "masterkit-home-system.css": {
+      "source": "masterkit-home-system.css",
+      "scope": "production"
+    },
+    "masterkit-home.css": {
+      "source": "masterkit-home.css",
+      "scope": "production"
+    },
+    "masterkit-home.html": {
+      "source": "masterkit-home.html",
+      "scope": "production"
+    },
+    "masterkit-home.js": {
+      "source": "masterkit-home.js",
+      "scope": "production"
+    },
+    "masterkit-layout.css": {
+      "source": "src/presentation/styles/masterkit-layout.css",
+      "scope": "production"
+    },
+    "masterkit-links.js": {
+      "source": "src/presentation/components/masterkit-links.js",
+      "scope": "production"
+    },
+    "masterkit-machine-row-states.html": {
+      "source": "examples/pages/masterkit-machine-row-states.html",
+      "scope": "development"
+    },
+    "masterkit-machine-row-states.js": {
+      "source": "tools/browser/masterkit-machine-row-states.js",
+      "scope": "development"
+    },
+    "masterkit-machine-row-surface.js": {
+      "source": "src/presentation/components/masterkit-machine-row-surface.js",
+      "scope": "production"
+    },
+    "masterkit-menu.css": {
+      "source": "src/presentation/styles/masterkit-menu.css",
+      "scope": "production"
+    },
+    "masterkit-mobile-stub.css": {
+      "source": "src/presentation/styles/masterkit-mobile-stub.css",
+      "scope": "production"
+    },
+    "masterkit-news-article.html": {
+      "source": "src/presentation/templates/masterkit-news-article.html",
+      "scope": "production"
+    },
+    "masterkit-news.css": {
+      "source": "src/presentation/styles/masterkit-news.css",
+      "scope": "production"
+    },
+    "masterkit-news.html": {
+      "source": "src/presentation/templates/masterkit-news.html",
+      "scope": "production"
+    },
+    "masterkit-news.js": {
+      "source": "src/bootstrap/legacy-entries/masterkit-news.js",
+      "scope": "production"
+    },
+    "masterkit-pages-system.css": {
+      "source": "src/presentation/styles/masterkit-pages-system.css",
+      "scope": "production"
+    },
+    "masterkit-pages.css": {
+      "source": "src/presentation/styles/masterkit-pages.css",
+      "scope": "production"
+    },
+    "masterkit-parts-catalog.html": {
+      "source": "src/presentation/templates/masterkit-parts-catalog.html",
+      "scope": "production"
+    },
+    "masterkit-parts-results-mobile.css": {
+      "source": "src/presentation/styles/masterkit-parts-results-mobile.css",
+      "scope": "production"
+    },
+    "masterkit-parts-results.css": {
+      "source": "src/presentation/styles/masterkit-parts-results.css",
+      "scope": "production"
+    },
+    "masterkit-product-groups.js": {
+      "source": "src/config/product-groups.js",
+      "scope": "production",
+      "global": "masterkitProductGroups",
+      "exportName": "productGroups"
+    },
+    "masterkit-promo-article.html": {
+      "source": "src/presentation/templates/masterkit-promo-article.html",
+      "scope": "production"
+    },
+    "masterkit-responsive.css": {
+      "source": "src/presentation/styles/masterkit-responsive.css",
+      "scope": "production"
+    },
+    "masterkit-search-result-row.html": {
+      "source": "examples/pages/masterkit-search-result-row.html",
+      "scope": "development"
+    },
+    "masterkit-system.css": {
+      "source": "src/presentation/styles/masterkit-system.css",
+      "scope": "production"
+    },
+    "masterkit-system.html": {
+      "source": "examples/pages/masterkit-system.html",
+      "scope": "development"
+    },
+    "masterkit-system.js": {
+      "source": "tools/browser/masterkit-system.js",
+      "scope": "development"
+    },
+    "masterkit-tokens.css": {
+      "source": "src/presentation/styles/masterkit-tokens.css",
+      "scope": "production"
+    },
+    "masterkit-typography.css": {
+      "source": "src/presentation/styles/masterkit-typography.css",
+      "scope": "production"
+    },
+    "masterkit-warranty.css": {
+      "source": "src/presentation/styles/masterkit-warranty.css",
+      "scope": "production"
+    },
+    "masterkit-warranty.html": {
+      "source": "src/presentation/templates/masterkit-warranty.html",
+      "scope": "production"
+    },
+    "masterkit-warranty.js": {
+      "source": "src/presentation/components/masterkit-warranty.js",
+      "scope": "production"
+    },
+    "mobile-preview-frame.html": {
+      "source": "examples/pages/mobile-preview-frame.html",
+      "scope": "development"
+    },
+    "search-large.svg": {
+      "source": "public/media/search-large.svg",
+      "scope": "production"
+    },
+    "search.svg": {
+      "source": "public/media/search.svg",
+      "scope": "production"
+    },
+    "masterkit-inspector.js": {
+      "source": "tools/browser/masterkit-inspector.js",
+      "scope": "development"
+    },
+    "catalog-groups-page.js": {
+      "source": "src/bootstrap/legacy-entries/catalog-groups-page.js",
+      "scope": "production"
+    }
+  },
+  "protectedHomepage": [
+    "masterkit-home.html",
+    "masterkit-home.css",
+    "masterkit-home-system.css",
+    "masterkit-home.js",
+    "masterkit-home-search.js"
+  ],
+  "redirects": {
+    "catalog-groups.html": "catalog-groups.third.html",
+    "catalog-groups.backup.html": "catalog-groups.third.html"
+  }
+}

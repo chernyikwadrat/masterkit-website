@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MasterKit — строка выдачи по детали</title>
+  <link rel="stylesheet" href="masterkit-tokens.css?type=heading-3-display-1">
+  <link rel="stylesheet" href="masterkit-components.css?type=heading-3-display-1">
+  <link rel="stylesheet" href="masterkit-catalog-results.css">
+  <link rel="stylesheet" href="masterkit-parts-results.css">
+  <link rel="stylesheet" href="masterkit-layout.css">
+  <link rel="stylesheet" href="masterkit-typography.css?type=heading-3-display-1">
+  <link rel="stylesheet" href="masterkit-responsive.css?v=breakpoints-651-1">
+</head>
+<body class="parts-catalog-page">
+  <main class="catalog" aria-label="Строка выдачи поиска по деталям">
+    <section class="right mk-catalog-results" aria-label="Результат поиска">
+      <article class="item mk-catalog-result mk-catalog-result--closed has-name-divider">
+        <button class="row-button mk-catalog-result__trigger" type="button" data-open="0" aria-controls="detail-0" aria-expanded="false" aria-label="Ремкомплект суппорта 77A2281">
+          <span class="row-backdrop mk-catalog-result__backdrop" aria-hidden="true"></span>
+          <span class="row-title mk-catalog-result__title mk-catalog-cell">
+            <span class="product-photo mk-catalog-result__media mk-catalog-cell__media" aria-hidden="true"><img src="assets/catalog/product-10.png" alt=""></span>
+            <span class="product-name mk-catalog-result__name mk-catalog-cell__label">Ремкомплект суппорта</span>
+          </span>
+          <span class="sku-cell mk-catalog-result__sku mk-catalog-cell">
+            <span class="sku-small mk-catalog-cell__value">77A2281</span>
+          </span>
+          <span class="specs mk-catalog-result__summary mk-catalog-cell">
+            <span class="mk-catalog-cell__value">Тормозная система: Lucas</span>
+            <span class="mk-catalog-cell__value">Диаметр: 23,8 mm</span>
+          </span>
+          <span class="mk-disclosure row-disclosure" aria-hidden="true"></span>
+        </button>
+        <div class="expand-shell mk-catalog-result__details-shell" id="detail-0" aria-hidden="true">
+          <div class="expand-inner mk-catalog-result__details-inner">
+            <div class="details mk-catalog-result__details" role="group" aria-label="Детали 77A2281">
+              <div class="detail-main mk-catalog-result__main mk-catalog-cell mk-catalog-cell--details">
+                <p class="product-quality-note mk-catalog-result__quality-note mk-catalog-cell__note">Совместимость проверена</p>
+                <div class="fit-panel mk-catalog-result__fit">
+                  <div class="fit-status fit-status-mobile" data-fit-status><span class="fit-status-mark" aria-hidden="true">*</span><span class="fit-status-copy">Подходит к AUDI 80 и еще 12+ моделям</span></div>
+                  <div class="fit-list" aria-label="Совместимые модели">
+                    <button class="fit-entry mk-tag label" type="button"><span class="brand mk-tag__label">AUDI</span><span class="chip-count mk-tag__label">12</span></button>
+                  </div>
+                  <div class="fit-empty">Модели не найдены</div>
+                </div>
+              </div>
+              <div class="detail-specs mk-catalog-result__specs mk-catalog-cell mk-catalog-cell--specs">
+                <dl class="measurements">
+                  <div><dt>Тормозная система</dt><dd>Lucas</dd></div>
+                  <div><dt>Диаметр</dt><dd>23,8 mm</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+  <script>
+    const result = document.querySelector('.mk-catalog-result');
+    const trigger = result.querySelector('.mk-catalog-result__trigger');
+    const shell = result.querySelector('.mk-catalog-result__details-shell');
+
+    const setExpanded = expanded => {
+      result.classList.toggle('is-open', expanded);
+      result.classList.toggle('mk-catalog-result--open', expanded);
+      result.classList.toggle('mk-catalog-result--closed', !expanded);
+      trigger.setAttribute('aria-expanded', String(expanded));
+      shell.setAttribute('aria-hidden', String(!expanded));
+      shell.classList.toggle('is-open-shell', expanded);
+      shell.style.height = expanded ? `${shell.scrollHeight}px` : '0px';
+    };
+
+    trigger.addEventListener('click', () => setExpanded(!result.classList.contains('is-open')));
+    window.addEventListener('resize', () => {
+      if (result.classList.contains('is-open')) shell.style.height = `${shell.scrollHeight}px`;
+    });
+  </script>
+</body>
+</html>

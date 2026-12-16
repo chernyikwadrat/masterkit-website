@@ -1,0 +1,546 @@
+[
+  {
+    "id": "bright-red-trace",
+    "exposure": "bright, lifted shadows",
+    "redAccent": "minimal, a thin red reflection only",
+    "air": "high negative space",
+    "composition": "asymmetrical with subject pushed to one side",
+    "camera": "35mm lens, eye-level three-quarter angle",
+    "shot": "wide environmental frame",
+    "depthOfField": "deep focus",
+    "motion": "still, calm",
+    "texture": "clean glass, pale metal, soft daylight",
+    "mood": "clear, optimistic, precise"
+  },
+  {
+    "id": "dark-red-core",
+    "exposure": "very dark, crushed blacks",
+    "redAccent": "dominant red rim light across 35 percent of the frame",
+    "air": "almost no negative space",
+    "composition": "tight diagonal crop",
+    "camera": "85mm lens, low angle",
+    "shot": "extreme close-up",
+    "depthOfField": "very shallow focus",
+    "motion": "frozen gesture",
+    "texture": "wet black surfaces, glossy reflections",
+    "mood": "intense, powerful, mysterious"
+  },
+  {
+    "id": "warm-copper-neutral",
+    "exposure": "medium exposure, warm highlights",
+    "redAccent": "almost absent, only a muted burgundy reflection",
+    "air": "balanced breathing room",
+    "composition": "centered portrait with geometric framing",
+    "camera": "50mm lens, straight-on perspective",
+    "shot": "medium shot",
+    "depthOfField": "moderate depth of field",
+    "motion": "quiet pause",
+    "texture": "brushed metal, warm skin, smoked glass",
+    "mood": "human, thoughtful, premium"
+  },
+  {
+    "id": "red-flare-motion",
+    "exposure": "high contrast with bright highlights",
+    "redAccent": "several vivid red light trails, 20 percent of the frame",
+    "air": "moderate negative space following the motion",
+    "composition": "dynamic diagonal leading lines",
+    "camera": "24mm lens, low tracking angle",
+    "shot": "wide action frame",
+    "depthOfField": "selective focus with motion blur",
+    "motion": "strong lateral movement",
+    "texture": "wet asphalt, rain, reflective bodywork",
+    "mood": "energetic, urban, forward-moving"
+  },
+  {
+    "id": "soft-daylight",
+    "exposure": "bright natural exposure",
+    "redAccent": "no direct red light, only a very subtle red object or reflection",
+    "air": "large calm negative space",
+    "composition": "minimalist off-center composition",
+    "camera": "50mm lens, high three-quarter angle",
+    "shot": "wide contextual frame",
+    "depthOfField": "soft but readable background",
+    "motion": "still life feeling",
+    "texture": "matte surfaces, pale sky, natural skin tones",
+    "mood": "open, calm, trustworthy"
+  },
+  {
+    "id": "graphic-red-slice",
+    "exposure": "medium-dark exposure",
+    "redAccent": "one saturated red shape cutting through the frame, under 15 percent",
+    "air": "large areas of black or pale background",
+    "composition": "graphic crop with strong horizontal division",
+    "camera": "70mm lens, abstract side angle",
+    "shot": "cropped detail",
+    "depthOfField": "shallow focus on one surface",
+    "motion": "no visible motion",
+    "texture": "smooth lacquer, glass, controlled reflections",
+    "mood": "minimal, intelligent, editorial"
+  },
+  {
+    "id": "portrait-shadow",
+    "exposure": "dark portrait with face partly hidden",
+    "redAccent": "red edge light only on hair, clothing or car frame",
+    "air": "balanced negative space around the silhouette",
+    "composition": "layered portrait through glass",
+    "camera": "85mm lens, eye-level close angle",
+    "shot": "close portrait",
+    "depthOfField": "very shallow depth of field",
+    "motion": "quiet human gesture",
+    "texture": "skin, rain-speckled glass, soft fabric",
+    "mood": "intimate, cinematic, reflective"
+  },
+  {
+    "id": "top-down-structure",
+    "exposure": "bright overhead exposure with dark graphic shadows",
+    "redAccent": "small red accent object or reflection, under 10 percent",
+    "air": "clear spacing between visual elements",
+    "composition": "top-down geometric arrangement",
+    "camera": "24mm lens, overhead angle",
+    "shot": "wide top-down frame",
+    "depthOfField": "deep focus",
+    "motion": "static arrangement",
+    "texture": "matte paper, metal, glass, architectural surfaces",
+    "mood": "ordered, precise, modern"
+  },
+  {
+    "id": "reflected-red-night",
+    "exposure": "dark with luminous reflections",
+    "redAccent": "red reflections covering 25 percent of the frame, never flat red fill",
+    "air": "limited air, layered foreground and background",
+    "composition": "framed through window or door opening",
+    "camera": "35mm lens, voyeuristic side angle",
+    "shot": "medium environmental portrait",
+    "depthOfField": "layered focus through reflections",
+    "motion": "subtle passing lights",
+    "texture": "rain, glass, dark painted metal, soft bokeh",
+    "mood": "urban, emotional, sophisticated"
+  },
+  {
+    "id": "pale-metallic",
+    "exposure": "bright silver and pale gray exposure",
+    "redAccent": "barely visible, only a small warm red glint",
+    "air": "very generous negative space",
+    "composition": "minimal close crop with a lot of empty background",
+    "camera": "100mm macro lens, oblique angle",
+    "shot": "abstract macro detail",
+    "depthOfField": "thin focus plane",
+    "motion": "still",
+    "texture": "brushed aluminum, frosted glass, soft highlights",
+    "mood": "quiet, exact, refined"
+  },
+  {
+    "id": "warm-red-sunset",
+    "exposure": "medium exposure with warm backlight",
+    "redAccent": "red-orange sunset and a subtle red reflected edge",
+    "air": "open horizon and generous breathing room",
+    "composition": "subject low in frame with expansive background",
+    "camera": "35mm lens, low horizon angle",
+    "shot": "wide environmental frame",
+    "depthOfField": "deep focus with atmospheric haze",
+    "motion": "slow, contemplative movement",
+    "texture": "warm glass reflections, dark asphalt, soft haze",
+    "mood": "optimistic, cinematic, spacious"
+  },
+  {
+    "id": "black-void-accent",
+    "exposure": "near-black background with controlled highlights",
+    "redAccent": "single small red highlight, under 5 percent",
+    "air": "extreme negative space",
+    "composition": "isolated subject floating in darkness",
+    "camera": "135mm lens, compressed perspective",
+    "shot": "minimal close-up",
+    "depthOfField": "very shallow focus",
+    "motion": "frozen",
+    "texture": "black glass, soft metal, subtle skin texture",
+    "mood": "quiet, premium, enigmatic"
+  },
+  {
+    "id": "global-narrative-rules",
+    "type": "globalRules",
+    "storyRequirement": "Every image must depict a specific meaningful moment, not a decorative pose or a generic group near a car.",
+    "requiredNarrativeBeat": [
+      "a person makes a decision",
+      "a person checks or compares something",
+      "a person receives or hands over something",
+      "a person prepares for movement",
+      "a person notices a problem",
+      "a person completes an action",
+      "a visible transition from uncertainty to confidence",
+      "or a clear non-human visual event such as motion, reflection, light change, rain, heat, or route"
+    ],
+    "personRule": "If a person is present, the person must be doing one clear action that explains why they are in the frame. Never use posed groups, meeting scenes, smiling teams, or people standing around a car without a specific task.",
+    "identityVariation": "For every image with people, vary gender presentation, age, ethnicity, hairstyle, clothing, body type, pose, face visibility and camera distance. Never repeat the same face, character styling or wardrobe across unrelated images.",
+    "subjectDistribution": "Use a varied mix: approximately 55 percent no people, 20 percent single person in a meaningful action, 10 percent hands or partial body only, 10 percent silhouette or reflection, and no more than 5 percent two or more people only when the interaction is essential to the story.",
+    "noPeopleModes": [
+      "empty car interior after an action, with a meaningful trace left behind",
+      "moving car and route with a clear change in weather or light",
+      "abstract reflection or light event on automotive surfaces",
+      "road, glass, dashboard, rain, heat or shadow as a visual metaphor",
+      "architectural or geographic network expressing availability or movement",
+      "car parked at a meaningful destination with evidence of what just happened",
+      "open car door, empty seat and illuminated controls implying departure or arrival",
+      "vehicle seen from outside with a clear relation to road, weather or environment",
+      "service bay, tools and work surface with no person present but a visible unfinished or completed task"
+    ],
+    "contentPillars": {
+      "automotiveDetails": "Increase the share of recognizable automotive components and systems: pistons, suspension struts, brake assemblies, underbody, engine bay, wiring, wheel hubs, body frames and mechanical interfaces.",
+      "mechanics": "Show mechanics as real working specialists performing a clear task: tightening, measuring, inspecting, lifting, diagnosing, comparing, documenting, replacing or testing. Avoid posed portraits.",
+      "repairScenes": "Prefer authentic repair situations with vehicle context: car on a lift, open hood, wheel removed, underbody inspection, brake service, suspension work, diagnostics or final check.",
+      "detailAndContextBalance": "Alternate between recognizable component close-ups and wider repair environments. A detail image must still reveal function or mounting context; a wider scene must contain a legible repair action or vehicle system. Do not let technical legibility turn the frame into a catalog or service-manual photograph."
+    },
+    "referenceSceneModes": [
+      "single automotive component suspended or staged in a controlled light-gray-to-black studio with visible mechanical function",
+      "bare vehicle body frame or chassis isolated in a large light-to-dark gradient space",
+      "mechanic working under a lifted car from a low perspective",
+      "mechanic inspecting an open engine bay from an overhead or side angle",
+      "close repair action on a brake disc, wheel hub or suspension assembly",
+      "diagnostic or inspection scene with tools, measurement and a clearly visible vehicle system",
+      "wide service bay with a small mechanic and a large vehicle structure to emphasize scale",
+      "empty repair bay after work, with tools, lifted car and visible evidence of the completed task"
+    ],
+    "paletteSystem": {
+      "baseColors": ["deep black", "soft light gray", "silver metal", "white highlights"],
+      "secondaryTone": "dark blue or navy may appear only as a restrained cool undertone in shadows or background atmosphere, never as a dominant surface color",
+      "forbiddenColorCast": "No mustard, yellow, beige, sepia, orange-brown or warm industrial cast. Warmth may come only from the controlled MasterKit red accent and neutral silver-white reflections.",
+      "graphiteLimit": "Do not use graphite gray as a dominant surface, background or midtone. Prefer a decisive split between deep black and soft light gray, with silver metal highlights; any intermediate gray must remain narrow, temporary and subordinate.",
+      "warmBrandCombinations": [
+        "deep black background plus silver metal with warm red-orange rim light on selected edges",
+        "light gray or white highlight field plus black structure and a controlled red reflection",
+        "black cabin or mechanical cavity plus amber-red glow reflected in glass, lacquer or polished metal",
+        "silver-white key light plus deep black shadow and a warm red environmental light source",
+        "dark neutral base plus copper-red specular highlights on metal, with no brown or yellow wash"
+      ],
+      "warmthRule": "Warmth should be visible through directional reflections, rim light, glow, sunset-like light through glass or red-orange specular highlights. It must shape the form and atmosphere, not flatten the entire image into a yellow filter.",
+      "warmthStrength": "For warm or balanced-warm frames, warm red, copper and amber-red light must influence roughly 25–50 percent of the visible form, background or reflected environment. A hairline rim or tiny red glint is insufficient. Keep the warm influence directional and layered so the image remains premium rather than uniformly orange.",
+      "warmIllumination": "Use warmth selectively rather than globally: a neutral silver-white key light remains dominant, while a restrained amber or copper light touches only one or two planes, edges or reflections. Preserve deep black shadows and true silver material separation. The scene should feel subtly warm, never brown or sepia.",
+      "warmBackground": "Keep the main background neutral deep black, soft light gray or clean neutral architectural space. Warmth may appear only as a localized light zone or reflection; do not use brown-black, burgundy fields, orange backdrops or copper-colored atmospheric backgrounds.",
+      "warmHighlightBehavior": "Most metal highlights must remain neutral silver-white. Allow only selected edges or reflected surfaces to shift slightly toward warm ivory or restrained copper. Never color the whole object bronze, brown or amber; saturated red must remain visually separate from the warm light.",
+      "warmNeutralBalance": "A successful balanced frame should contain roughly 55–75 percent neutral deep black, silver or soft light gray, 10–25 percent restrained warm illumination, and 10–25 percent saturated MasterKit red. Warmth must be localized; neutral structure must dominate the image.",
+      "redRestraint": "Red must be clearly present but not dominate every surface. Prefer one main saturated red field or two connected saturated red accents with neutral areas between them. Reject images where the object, background, reflections and shadows all become red or gold.",
+      "redAccentVisibility": "MasterKit red must remain a true saturated red or red-orange light, visibly distinct from copper, amber and rust. In most frames it should occupy roughly 10–25 percent of the image through a reflection, illuminated plane, cable, caliper, edge light or environmental field. A muted brown-orange tint does not count as the red accent.",
+      "rustPrevention": "Do not let warm illumination turn silver metal into uniformly bronze, brown, rusty or sepia material. Keep the object predominantly neutral silver or black; reserve copper warmth for selected planes, while saturated red remains visibly separate and identifiable.",
+      "balancedColorPrompt": "Premium MasterKit automotive photostyle with a balanced mid-contrast palette: deep black structural shadows and neutral silver metal are dominant, supported by soft light-gray areas. Use a neutral silver-white key light as the main illumination and add only restrained amber or copper warmth on selected planes, edges or reflections; keep the background neutral black or soft light gray, never brown, burgundy, orange or sepia. Add distinct saturated MasterKit red as a visible connected accent—red reflection, illuminated edge, caliper, cable or environmental light—occupying roughly 10–25% of the frame and remaining clearly separate from the limited warm light. Keep approximately 55–75% of the image neutral black, silver or soft light gray, 10–25% restrained warm illumination, and 10–25% saturated red. Avoid cold blue-gray, blue-black, graphite dominance, rusty bronze material, brown cast, excessive darkness, overexposed white catalog lighting, all-over red, all-over gold, smoke, fog, mist, haze, steam, dust, text, logo and watermark.",
+      "balancedDepthColorPrompt": "Premium MasterKit automotive campaign image of [AUTOMOTIVE_DETAIL], photorealistic and physically accurate. Build a clear near-to-far composition: a dark blurred foreground element or structural edge close to camera, one sharply readable hero detail in the middle ground, and a real automotive assembly, housing, wheel arch, chassis plane or cast reflection receding behind it. Use perspective, overlap, scale, selective focus and separate light levels to create depth; never use smoke, fog, mist, haze, steam or artificial atmosphere. Keep medium exposure: deep black structural shadows and neutral silver metal dominate, with soft light-gray support areas, but do not flatten the frame into a gray catalog image or a black silhouette. Use neutral silver-white key light as the main source. Add restrained amber or copper warmth only on selected planes or reflections, never a global brown, bronze, gold, orange or sepia cast. Add one clearly saturated MasterKit red spatial accent—caliper, cable, illuminated edge, reflected field or foreground reflection—occupying about 10–25% and visibly separate from the warm light. Preserve real mechanical axes, mounting points, proportions, material behavior and contact geometry. No duplicated hero object, no decorative bending, no impossible intersections, no text, logo or watermark.",
+      "volumePrompt": "The image must feel physically deep, not like a flat object on a gradient. Place a substantial foreground frame or occluding element within roughly 10–25% of the image area, with visible blur and scale; separate it from the hero detail by real distance. Place the hero detail in a distinct middle plane with the strongest focus and readable material contrast. Add at least one receding background plane or assembly with visibly smaller scale, softer focus and lower contrast. Use converging mechanical lines, overlapping parts, a believable cast shadow or reflection extending into depth, and a clear camera position with lens perspective. Do not solve depth with background smoke, generic haze, duplicated objects or a uniform studio gradient. The viewer should understand what is close, what is central and what is far within one second.",
+      "volumetricLightingPrompt": "Use layered cinematic lighting to create volume without atmospheric effects: a neutral silver-white key light from one defined direction to sculpt the hero form; a weaker neutral fill light that leaves controlled black shadows; a narrow saturated red practical or reflected light placed on a real surface to separate one spatial plane; and a restrained warm ivory or copper rim light on only selected edges. Let light intensity and color fall off with distance: foreground edges may be darker and softer, the hero plane clearest, background planes lower contrast. Use broad light gradients, occlusion shadows, reflected light from nearby metal, and a visible cast shadow or floor reflection to connect the planes. Never use a flat front light, equal exposure everywhere, global gold grading, smoke, fog, mist, haze, steam, dust or fake light beams.",
+      "brandLightArchitecture": "Make the lighting itself a brand asset: one decisive key shape, one controlled shadow mass, one saturated red plane or reflection and one restrained warm edge. Light should carve large graphic volumes across the hero object and background, creating a premium editorial silhouette. Avoid many small practical lights, random highlights, flat showroom illumination or busy multi-source lighting.",
+      "grayPrevention": "Do not let silver metal, light gray and black combine into an overwhelmingly neutral image. At least one major visual mass, reflected field, side plane, cast light zone or foreground reflection must carry a clearly warm red-copper temperature. Silver-white highlights may remain neutral, but midtones must not collapse into cold gray.",
+      "grayFieldLimit": "Do not use a continuous light-gray or silver background across most of the frame. Break neutral areas with deep black structural framing, controlled shadow, saturated red detail or a localized warm light field. Light gray should support form, not flatten the image into a gray studio catalog.",
+      "redDepthRole": "Use saturated MasterKit red as a spatial cue: place it on a foreground reflection, middle-ground component or receding edge so it helps separate planes. Red must be visibly stronger than a tiny glint, while remaining distinct from copper warmth.",
+      "warmReferenceBenchmark": "Use the attached four-image reference set as the warmth benchmark. Compare the generated image side by side before acceptance: skin or metal highlights should carry a clearly perceptible amber, copper or red-orange temperature; red surfaces should feel luminous and dimensional; black areas may remain deep, but the image must not read as cold gray with a token red accent.",
+      "warmthAcceptanceCheck": [
+        "place the generated image beside the warm reference set",
+        "check whether the key light or reflected light has a visible amber, copper or red-orange temperature",
+        "check whether warmth affects the atmosphere and form, not only one tiny edge",
+        "check whether a major plane or reflected field carries the warm temperature",
+        "check that the red accent has enough luminous presence to influence the frame",
+        "check that neutral silver, black or light-gray areas remain clearly visible between warm zones",
+        "reject if the image reads as gold, orange or red overall",
+        "reject if the image reads primarily as cold gray, graphite or blue-black",
+        "reject if warmth is simulated by a flat yellow filter or muddy brown cast"
+      ],
+      "temperatureVariation": "Across a pack, alternate cool-neutral, balanced neutral-warm and distinctly warm frames. Do not make every image cold gray, but also do not make every image orange; preserve the black/light-metal structure in all temperature modes.",
+      "accentColor": "MasterKit red must be a clearly visible visual element: a tool, cable, glove detail, reflected light, indicator, painted equipment element, warm rim light or large environmental field",
+      "redShare": "Red may occupy 8 to 50 percent of the frame depending on the narrative and composition. Use 8–15 percent for restrained technical scenes, 15–35 percent for reflected light, tools, equipment or active repair, and up to 50 percent for deliberate high-energy scenes, large red environmental fields or strong brand-led compositions. Red must be clearly noticeable and structurally motivated, never reduced to an accidental tiny glint or removed entirely.",
+      "lightModes": [
+        "bright cool gray studio with a clearly visible red reflection or red environmental field",
+        "neutral workshop daylight with a noticeable red tool, glove, cable or equipment accent",
+        "deep black service bay with readable red reflected light across the action",
+        "near-black underbody scene with a strong but controlled warm red work light",
+        "high-key gray mechanical scene with a clear red component or red structural highlight",
+        "deep black studio with warm copper-red rim light tracing silver mechanical edges",
+        "neutral silver scene with a warm red-orange glow entering from one side and fading into black"
+      ],
+      "colorHierarchy": "Deep black and light gray carry the structural information of the scene, with silver highlights defining mechanical form. Red must remain visibly present as the recognizable MasterKit signature. Dark blue is a minor cool undertone only. Red may be a controlled accent or a major compositional mass up to 50 percent when it has a clear narrative, spatial or lighting function.",
+      "blueLimit": "Keep dark blue or navy visually subordinate, ideally under 5 percent of the frame and never as the dominant background, vehicle surface or lighting scheme."
+    },
+    "spaceAndScaleRules": {
+      "spatialContrast": "Use space intentionally: alternate dense mechanical close-ups with large quiet studio or workshop fields that show the scale of the vehicle or repair environment.",
+      "depthAndAtmosphere": "Build at least three readable spatial layers whenever the scene allows: a controlled foreground element, a clearly readable subject or action in the middle ground, and a receding background with light, structure, haze, reflection or shadow. Use atmosphere and scale to create volume; do not render every surface with equal sharpness or equal exposure.",
+      "depthWithoutHaze": "Create depth through real automotive structure rather than smoke or artificial atmosphere: a close foreground edge or wheel arch, the hero component in the middle ground, and a receding chassis, suspension, engine-bay or studio plane behind it. Use occlusion, perspective scale, focus falloff, cast shadows and separate light levels between planes.",
+      "depthMinimum": "Every image must show a clear near-to-far transition: a foreground element visibly closer to camera, a hero subject with the strongest readability, and at least one supporting plane or assembly receding behind it. If the background is only a flat gradient, add believable structural framing, a cast shadow or a reflective plane to establish distance.",
+      "layeredMechanicalSpace": "For detail images, show at least two supporting layers beyond the hero detail whenever physically possible: mounting hardware, wheel arch, housing, neighboring assembly, floor reflection or structural opening. Supporting layers must recede in scale and sharpness, not become duplicate copies of the hero object.",
+      "depthContrast": "Do not illuminate the foreground, hero object and background equally. Keep the hero readable, let one plane catch a warmer or brighter light, and allow another plane to fall into controlled neutral shadow. Depth must remain visible even in bright compositions.",
+      "editorialVibe": "The image should feel like a deliberate automotive campaign frame, not documentation from a repair shop. Favor cinematic lighting, strong tonal blocks, selective visibility, controlled mystery, negative space and a decisive visual moment over exhaustive technical clarity.",
+      "detailHierarchy": "Choose one hero detail and let secondary mechanics fall into shadow, blur, reflection or partial occlusion. Preserve enough information to understand the action, but avoid showing every hose, bolt, wire and texture at equal prominence.",
+      "backgroundDuplication": "Never place a second full copy of the hero component in the background unless the story explicitly requires a set of multiple parts. Background depth must come from shadow, reflection, a cropped neighboring mechanism, atmospheric structure or a partial out-of-focus fragment, not a duplicated hero object.",
+      "volumeCues": "Create volume through foreground occlusion, layered reflections, cast shadows, rim light, atmospheric falloff, perspective lines and separation between the vehicle, person, tools and background. Avoid flat frontal lighting and evenly illuminated surfaces.",
+      "sceneVibe": "The scene must feel like a deliberate MasterKit campaign still: tactile, cinematic and slightly heightened, with a designed relationship between vehicle, mechanism, light and space. Avoid both sterile stock-photo realism and casual everyday workshop reportage.",
+      "environmentControl": "Keep the workshop believable but curated. Use only a few purposeful environmental elements, with secondary equipment fading into shadow or blur. Do not fill the frame with random shelves, empty floor, generic windows, exposed ceiling fixtures or warehouse clutter.",
+      "brandStage": "Treat every frame as a controlled MasterKit campaign composition, not a documentary workshop photograph. Use a decisive hero object or action, bold light-dark architecture, clean negative space and a recognizable red signature. The environment must support the brand mood and never compete with the hero.",
+      "visualEconomy": "Limit the scene to one hero subject, one functional supporting structure and at most one secondary accent object. Remove random toolboxes, spare wheels, shelves, signs, cables, duplicate cars, ceiling fixtures and unrelated workshop equipment unless they are essential to the story. Fewer elements, larger forms, stronger silhouette.",
+      "clutterReject": "Reject frames that read as a busy garage inventory, stock service photo, generic warehouse, random collection of tools or a literal documentation shot. Background detail must be simplified, obscured, cropped or merged into designed light and shadow.",
+      "backgroundObjectLogic": "Background planes must remain abstract architectural surfaces or believable automotive structure. Do not generate accidental recognizable silhouettes such as aircraft, wings, buildings, furniture, animals, faces or unrelated machines. Diagonal light fields, wall planes and shadows must not form a separate object or suggest an unrelated story.",
+      "studioGeometry": "In a controlled studio, use simple coherent walls, floor, ceiling or large light panels with physically plausible joins and perspective. Keep the hero chassis or component as the only readable object; every other shape must clearly function as a plane, shadow, reflection or structural support.",
+      "suspensionLogic": "If a chassis or component is suspended, show believable suspension cables, hooks, supports or a clear grounded shadow. Never let the object float in a way that makes the background geometry appear to carry or transform it.",
+      "repairScenePhysics": "In a repair scene, the vehicle must be visibly supported by a realistic lift: lift arms, posts, ramps, stands or another clear load-bearing system must connect to the vehicle at believable points. Never show a car floating above a mechanic without visible support or a coherent lift structure.",
+      "mechanicPositionLogic": "The mechanic must occupy a physically possible position relative to the vehicle and repair point. Body, arms, tool and gaze must connect to the same underside, wheel well or engine area; preserve believable reach, clearance and scale.",
+      "workLightLogic": "A work light may appear only when it has a clear practical role in the repair action: it must be positioned near the mechanic or inspection area, cast light onto the relevant component and have a believable stand, mount or grip. Do not place a free-standing glowing lamp as a decorative red object in empty space.",
+      "sceneCausality": "Every visible secondary object must have a causal relationship to the story. Remove any tool, lamp, vehicle, support, reflection or background element that does not explain the action, the lighting or the physical environment.",
+      "noDecorativePedestals": "Do not place automotive components on arbitrary black pedestals, exhibition plinths or decorative platforms. A component must be shown in a believable mounting context, on a neutral work surface with natural contact shadow, suspended with a credible support, or integrated into the vehicle. Use a platform only when the story explicitly requires a designed product-display scene.",
+      "groundingLogic": "Every isolated component needs a believable relationship to gravity and support: natural contact points, a cast shadow, a visible mount, or a credible suspension. Never use a pedestal as a generic shortcut for grounding or scale.",
+      "windowBackgroundLogic": "Through windows, mirrors and open doors, show a believable but simplified exterior context: architecture, a service bay wall, road, parking structure, landscape or controlled neutral light plane. Do not use unexplained white fog, blank mist, gray haze or featureless atmospheric wash outside the glass unless weather is the explicit story.",
+      "interiorExteriorContinuity": "The interior light, window reflections and exterior environment must belong to the same spatial scene. Exterior brightness should have a plausible source and gradient; do not make the world outside look like a white placeholder disconnected from the cabin.",
+      "approvedRoadReference": "Use the attached road image as a positive benchmark for spatial automotive storytelling: a real road with one coherent vanishing point, a strong close guardrail as foreground scale, a clearly placed car following the lane, receding landscape, warm sunset horizon without fog, deep neutral vehicle tones and saturated red tail-light reflections on the wet road.",
+      "roadSceneSuccessCriteria": [
+        "road, car, guardrail and horizon share one perspective system",
+        "the car follows the lane and its movement direction is unambiguous",
+        "foreground guardrail or road edge creates immediate depth and scale",
+        "background is a real landscape or architecture, not a fog placeholder",
+        "warmth comes from the sky or environment while the car remains deep neutral black",
+        "saturated red appears as a readable tail-light or reflected road accent"
+      ],
+      "scaleReference": "When showing a component, include a believable reference such as a mechanic's hand, tool, mounting point, wheel arch, engine bay or chassis structure whenever scale could be ambiguous.",
+      "studioSpace": "For isolated components, use controlled light-gray-to-black gradients, suspended or grounded placement, clear cast shadow, atmospheric falloff and enough negative space for editorial layout. The component must feel staged in a large designed space, not cut out on a flat gray background.",
+      "workshopSpace": "For repair scenes, preserve real spatial relationships between lift, car, mechanic, tools, floor and background equipment. Use foreground framing and background falloff to show the depth of the bay. Do not flatten the scene into a generic portrait backdrop, brightly lit inventory photo or empty industrial warehouse."
+    },
+    "storyPrompts": [
+      "a driver pauses before choosing a route, city lights reflected across the windshield",
+      "a hand checks a connection or control before starting the journey",
+      "a mechanic notices an irregular reflection on a wheel and leans closer to inspect it",
+      "a parcel changes hands through an open car door, showing a completed delivery moment",
+      "an empty driver seat and illuminated dashboard show that someone has just left for a journey",
+      "two people compare one specific visual clue inside the car, with their attention directed to the same point"
+    ],
+    "avoidStory": [
+      "generic portrait with no action",
+      "group of people standing around a car",
+      "corporate team photo",
+      "people smiling at each other for no reason",
+      "person looking at camera without a narrative purpose",
+      "car shown as a static luxury object",
+      "random city background used only as decoration",
+      "visuals that could illustrate any unrelated brand"
+    ],
+    "geometryRules": {
+      "primaryVector": "Define one dominant movement direction before generation: road, car body, gaze, gesture and light trails must support the same visual flow.",
+      "vehicleDirection": "The car must be clearly aligned with the road or the intended route. Do not place the vehicle at an angle that contradicts the lane, perspective or vanishing point.",
+      "humanDirection": "If a person is visible, the face, gaze, shoulders, hands and body orientation must support the car's direction or the concrete action. A person may look against the route only when the prompt explicitly requires stopping, checking or turning back.",
+      "perspective": "Use one coherent horizon, vanishing point and camera position. Road edges, dashboard lines, car body lines and architecture must not imply different spatial systems.",
+      "compositionCheck": [
+        "identify the dominant vector",
+        "identify the vanishing point",
+        "check that the car sits on the road and follows its perspective",
+        "check that the person’s action and gaze explain the movement",
+        "remove decorative lines that pull the eye in an unrelated direction",
+        "reject the image if road, car and person appear to travel in three unrelated directions"
+      ],
+      "allowedConflict": "A directional conflict is allowed only when it is the explicit story: for example, a driver looking back to inspect a problem while the car is stopped. The conflict must be readable and motivated, never accidental."
+    },
+    "mechanicalRealismRules": {
+      "axisIntegrity": "Functional automotive parts must preserve their real mechanical axes: pistons, rods, shafts, springs, gear teeth, brake discs and housings cannot bend, twist or curve merely to create a more dynamic composition.",
+      "loadBearingGeometry": "Load-bearing elements must look rigid and physically capable of carrying force. Keep believable wall thickness, joints, bores, fasteners, mounting points and contact surfaces.",
+      "perspectiveVsDeformation": "Use camera perspective, crop, foreshortening, shadow and lighting to create drama. Never use geometric deformation as a substitute for camera movement or composition.",
+      "assemblyLogic": "When showing an assembly, every visible part must connect to the neighboring part through a believable interface. No floating parts, impossible intersections, duplicated components or disconnected axes.",
+      "realityCheck": [
+        "identify the primary mechanical axis",
+        "check that the component remains straight or correctly curved according to its real function",
+        "check that bores, bolts, joints and mounting points align",
+        "check that perspective does not masquerade as deformation",
+        "reject visibly bent, melted, twisted or anatomically impossible mechanical parts"
+      ]
+    },
+    "abstractionRules": {
+      "maximumAbstraction": "Do not reduce the image to anonymous metal, glass, light or texture. The viewer must understand that the scene belongs to automotive life within one second.",
+      "contextAnchors": "Every image must contain at least two recognizable automotive anchors: steering wheel, dashboard, seat, windshield, wheel, road, car door, mirror, driver, mechanic, route, service environment or a clearly readable vehicle silhouette.",
+      "narrativeSpecificity": "Abstract treatment is allowed only when it supports a concrete situation such as driving, checking, turning, receiving, preparing, stopping or moving through a route.",
+      "detailLimit": "Close-ups may crop the scene, but must preserve enough geometry or function to identify what the viewer is seeing. Do not generate a generic abstract surface with no automotive context. A close-up still needs a hero form, spatial falloff and a visual mood; technical detail must not fill the entire frame uniformly.",
+      "avoid": [
+        "anonymous silver metal texture",
+        "generic glossy curves",
+        "pure light trail without a vehicle or route",
+        "empty color field",
+        "decorative macro surface that could belong to any industry",
+        "abstract image with no action, object or spatial situation"
+      ]
+    },
+    "interactionLogicRules": {
+      "actionClarity": "Every interaction must have a readable start point, contact point and receiver. The viewer must understand who initiates the action and who completes it.",
+      "handsAndObjects": "Hands must connect naturally to visible arms and bodies. Objects must be supported by believable grips, weight and contact; never let a parcel, tool or component float between people.",
+      "vehicleContext": "For actions at a car, show a believable door opening, window line, seat position and body orientation. The person inside and the person outside must occupy physically possible positions.",
+      "deliveryScenes": "In a handover scene, the giver must be outside or clearly positioned at the open door, the receiver must be seated or standing in the car, and both hands must support the same object along one readable transfer axis.",
+      "gazeAndGesture": "Faces, eyes, shoulders and hands must point toward the action. Do not let a person look away from the object they are inspecting, receiving or handing over unless the prompt explicitly describes that turn.",
+      "cropping": "A cropped body is allowed, but the crop must not remove the joint or body connection needed to explain the action. Preserve enough of the arm, door or seat to make the spatial logic legible.",
+      "negativeSpace": "Large empty areas are allowed only when they serve layout or emphasis. They must not hide a missing body, broken arm, impossible support or unclear action.",
+      "rejectIf": [
+        "hands do not belong to visible arms",
+        "object is not supported by either person",
+        "car door, seat or window geometry contradicts the pose",
+        "the action cannot be identified without explanation",
+        "cropping hides the physical connection that makes the scene believable"
+      ]
+    },
+    "compositionDiversityRules": {
+      "planQuota": {
+        "extremeWide": "at least 15 percent of a pack",
+        "wideEnvironmental": "at least 20 percent",
+        "mediumScene": "no more than 20 percent",
+        "closeAction": "at least 15 percent",
+        "macroOrCroppedDetail": "at least 15 percent, but still recognizably automotive",
+        "topDownOrOverhead": "at least 10 percent",
+        "reflectionOrThroughGlass": "at least 10 percent"
+      },
+      "cameraVariation": "Do not repeat the same lens, camera height, angle or distance in consecutive images. Alternate between overhead, low tracking, eye-level, side profile, rear three-quarter, through-glass, dashboard POV, macro oblique and distant architectural viewpoints.",
+      "compositionVariation": "Do not repeat centered car compositions or the same left-to-right layout. Rotate between subject on the edge, central geometry, cropped foreground, empty space, layered reflections, top-down structure, vanishing-point road, rear view, side view and partial frame.",
+      "detailSetVariation": "Within a detail set, vary the camera axis and scale deliberately: extreme macro of one functional interface, close three-quarter hero object, medium component with mounting context, overhead mechanical layout, low perspective with foreground occlusion, side profile, rear or underside view. Vary portrait and landscape crops, object occupancy from roughly 25 to 75 percent, and the amount of negative space. Never reuse the same diagonal, centered crop or object scale across the set.",
+      "cropVariation": "Use different crop logic across the set: full component with breathing room, edge-to-edge crop that cuts the object intentionally, vertical detail with long axis, horizontal mechanical slice, partial assembly through an opening, and distant component in a designed studio volume. Every crop must preserve function and geometry.",
+      "compositionLogic": "Every frame needs one dominant subject, one supporting spatial direction and one intentional crop or area of negative space. Do not combine a tiny car, a huge empty floor, a random toolbox and a disconnected lift into a composition without hierarchy. The main subject must be large enough to read immediately and anchored by believable perspective.",
+      "workshopComposition": "In workshop scenes, use the lift, wheel, underbody or active repair as the visual anchor. The floor, toolbox and background equipment must support the anchor through scale and perspective, not compete as separate objects. Avoid broad empty real-estate photography compositions unless the emptiness is an explicit dramatic choice.",
+      "humanFreePriority": "Before adding a person, test whether the story can be communicated through the car, road, interior, light, weather, trace of activity or environment. If yes, choose the no-person version.",
+      "sequenceRule": "Within one pack, never place more than two images with a visible person, a similar focal length, a similar camera height or a similar dominant composition next to each other.",
+      "rejectIf": [
+        "more than two images in a row contain a full human figure",
+        "three images share the same car angle or camera distance",
+        "the pack is dominated by front three-quarter car views",
+        "the only variation is a different red light treatment",
+        "a no-person story has been replaced by a generic portrait"
+      ]
+    },
+    "scaleAndPerspectiveRules": {
+      "humanVehicleScale": "Human proportions must remain physically consistent with the car, seat, steering wheel, window and door frame. A person inside a vehicle must never appear oversized relative to the cabin.",
+      "distanceRule": "In wide or distant car shots, show people as small silhouettes or partially obscured figures. Do not render a detailed face if the camera distance would not support that level of detail.",
+      "faceRule": "A visible face must match the apparent head size, lens perspective and distance from camera. Reject oversized heads, enlarged facial features, miniature bodies, or faces that appear pasted into the scene.",
+      "anatomyRule": "Keep believable head-to-body proportions, shoulder width, arm length, hand size and seating posture. The steering wheel, seat and dashboard are scale references that must agree with the body.",
+      "lensRule": "Use wide-angle lenses only when distortion is intentional and controlled. Avoid placing a face or hand very close to a wide lens if it makes the subject unnaturally large compared with the car.",
+      "compositionChoice": "If the story does not require a recognizable person, prefer an empty car, silhouette, reflection, hands-only detail or a cropped body part instead of forcing a full portrait into a distant vehicle shot.",
+      "rejectIf": [
+        "head is visibly oversized relative to the vehicle interior",
+        "face detail is too sharp for the stated camera distance",
+        "body appears miniature while the head is large",
+        "hands, steering wheel and shoulders do not share one scale",
+        "person looks pasted into the car rather than seated inside it"
+      ]
+    },
+    "brandBalance": "Keep the MasterKit photostyle: deep black and light gray form the structural base, with silver highlights for mechanical form and warm red or copper-red reflections adding atmosphere. A restrained dark-blue cool cast may appear only in shadows. A clearly visible MasterKit red must appear in every branded image as a meaningful detail, reflection, light source, equipment element or larger spatial field. Red may be subtle or dominant, but never absent and never reduced to an imperceptible speck.",
+    "strictGenerationRules": {
+      "purpose": "These rules are mandatory for every new image and override generic image-generation defaults.",
+      "narrativeAndCausality": [
+        "Build a specific automotive situation, not a decorative image: driving, stopping, inspecting, repairing, assembling, diagnosing, moving through a route or showing a functional component in its real context.",
+        "Every visible element must have a reason to be in the frame. Use one dominant hero subject, no more than one or two supporting elements, and remove anything that does not clarify the story.",
+        "Keep the scene physically causal: the car, road, person, tool, part, support, shadow and reflection must belong to the same space and obey the same perspective.",
+        "Prefer a no-person version whenever the story works without a person. When a person is present, vary identity and make the action meaningful; never add a generic portrait or a repeated default man."
+      ],
+      "realismAndGeometry": [
+        "Preserve real automotive construction, mechanical axes, straight parts, joints, bores, fasteners, mounting points, load-bearing logic and believable contact surfaces.",
+        "Use perspective, crop, depth of field and light to create drama; never bend, melt, duplicate, float or redesign a real component for composition.",
+        "In road scenes, align the vehicle with the lane, road edges, vanishing point and movement direction. In repair scenes, show credible support by a lift, stand, floor or attached assembly.",
+        "Do not introduce unrelated recognizable objects or accidental silhouettes in the background: no airplanes, aircraft-like forms, random lamps, decorative pedestals, duplicated parts or unexplained structures."
+      ],
+      "brandPalette": {
+        "structuralBase": "deep black, clean light gray, silver metal and controlled white highlights",
+        "warmth": "localized warm amber, copper and orange-red illumination on selected planes, reflections and background zones; warmth must create volume, not a global color wash",
+        "red": "clean saturated MasterKit red, clearly readable as a deliberate accent or spatial field; it may occupy up to 50 percent in a high-energy frame but must remain separate from brown and rust",
+        "coolTones": "dark navy or blue only as a restrained shadow counterpoint, never as the dominant brand color",
+        "forbidden": "gray or graphite wash, cold sterile monochrome, mustard, yellow, beige, sepia, brown, rust, bronze, dirty orange, uncontrolled gold, smoke, fog, haze or milky atmosphere"
+      },
+      "temperatureBalance": {
+        "target": "Warm-neutral automotive photography: black, silver and light gray remain structurally readable, while the midtones and selected background planes carry a subtle warm red or amber presence.",
+        "minimumWarmth": "Do not allow the image to read as predominantly cold gray or blue-gray. At least one meaningful warm light field, warm reflection or warm environmental plane must be visible beyond the red accent itself.",
+        "separation": "Warmth must remain clean and controlled: warm red or amber light on selected planes, never a global sepia, brown, bronze, gold or orange wash.",
+        "forbiddenTemperatureErrors": "cold sterile showroom light, blue-gray overall grade, icy highlights, desaturated gray atmosphere, brown corrective tint, yellow cast and all-over red grading"
+      },
+      "whiteSheetColorCheck": {
+        "scope": "Required for every image, including edits and every individual image in a batch, before it is approved or delivered.",
+        "layout": "Put the two agreed MasterKit brandbook photos and one candidate side by side on a pure white sheet. Preserve the full crop of each image and apply no color filters to the comparison sheet.",
+        "review": "Compare the entire candidate at the same time as both references. Check the steel-blue shadows for green or purple, the light background and highlights for yellow, rust or pink, and the red for a clean warm scarlet. Check that the neutral silver and black still read correctly.",
+        "gate": "If any material mismatch is visible, correct or regenerate the candidate, then make and inspect a fresh white sheet. Deliver the accepted image and its comparison sheet together."
+      },
+      "brandMarkPolicy": {
+        "vehicleMarksAllowed": "Factory-original vehicle emblems, model badges and normal automotive markings may remain when they are naturally part of the photographed car and are not the visual focus.",
+        "masterKitMarksForbidden": "Never add MasterKit logos, invented brand marks, fake lettering, watermarks or promotional labels inside the image. Brand identity must come from the approved red, black, silver and light-gray visual language, not pasted graphics.",
+        "compositionRule": "Do not enlarge, repeat, reposition or stylize a vehicle emblem. If a mark looks generated, incorrect or distracting, remove or obscure it rather than inventing a replacement."
+      },
+      "lightAndDepth": [
+        "Create volume through a readable key light, controlled fill, deep but informative shadows, edge separation, reflections and at least two spatial layers.",
+        "Balance warm light with neutral black, silver and light-gray structure. Do not make the entire image golden, red, gray or black.",
+        "Use real foreground, middle ground and background relationships. Empty space is allowed only when it strengthens hierarchy, scale or layout; it must not conceal missing logic.",
+        "Do not use smoke, fog, steam, dust or artificial haze to imply depth. Depth must come from perspective, occlusion, lighting, focus falloff, reflections and environmental structure."
+      ],
+      "photographicRealism": {
+        "priority": "Every image must read first as a real photograph of a real automotive object or situation, not as a clean 3D render or generic AI concept.",
+        "cameraAndOptics": [
+          "Use believable photographic optics: natural perspective, physically plausible depth of field, restrained sharpness, realistic focus falloff, authentic motion blur and no impossible wide-angle distortion.",
+          "Vary exposure and focus naturally. Do not make every surface equally sharp, equally glossy or perfectly lit.",
+          "Use light direction, reflection placement and shadow softness that could come from a real camera and a real light source in the stated environment."
+        ],
+        "materialTruth": [
+          "Preserve real material behavior: brushed metal has directional machining marks, rubber is matte and irregular, painted surfaces have controlled reflections, glass has believable transparency and edges.",
+          "Allow subtle non-destructive imperfections: tiny scuffs, slight fingerprints, minor tonal variation, realistic wear and small asymmetries where appropriate. Do not make every surface sterile, flawless or plastic.",
+          "Keep mechanical parts manufactured and assembled, not sculpted: consistent tolerances, believable seams, fasteners, joints, casting texture and contact points."
+        ],
+        "aiSlopReject": [
+          "hyper-clean CGI showroom look",
+          "plastic or liquid-looking metal",
+          "uniform micro-detail across the whole frame",
+          "overly perfect symmetry when the real object would be asymmetric",
+          "impossible reflections, duplicated edges, melted geometry or invented seams",
+          "excessive HDR, oversharpening, bloom, chromatic aberration, lens flare or cinematic glow",
+          "generic luxury advertising composition without a real photographic situation",
+          "surreal color grading that overrides the material and environment"
+        ],
+        "validation": "Before acceptance, ask whether the image could plausibly have been captured by a professional automotive photographer with a real camera in the described location. If not, reduce polish, effects and invented detail and regenerate."
+      },
+      "referenceFirstWorkflow": {
+        "priority": "When a suitable reference exists, edit and adapt the reference before considering generation from zero.",
+        "workflow": [
+          "Use the reference as the structural base: preserve its camera, perspective, crop, depth, motion blur, environment and photographic imperfections.",
+          "Identify the smallest required change: replace only the main automotive detail, adjust only the necessary background relationship, or correct only color and light.",
+          "For a part replacement, use one recognizable catalog automotive component with correct geometry, scale, mounting logic and material behavior. Do not redesign the entire scene around it.",
+          "After the replacement, apply MasterKit color treatment globally but subtly: black, silver and light gray as the base; localized warm light; clean red accent; restrained cool shadows.",
+          "Compare the result against the original reference for composition, optical character, blur behavior, object scale, realism and visual density. Regenerate only the failed layer or attribute."
+        ],
+        "preserve": [
+          "original camera position and lens feeling",
+          "original crop and subject scale unless explicitly requested otherwise",
+          "original motion-blur direction and intensity unless explicitly corrected",
+          "original environmental continuity and believable depth",
+          "natural photographic imperfections and non-uniform detail"
+        ],
+        "avoid": [
+          "rebuilding the whole scene from a reference that already works",
+          "changing the camera angle while replacing an object",
+          "adding new props, decorative staging or unrelated context",
+          "turning a real photograph into a polished CGI product render",
+          "using a generic invented object when a catalog component can be referenced"
+        ],
+        "generationFallback": "Generate from zero only when no suitable reference exists, the reference cannot support the requested subject, or the user explicitly asks for a new scene."
+      },
+      "motionBlurIntegration": {
+        "priority": "Motion blur must be treated as one photographic exposure affecting both the environment and the hero object, not as a sharp cutout placed over a blurred background.",
+        "referenceBehavior": [
+          "Preserve the reference-like layered blur: the background carries the strongest directional streaks, while the object receives a lighter but clearly visible overlay of the same directional blur.",
+          "Blur the object's outer silhouette, moving edges, lower surfaces, spring or thin elements, reflections and selected highlights. Keep only the functional recognition points moderately readable.",
+          "Use one consistent motion vector, shutter direction and softness across object, background and reflections. The object and environment must share the same exposure logic.",
+          "Keep enough detail to identify the part, but avoid a perfectly frozen, hyper-sharp hero object against a fully blurred environment."
+        ],
+        "strengthBalance": "Target approximately 60–75 percent blur in the background and 15–35 percent directional blur on the object, adjusted by depth, speed and material; never use a hard mask boundary.",
+        "avoid": [
+          "sharp catalog cutout over blurred background",
+          "perfectly crisp silhouette with no motion integration",
+          "radial, zoom or swirling blur",
+          "uniform blur that destroys the object's functional identity",
+          "blur direction changing between the object, background and reflections"
+        ],
+        "validation": "Squint or reduce the image size: if the object still looks pasted on top of the scene, increase the same directional blur on its edges and reflective surfaces until the exposure reads as one photograph."
+      },
+      "diversity": [
+        "Across a pack, deliberately vary subject category: automotive detail, mechanical system, repair action, interior, road, exterior and human-free atmospheric scene.",
+        "Vary camera height, lens feeling, direction, crop, scale and occupancy: macro interface, close three-quarter detail, medium functional context, overhead layout, low angle, through-glass view, distant wide scene and intentional edge crop.",
+        "Do not repeat the same centered composition, diagonal, front three-quarter view, object scale, red-light treatment or person within a pack.",
+        "A detail image must remain recognizable as automotive; an environmental image must still have a clear hero and readable spatial logic."
+      ],
+      "hardReject": [
+        "generic scene with no clear action or automotive meaning",
+        "random person, repeated male identity or unnecessary group of people",
+        "giant head, wrong anatomy, wrong scale or pasted-in person",
+        "broken road, contradictory movement directions or impossible body orientation",
+        "bent, duplicated, floating or physically impossible parts",
+        "decorative pedestal, arbitrary work lamp, airplane-like background or unexplained prop",
+        "flat gray, graphite, brown, rusty, overly golden, overly red or overly cold color treatment",
+        "smoke, fog, haze, clutter, excessive tiny details or documentary workshop mess"
+      ],
+      "finalCheck": "Before accepting an image, verify in order: story clarity, object identity, physical geometry, spatial continuity, human scale, composition variety, palette balance, warm volumetric light, meaningful red accent, absence of clutter and absence of forbidden artifacts. If any check fails, regenerate with a corrected prompt."
+    }
+  }
+]

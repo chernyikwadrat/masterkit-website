@@ -2,3 +2,9 @@ node_modules/
 visual-qa/runs/
 .vercel/
 Get-Grown/
+dist/
+.masterkit-dist.tmp/
+.env
+.env.*
+!.env.example
+.DS_Store

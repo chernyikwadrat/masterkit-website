@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import pixelmatch from 'pixelmatch';
 import { PNG } from 'pngjs';
+import { build } from '../tools/build/build.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const port = Number(process.env.MK_QA_PORT || 4173);
@@ -70,8 +71,10 @@ async function serverIsReady() {
 async function startServerIfNeeded() {
   if (await serverIsReady()) return null;
 
-  const server = spawn('python3', ['-m', 'http.server', String(port)], {
+  await build();
+  const server = spawn(process.execPath, ['tools/server/serve.mjs'], {
     cwd: root,
+    env: { ...process.env, PORT: String(port) },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
 

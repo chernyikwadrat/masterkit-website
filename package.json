@@ -1,20 +1,33 @@
 {
-  "name": "masterkit-visual-qa",
+  "name": "masterkit-site",
   "private": true,
   "type": "module",
   "scripts": {
-    "consistency": "node masterkit-consistency-check.mjs",
-    "consistency:report": "node masterkit-consistency-check.mjs --report-only",
+    "consistency": "node tools/checks/masterkit-consistency-check.mjs",
+    "consistency:report": "node tools/checks/masterkit-consistency-check.mjs --report-only",
     "visual:qa": "node visual-qa/capture.mjs",
     "visual:qa:home": "node visual-qa/capture.mjs --page home",
     "visual:qa:about": "node visual-qa/capture.mjs --page about",
     "visual:qa:warranty": "node visual-qa/capture.mjs --page warranty",
     "visual:qa:dealers": "node visual-qa/capture.mjs --page dealers",
-    "visual:qa:catalog": "node visual-qa/capture.mjs --page catalog"
+    "visual:qa:catalog": "node visual-qa/capture.mjs --page catalog",
+    "test": "node --test tests/domain/*.test.mjs tests/application/*.test.mjs",
+    "visual:qa:news-refactor": "node visual-qa/check-news-refactor.mjs",
+    "visual:qa:dealers-refactor": "node visual-qa/check-dealers-refactor.mjs",
+    "dev": "node tools/server/serve.mjs --development",
+    "build": "node tools/build/build.mjs",
+    "start": "node tools/server/serve.mjs",
+    "check": "node tools/checks/site.mjs",
+    "test:browser": "node visual-qa/production-smoke.mjs",
+    "test:api-browser": "node visual-qa/api-smoke.mjs",
+    "visual:qa:migration": "node visual-qa/check-site-migration.mjs"
   },
   "devDependencies": {
     "pixelmatch": "^6.0.0",
     "playwright": "^1.55.0",
     "pngjs": "^7.0.0"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

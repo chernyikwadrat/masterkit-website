@@ -1,8 +1,37 @@
 {
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/",
       "destination": "/masterkit-home.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/catalog-groups.html",
+      "destination": "/catalog-groups.third.html",
+      "permanent": true
+    },
+    {
+      "source": "/catalog-groups.backup.html",
+      "destination": "/catalog-groups.third.html",
+      "permanent": true
     }
   ]
 }
