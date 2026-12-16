@@ -335,6 +335,13 @@ body.parts-catalog-page .parts-results-sticky-region > .tabs .search-mode-tag:no
   color: var(--mk-ink);
 }
 
+.search-mode-tag--on-dark.label[aria-selected="true"],
+.search-mode-tag--on-dark.label[aria-selected="true"]:hover,
+.search-mode-tag--on-dark.label[aria-selected="true"]:focus-visible {
+  background: var(--mk-white);
+  color: var(--mk-ink);
+}
+
 /* Card: shared surface rules. Page classes own layout and content spacing. */
 :is(body.catalog-page-shell, .mk-mega-menu) .tile-image-stage {
   position: relative;
